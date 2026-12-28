@@ -8,11 +8,21 @@
 --   gpHorseValue /
 --   gpPigValue /
 --   gpBeefValue     - multiply animal sale values (beef = cattle that give no milk)
+--   gpProductionSpeed - production speed 50-300%. Cycles and running costs are
+--                     scaled together, so a faster building also costs more per
+--                     hour (the cost of each cycle stays the same).
 
 ProductionGameplay = {}
 
 ProductionGameplay.originalYield = {}     -- [fruitTypeIndex] = literPerSqm
 ProductionGameplay.hooksInstalled = false
+-- [production] = { field = original value }; weak keys so removed buildings vanish
+ProductionGameplay.speedOriginals = setmetatable({}, { __mode = "k" })
+
+ProductionGameplay.SPEED_FIELDS = {
+    "cyclesPerMinute", "cyclesPerHour", "cyclesPerMonth",
+    "costsPerActiveMinute", "costsPerActiveHour", "costsPerActiveMonth",
+}
 
 local function setting(name, fallback)
     if ProductionSettings == nil or ProductionSettings[name] == nil then return fallback end
@@ -71,10 +81,59 @@ local function wrapStationPrice()
         end)
 end
 
+-- ------------------------------------------------------------------
+-- Production speed
+-- ------------------------------------------------------------------
+
+local function applySpeedToPoint(point, factor)
+    for _, production in pairs(point ~= nil and point.productions or {}) do
+        local originals = ProductionGameplay.speedOriginals[production]
+        if originals == nil then
+            originals = {}
+            for _, field in ipairs(ProductionGameplay.SPEED_FIELDS) do
+                if type(production[field]) == "number" then originals[field] = production[field] end
+            end
+            ProductionGameplay.speedOriginals[production] = originals
+        end
+        for field, value in pairs(originals) do
+            production[field] = value * factor
+        end
+    end
+end
+
+function ProductionGameplay:applySpeed()
+    local chain = g_currentMission ~= nil and g_currentMission.productionChainManager or nil
+    if chain == nil then return end
+    local factor = setting("gpProductionSpeed", 1)
+    for _, point in pairs(chain.productionPoints or {}) do
+        applySpeedToPoint(point, factor)
+    end
+end
+
+local function restoreSpeed()
+    for production, originals in pairs(ProductionGameplay.speedOriginals) do
+        for field, value in pairs(originals) do production[field] = value end
+    end
+    ProductionGameplay.speedOriginals = setmetatable({}, { __mode = "k" })
+end
+
+-- Buildings placed during the session get the current speed too
+local function wrapAddProductionPoint()
+    if ProductionChainManager == nil or ProductionChainManager.addProductionPoint == nil then return end
+    ProductionChainManager.addProductionPoint = Utils.appendedFunction(ProductionChainManager.addProductionPoint,
+        function(manager, point)
+            local ok, err = pcall(applySpeedToPoint, point, setting("gpProductionSpeed", 1))
+            if not ok then Logging.warning("[ProductionsManager] Production speed not applied (%s)", tostring(err)) end
+        end)
+end
+
+-- Defined after every local it calls: a local function is only visible to code
+-- written below its declaration
 function ProductionGameplay:installHooks()
     if self.hooksInstalled then return end
     self.hooksInstalled = true
     wrapStationPrice()
+    wrapAddProductionPoint()
     wrapSellPrice(AnimalCluster)
     wrapSellPrice(AnimalClusterHorse)
     wrapSellPrice(Animal)
@@ -99,6 +158,8 @@ end
 function ProductionGameplay:applySettings()
     applyYield("GRAPE", setting("gpGrapeYield", 1))
     applyYield("OLIVE", setting("gpOliveYield", 1))
+    local ok, err = pcall(self.applySpeed, self)
+    if not ok then Logging.warning("[ProductionsManager] Production speed not applied (%s)", tostring(err)) end
     if ProductionPrices ~= nil then ProductionPrices:invalidate() end
 end
 
@@ -110,4 +171,5 @@ function ProductionGameplay:reset()
         end
     end
     self.originalYield = {}
+    restoreSpeed()
 end

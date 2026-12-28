@@ -1,8 +1,11 @@
 -- ProductionTasks.lua
 -- "This month" to-do list for the menu's This Month tab.
 -- Rebuilt every few seconds from the other Productions Insights modules; each task is
---   { category = <key>, text = <string>, severity = 1 info | 2 warning | 3 urgent }
--- and the list is ordered most urgent first.
+--   { category = <key>, text = <string>, severity = 1 info | 2 warning | 3 urgent,
+--     muteKey = <string>, buildingKey = <string or nil>, muted = bool }
+-- and the list is ordered most urgent first. Muted tasks (ProductionUserData) stay
+-- in the list flagged muted, so the This Month tab can show and unmute them; the
+-- HUD and getTasks() skip them.
 
 ProductionTasks = {}
 
@@ -35,8 +38,15 @@ function ProductionTasks:rebuild()
         return tasks
     end
 
-    local function add(category, severity, text)
-        table.insert(tasks, { category = category, severity = severity, text = text })
+    local userData = ProductionUserData
+    local function add(category, severity, text, muteKey, buildingKey)
+        local muted = userData ~= nil and (userData:isMuted(muteKey) or userData:isBuildingMuted(buildingKey)) or false
+        table.insert(tasks, { category = category, severity = severity, text = text,
+            muteKey = muteKey, buildingKey = buildingKey, muted = muted })
+    end
+    local function ftName(fillTypeIndex)
+        local fillType = ProductionUtil.getFillType(fillTypeIndex)
+        return fillType ~= nil and fillType.name or tostring(fillTypeIndex)
     end
 
     -- Price alerts and products at their seasonal peak
@@ -46,7 +56,7 @@ function ProductionTasks:rebuild()
         for name, hit in pairs(ProductionUserData:getTriggeredAlerts()) do
             alerted[hit.fillTypeIndex] = true
             add("sell", self.URGENT, ProductionUtil.text("pi_task_alert", ProductionUtil.fillTypeTitle(hit.fillTypeIndex),
-                ProductionUtil.formatPer1000(hit.price), hit.station or "?"))
+                ProductionUtil.formatPer1000(hit.price), hit.station or "?"), "alert:" .. name)
         end
     end
 
@@ -57,7 +67,7 @@ function ProductionTasks:rebuild()
                 local peak = ProductionPrices:getPeak(fillTypeIndex)
                 if peak ~= nil and peak.isNow then
                     add("sell", self.INFO, ProductionUtil.text("pi_task_peak", ProductionUtil.fillTypeTitle(fillTypeIndex),
-                        ProductionUtil.formatLiters(product.liters)))
+                        ProductionUtil.formatLiters(product.liters)), "peak:" .. ftName(fillTypeIndex))
                 end
             end
         end
@@ -77,7 +87,8 @@ function ProductionTasks:rebuild()
         end
     end)
     for fillTypeIndex, count in pairs(bales) do
-        add("collect", self.INFO, ProductionUtil.text("pi_task_bales", count, ProductionUtil.fillTypeTitle(fillTypeIndex)))
+        add("collect", self.INFO, ProductionUtil.text("pi_task_bales", count, ProductionUtil.fillTypeTitle(fillTypeIndex)),
+            "bales:" .. ftName(fillTypeIndex))
     end
 
     -- Full vehicles and trailers
@@ -93,7 +104,7 @@ function ProductionTasks:rebuild()
                 if capacity >= minSize and level >= capacity * 0.98 then
                     add("vehicle", self.WARNING, ProductionUtil.text("pi_task_vehicle",
                         ProductionUtil.call(vehicle, "getName") or "?", ProductionUtil.fillTypeTitle(fillUnit.fillType),
-                        ProductionUtil.formatLiters(level)))
+                        ProductionUtil.formatLiters(level)), "vehicle:" .. tostring(vehicle.uniqueId or vehicle.id))
                     break
                 end
             end
@@ -105,6 +116,7 @@ function ProductionTasks:rebuild()
     local okPens, pens = pcall(ProductionAnimals.getPens, ProductionAnimals, farmId)
     if okPens then
         for _, pen in ipairs(pens) do
+            local penKey = ProductionUtil.getBuildingKey(pen.placeable)
             if pen.numAnimals > 0 then
                 local supplies = {
                     { key = "pi_supply_food", data = pen.food },
@@ -116,11 +128,13 @@ function ProductionTasks:rebuild()
                     if data ~= nil and (data.fraction <= animalThreshold or data.level <= 0) then
                         local severity = data.level <= 0 and self.URGENT or self.WARNING
                         add("animals", severity, ProductionUtil.text("pi_task_supply", pen.name,
-                            g_i18n:getText(supply.key), ProductionUtil.formatPercent(data.fraction)))
+                            g_i18n:getText(supply.key), ProductionUtil.formatPercent(data.fraction)),
+                            "supply:" .. tostring(penKey) .. ":" .. supply.key, penKey)
                     end
                 end
                 if pen.lowestHealth ~= nil and pen.lowestHealth < 50 then
-                    add("animals", self.URGENT, ProductionUtil.text("pi_task_health", pen.name))
+                    add("animals", self.URGENT, ProductionUtil.text("pi_task_health", pen.name),
+                        "health:" .. tostring(penKey), penKey)
                 end
             end
         end
@@ -133,6 +147,7 @@ function ProductionTasks:rebuild()
     for _, point in pairs(chain ~= nil and chain.productionPoints or {}) do
         if point.ownerFarmId == farmId and point.storage ~= nil then
             local name = ProductionUtil.call(point, "getName") or "?"
+            local pointKey = ProductionUtil.getBuildingKey(point.owningPlaceable)
             local lowSeen, fullSeen = {}, {}
             for _, production in pairs(point.productions or {}) do
                 local enabled = production.status ~= nil and ProductionPoint ~= nil
@@ -145,7 +160,8 @@ function ProductionTasks:rebuild()
                             lowSeen[input.type] = true
                             add("production", self.WARNING, ProductionUtil.text("pi_task_lowInput", name,
                                 ProductionUtil.fillTypeTitle(input.type),
-                                ProductionUtil.formatPercent(point.storage:getFillLevel(input.type) / capacity)))
+                                ProductionUtil.formatPercent(point.storage:getFillLevel(input.type) / capacity)),
+                                "input:" .. tostring(pointKey) .. ":" .. ftName(input.type), pointKey)
                         end
                     end
                     for _, output in pairs(production.outputs or {}) do
@@ -155,11 +171,21 @@ function ProductionTasks:rebuild()
                             fullSeen[output.type] = true
                             add("production", self.URGENT, ProductionUtil.text("pi_task_fullOutput", name,
                                 ProductionUtil.fillTypeTitle(output.type),
-                                ProductionUtil.formatPercent(point.storage:getFillLevel(output.type) / capacity)))
+                                ProductionUtil.formatPercent(point.storage:getFillLevel(output.type) / capacity)),
+                                "output:" .. tostring(pointKey) .. ":" .. ftName(output.type), pointKey)
                         end
                     end
                 end
             end
+        end
+    end
+
+    -- Pallet spawn areas found blocked recently (detected where pallets are spawned)
+    if ProductionTrade ~= nil then
+        for _, blocked in ipairs(ProductionTrade:getBlockedPoints(farmId)) do
+            local key = ProductionUtil.getBuildingKey(blocked.point.owningPlaceable)
+            add("production", self.URGENT, ProductionUtil.text("pi_task_palletBlocked",
+                ProductionUtil.call(blocked.point, "getName") or "?"), "pallet:" .. tostring(key), key)
         end
     end
 
@@ -183,8 +209,14 @@ function ProductionTasks:update(dt)
     end
 end
 
-function ProductionTasks:getTasks()
-    return self.tasks
+-- Tasks to show; includeMuted keeps muted ones (flagged) in the list
+function ProductionTasks:getTasks(includeMuted)
+    if includeMuted then return self.tasks end
+    local visible = {}
+    for _, task in ipairs(self.tasks) do
+        if not task.muted then table.insert(visible, task) end
+    end
+    return visible
 end
 
 function ProductionTasks.categoryTitle(category)

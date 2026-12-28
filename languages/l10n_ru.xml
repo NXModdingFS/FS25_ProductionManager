@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+  <texts>
+    <!-- ============================================================ -->
+    <!-- Production Manager - Main Dialog UI                          -->
+    <!-- ============================================================ -->
+    <text name="input_SHOW_PRODUCTION_DLG" text="Менеджер производств" />
+    <text name="ui_productionDlg_title" text="Менеджер производств"/>
+
+    <text name="ui_productionDlg_btnShowOutputs"     text="Продукция"/>
+    <text name="ui_productionDlg_btnShowInputs"      text="Сырьё"/>
+    <text name="ui_productionDlg_btnShowRecipes"     text="Рецепты"/>
+    <text name="ui_productionDlg_btnShowFillTypes"   text="Продукты"/>
+    <text name="ui_productionDlg_btnShowFinances"    text="Финансы"/>
+    <text name="ui_productionDlg_btnHideFinances"    text="Скрыть финансы"/>
+    <text name="ui_productionDlg_btnShowLogistics"   text="Логистика"/>
+    <text name="ui_productionDlg_btnHideLogistics"   text="Скрыть логистику"/>
+    <text name="ui_productionDlg_btnChangeOutput"    text="Сменить выход"/>
+    <text name="ui_productionDlg_btnActivate"        text="Включить"/>
+    <text name="ui_productionDlg_btnDeactivate"      text="Выключить"/>
+    <!-- Schedule button: only visible on the Logistics page when a recipe row is selected -->
+    <text name="ui_productionDlg_btnSchedule"        text="График"/>
+    <text name="ui_productionDlg_btnExportCSV"       text="Экспорт CSV"/>
+    <text name="ui_productionDlg_btnClose"           text="Закрыть"/>
+
+    <!-- Column headers -->
+    <text name="ui_productionDlg_hbName"             text="Название"/>
+    <text name="ui_productionDlg_hbInputs"           text="Сырьё"/>
+    <text name="ui_productionDlg_hbOutputs"          text="Продукция"/>
+    <text name="ui_productionDlg_hbRecipes"          text="Рецепты"/>
+    <text name="ui_productionDlg_hbRevenue"          text="Доход"/>
+    <text name="ui_productionDlg_hbCosts"            text="Расходы"/>
+    <text name="ui_productionDlg_hbProfit"           text="Чист. прибыль"/>
+    <text name="ui_productionDlg_hbDistributed"      text="Развезено"/>
+    <text name="ui_productionDlg_hbBestPrice"        text="Лучш. цена (/1000л)"/>
+    <text name="ui_productionDlg_hbProduct"          text="Продукт"/>
+    <text name="ui_productionDlg_hbStored"           text="На складе"/>
+    <text name="ui_productionDlg_hbInPallets"        text="На поддонах"/>
+    <text name="ui_productionDlg_hbEstPerMonth"      text="Оценка /мес."/>
+    <text name="ui_productionDlg_outNone"            text="Нет продукции"/>
+    <!-- In-game menu tab -->
+    <text name="ui_refresh"                          text="Обновить"/>
+    <text name="ui_tab_inputs"                       text="Сырьё"/>
+    <text name="ui_tab_outputs"                      text="Продукция"/>
+    <text name="ui_tab_recipes"                      text="Рецепты"/>
+    <text name="ui_tab_finances"                     text="Финансы"/>
+    <text name="ui_tab_logistics"                    text="Логистика"/>
+    <text name="ui_productionDlg_hbRecipe"           text="Рецепт"/>
+    <text name="ui_productionDlg_hbCyclesPerMonth"   text="Циклы/мес."/>
+    <text name="ui_productionDlg_hbSupplyDuration"   text="Запас"/>
+    <text name="ui_productionDlg_hbOutputMode"       text="Выход"/>
+    <text name="ui_productionDlg_hbLocation"         text="Куда"/>
+    <text name="ui_productionDlg_hbStatus"           text="Статус"/>
+    <text name="ui_productionDlg_hbIngredients"      text="Ингредиенты"/>
+
+    <!-- Row status labels -->
+    <text name="ui_prodmgr_status_active"            text="Активно"/>
+    <text name="ui_prodmgr_status_inactive"          text="Неактивно"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Settings Menu                           -->
+    <!-- ============================================================ -->
+    <text name="production_menu_section_title"               text="Менеджер производств"/>
+    <text name="production_menu_automanage"                  text="Автоуправление"/>
+    <text name="production_menu_automanage_tooltip"          text="Автоматически перезапускать остановленные производства, когда есть сырьё и хранилища продукции не заполнены."/>
+    <text name="production_menu_hide_inactive"               text="Скрыть неактивные"/>
+    <text name="production_menu_hide_inactive_tooltip"       text="Скрывать производства без активных рецептов."/>
+    <text name="production_menu_notify_smart_control"        text="Увед.: умное управление"/>
+    <text name="production_menu_notify_smart_control_tooltip" text="Показывать уведомления, когда производства автоматически запускаются, останавливаются или возобновляются."/>
+    <text name="production_menu_notify_low_inputs"           text="Увед.: мало сырья"/>
+    <text name="production_menu_notify_low_inputs_tooltip"   text="Показывать уведомления, когда сырьё заканчивается или полностью закончилось."/>
+    <text name="production_menu_notify_high_outputs"         text="Увед.: склад полон"/>
+    <text name="production_menu_notify_high_outputs_tooltip" text="Показывать уведомления, когда хранилище продукции почти заполнено."/>
+    <text name="production_menu_low_input_threshold"         text="Порог нехватки сырья"/>
+    <text name="production_menu_low_input_threshold_tooltip" text="Процент заполнения, ниже которого сырья считается мало."/>
+    <text name="production_menu_high_output_threshold"       text="Порог заполнения склада"/>
+    <text name="production_menu_high_output_threshold_tooltip" text="Процент заполнения, выше которого хранилище продукции считается полным."/>
+    <text name="production_menu_notification_duration"       text="Длительность уведомлений"/>
+    <text name="production_menu_notification_duration_tooltip" text="Как долго уведомления отображаются на экране."/>
+
+    <!-- Setting option strings -->
+    <text name="production_setting_automanage_on"      text="Вкл."/>
+    <text name="production_setting_automanage_off"     text="Выкл."/>
+    <text name="production_setting_hide_inactive_on"   text="Скрыты"/>
+    <text name="production_setting_hide_inactive_off"  text="Видны"/>
+    <text name="production_setting_notify_on"          text="Вкл."/>
+    <text name="production_setting_notify_off"         text="Выкл."/>
+    <text name="production_setting_duration_3s"        text="3 секунды"/>
+    <text name="production_setting_duration_4s"        text="4 секунды"/>
+    <text name="production_setting_duration_5s"        text="5 секунд"/>
+    <text name="production_setting_duration_6s"        text="6 секунд"/>
+    <text name="production_setting_duration_8s"        text="8 секунд"/>
+    <text name="production_setting_duration_10s"       text="10 секунд"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Notifications                           -->
+    <!-- ============================================================ -->
+    <!-- %1=recipe name, %2=facility name -->
+    <text name="production_notify_started"           text="%s (%s): запущено."/>
+    <text name="production_notify_resumed"           text="%s (%s): возобновлено."/>
+    <!-- %1=recipe name, %2=facility name, %3=reason -->
+    <text name="production_notify_stopped"           text="%s (%s): остановлено. Причина: %s"/>
+    <!-- %1=recipe name, %2=facility name, %3=comma-separated input names -->
+    <text name="production_notify_out_of_inputs"     text="%s (%s): закончилось: %s"/>
+    <text name="production_notify_inputs_restored"   text="%s (%s): сырьё пополнено."/>
+    <text name="production_notify_low_inputs"        text="%s (%s): заканчивается сырьё: %s"/>
+    <text name="production_notify_high_outputs"      text="%s (%s): склад продукции почти полон: %s"/>
+
+    <!-- Reason strings -->
+    <text name="production_notify_reason_output_full"    text="Хранилище продукции заполнено"/>
+    <text name="production_notify_reason_out_of_inputs"  text="Нет сырья"/>
+    <text name="production_notify_reason_low_inputs"     text="Заканчивается сырьё"/>
+    <text name="production_notify_reason_unknown"        text="Неизвестно"/>
+    <!-- New: shown when AutoManager skips restart because of schedule -->
+    <text name="production_notify_reason_scheduled"      text="Вне запланированных месяцев или часов"/>
+
+    <!-- Location fallback strings -->
+    <text name="production_notify_unknown_location"      text="Неизвестное место"/>
+    <text name="production_notify_production_facility"   text="Производство"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Schedule Dialog                                   -->
+    <!-- ============================================================ -->
+    <!-- %s = recipe/production name -->
+    <text name="PS_DIALOG_TITLE"       text="График производства: %s"/>
+    <text name="PS_COL_MONTH"          text="Месяц"/>
+    <text name="PS_COL_STATE"          text="Состояние"/>
+    <text name="PS_COL_PEAK"           text="Сезонная цена"/>
+    <text name="PS_PEAK_MARK"          text="ПИК"/>
+    <text name="PS_STATE_ACTIVE"       text="Активно"/>
+    <text name="PS_STATE_INACTIVE"     text="Неактивно"/>
+    <text name="PS_BTN_ALL_TOGGLE"     text="Переключить все месяцы"/>
+    <text name="PS_BTN_ALL_TOGGLE_ON"  text="Все месяцы ВКЛ"/>
+    <text name="PS_BTN_ALL_TOGGLE_OFF" text="Все месяцы ВЫКЛ"/>
+    <text name="PS_BTN_SCHED_TOGGLE"   text="Вкл. / выкл. график"/>
+
+    <!-- Month names (FS25 period order: period 1 = March) -->
+    <text name="PS_MONTH_1"   text="Март"/>
+    <text name="PS_MONTH_2"   text="Апрель"/>
+    <text name="PS_MONTH_3"   text="Май"/>
+    <text name="PS_MONTH_4"   text="Июнь"/>
+    <text name="PS_MONTH_5"   text="Июль"/>
+    <text name="PS_MONTH_6"   text="Август"/>
+    <text name="PS_MONTH_7"   text="Сентябрь"/>
+    <text name="PS_MONTH_8"   text="Октябрь"/>
+    <text name="PS_MONTH_9"   text="Ноябрь"/>
+    <text name="PS_MONTH_10"  text="Декабрь"/>
+    <text name="PS_MONTH_11"  text="Январь"/>
+    <text name="PS_MONTH_12"  text="Февраль"/>
+
+    <!-- ============================================================ -->
+    <!-- Productions Insights / Logistics (1.0.0.2)                   -->
+    <!-- ============================================================ -->
+
+    <!-- Productions Insights -->
+    <text name="pi_tab_stock" text="Запасы"/>
+    <text name="pi_tab_profit" text="Рентабельность"/>
+    <text name="pi_tab_animals" text="Животные"/>
+    <text name="pi_tab_network" text="Сеть"/>
+    <text name="pi_tab_tasks" text="Этот месяц"/>
+
+    <!-- Column headers -->
+    <text name="pi_hdr_product" text="Продукт"/>
+    <text name="pi_hdr_stock" text="Запас"/>
+    <text name="pi_hdr_priceNow" text="Сейчас /1000 л"/>
+    <text name="pi_hdr_valueNow" text="Стоим. сейчас"/>
+    <text name="pi_hdr_bestMonth" text="Лучший месяц"/>
+    <text name="pi_hdr_bestValue" text="Лучш. стоим."/>
+    <text name="pi_hdr_alert" text="Оповещ."/>
+    <text name="pi_hdr_facility" text="Объект"/>
+    <text name="pi_hdr_recipe" text="Рецепт"/>
+    <text name="pi_hdr_cost1000" text="Затраты /1000 л"/>
+    <text name="pi_hdr_value1000" text="Стоим. /1000 л"/>
+    <text name="pi_hdr_profit1000" text="Прибыль /1000 л"/>
+    <text name="pi_hdr_profitMonth" text="Прибыль /мес."/>
+    <text name="pi_hdr_source" text="Источник"/>
+    <text name="pi_hdr_pen" text="Загон / группа"/>
+    <text name="pi_hdr_animals" text="Животные"/>
+    <text name="pi_hdr_age" text="Возраст"/>
+    <text name="pi_hdr_condition" text="Здоровье / запасы"/>
+    <text name="pi_hdr_value" text="Стоимость"/>
+    <text name="pi_hdr_advice" text="Совет"/>
+    <text name="pi_hdr_repro" text="Размн."/>
+    <text name="pi_hdr_building" text="Здание / продукт"/>
+    <text name="pi_hdr_role" text="Роль"/>
+    <text name="pi_hdr_level" text="Уровень"/>
+    <text name="pi_hdr_rule" text="Правило"/>
+    <text name="pi_hdr_thisMonth" text="Этот месяц"/>
+    <text name="pi_hdr_income" text="Итог"/>
+    <text name="pi_hdr_category" text="Категория"/>
+    <text name="pi_hdr_task" text="Задача"/>
+    <text name="pi_hdr_detail" text="Подробности"/>
+    <text name="pi_hdr_amount" text="Объём"/>
+    <text name="pi_hdr_count" text="Кол-во"/>
+    <text name="pi_hdr_price1000" text="Цена /1000 л"/>
+    <text name="pi_hdr_stockValue" text="Стоим. запаса"/>
+    <text name="pi_hdr_bestMonthPrice" text="Лучш. мес. /1000 л"/>
+    <text name="pi_hdr_viaRecipe" text="Через рецепт /1000 л"/>
+    <text name="pi_hdr_uplift" text="Доп. /1000 л"/>
+    <text name="pi_hdr_perCycle" text="За цикл"/>
+    <text name="pi_hdr_perMonth" text="За месяц"/>
+    <text name="pi_hdr_capacity" text="Вместимость"/>
+    <text name="pi_hdr_fill" text="Заполн."/>
+    <text name="pi_hdr_bestAge" text="Лучш. возр. продажи"/>
+    <text name="pi_hdr_lifetime" text="Прибыль при покупке"/>
+    <text name="pi_hdr_cheapest" text="Дешёвый корм"/>
+    <text name="pi_hdr_weight" text="Вес"/>
+
+    <!-- Buttons -->
+    <text name="pi_btn_details" text="Подробнее"/>
+    <text name="pi_btn_closeDetails" text="Закрыть подробности"/>
+    <text name="pi_btn_filter" text="Фильтр"/>
+    <text name="pi_btn_sort" text="Сортировка"/>
+    <text name="pi_btn_alert" text="Оповестить в лучш. месяц"/>
+    <text name="pi_btn_clearAlert" text="Снять оповещение"/>
+    <text name="pi_btn_mode" text="Правило выхода"/>
+    <text name="pi_btn_reserve" text="Резерв"/>
+    <text name="pi_btn_block" text="Блокировать"/>
+    <text name="pi_btn_unblock" text="Разблокировать"/>
+    <text name="pi_btn_priority" text="Приоритет"/>
+    <text name="pi_btn_target" text="Цель заполн."/>
+    <text name="pi_btn_accept" text="Принимать поставки"/>
+    <!-- Filters and labels -->
+    <text name="pi_filter_all" text="Все"/>
+    <text name="pi_filter_inStock" text="В наличии"/>
+    <text name="pi_filter_allSellable" text="Все продаваемые"/>
+    <text name="pi_sort_monthly" text="За месяц"/>
+    <text name="pi_sort_per1000" text="За 1000 л"/>
+    <text name="pi_recipeSource_owned" text="Своё"/>
+    <text name="pi_recipeSource_forSale" text="Продаётся"/>
+    <text name="pi_recipeSource_shop" text="Магазин"/>
+    <text name="pi_nodeKind_production" text="Производство"/>
+    <text name="pi_nodeKind_animals" text="Загон"/>
+    <text name="pi_nodeKind_silo" text="Силос / склад"/>
+    <text name="pi_source_silo" text="Силосы и склады"/>
+    <text name="pi_source_production" text="Производства"/>
+    <text name="pi_source_animals" text="Загоны"/>
+    <text name="pi_source_pallet" text="Поддоны"/>
+    <text name="pi_source_bale" text="Тюки"/>
+    <text name="pi_source_objectStorage" text="Склад объектов"/>
+    <text name="pi_source_vehicle" text="Техника и прицепы"/>
+    <text name="pi_total" text="Итого"/>
+    <text name="pi_now" text="Сейчас"/>
+    <text name="pi_peakNow" text="Лучший месяц!"/>
+    <text name="pi_alert_on" text="Оповещение задано"/>
+    <text name="pi_alert_peak" text="Оповещение: уведомить в лучший месяц"/>
+    <text name="pi_allYear" text="Весь год"/>
+    <text name="pi_auto" text="Автоматически"/>
+    <text name="pi_missing" text="Нет"/>
+    <text name="pi_months" text="%d мес."/>
+    <text name="pi_health" text="Здоровье %d%%"/>
+    <text name="pi_sold" text="продано: %s"/>
+    <text name="pi_role_in" text="Вход"/>
+    <text name="pi_role_out" text="Выход"/>
+    <text name="pi_rule_blocked" text="Заблокировано"/>
+    <text name="pi_rule_input" text="%s, заполнять до %d%%"/>
+    <text name="pi_rule_reserve" text="(оставить %d%%)"/>
+    <text name="pi_silo_open" text="Принимает"/>
+    <text name="pi_silo_closed" text="Закрыто"/>
+    <text name="pi_short_food" text="К"/>
+    <text name="pi_short_water" text="В"/>
+    <text name="pi_short_straw" text="С"/>
+    <text name="pi_supply_food" text="Корм"/>
+    <text name="pi_supply_water" text="Вода"/>
+    <text name="pi_supply_straw" text="Солома"/>
+
+    <!-- Detail views -->
+    <text name="pi_detail_where" text="Где находится"/>
+    <text name="pi_detail_sellPoints" text="Пункты продажи"/>
+    <text name="pi_detail_byMonth" text="Лучшая цена по месяцам"/>
+    <text name="pi_detail_bestUse" text="Выгоднее переработать"/>
+    <text name="pi_detail_inputs" text="Сырьё"/>
+    <text name="pi_detail_outputs" text="Продукция"/>
+    <text name="pi_detail_economics" text="Экономика"/>
+    <text name="pi_detail_supplies" text="Запасы"/>
+    <text name="pi_detail_groups" text="Группы"/>
+    <text name="pi_detail_feed" text="Группы корма"/>
+    <text name="pi_eco_cycles" text="Циклов в месяц"/>
+    <text name="pi_eco_running" text="Эксплуатац. расходы в месяц"/>
+    <text name="pi_eco_profitCycle" text="Прибыль за цикл"/>
+    <text name="pi_eco_profitMonth" text="Прибыль в месяц (работа весь месяц)"/>
+    <text name="pi_eco_outputMonth" text="Основная продукция в месяц"/>
+    <text name="pi_eco_price" text="Цена покупки"/>
+    <text name="pi_eco_payback" text="Окупится через"/>
+    <text name="pi_eco_feedMonth" text="Расходы на корм в месяц"/>
+    <text name="pi_eco_outputValue" text="Стоимость продукции в месяц"/>
+    <text name="pi_eco_net" text="Итог в месяц"/>
+    <text name="pi_pen_summary" text="%s - животные: %d / %d, свободно: %d - стоимость: %s"/>
+
+    <!-- Notes -->
+    <text name="pi_note_empty" text="Здесь пока нечего показать."/>
+    <text name="pi_note_error" text="Не удалось построить этот вид - см. log.txt."/>
+    <text name="pi_note_noStock" text="Этого продукта на ферме нет."/>
+    <text name="pi_note_noSellPoint" text="Сейчас ни один пункт продажи не покупает этот продукт."/>
+    <text name="pi_note_sellDirect" text="Ни один рецепт не выгоднее прямой продажи на ваш порог совета."/>
+    <text name="pi_note_noAlert" text="Для этого продукта нет ценового оповещения."/>
+    <text name="pi_note_profit" text="Имеющееся сырьё, которое где-то продаётся, оценивается по цене продажи; сырьё, которое пришлось бы покупать, — по цене магазина. Продукция оценивается по вашей базе цен. Месячная прибыль предполагает работу рецепта весь месяц. * = часть цен сырья оценочная."/>
+    <text name="pi_note_shared" text="Это производство делит мощность: активные рецепты (%d) получают равные доли, поэтому месячные значения делятся соответственно."/>
+    <text name="pi_note_estimated" text="Некоторые цены оценочные, так как ни один пункт продажи не покупает этот продукт."/>
+    <text name="pi_note_unpricedDetail" text="Ни один пункт продажи не покупает основной продукт, поэтому рецепт не ранжируется."/>
+    <text name="pi_note_unpriced" text="Скрыто рецептов: %d. Ни один пункт продажи не покупает их основной продукт, поэтому их прибыль нельзя оценить."/>
+    <text name="pi_note_feedSerial" text="В этом загоне группы корма взаимозаменяемы: для расчёта затрат берётся самая дешёвая."/>
+    <text name="pi_note_feedParallel" text="В этом загоне группы корма сочетаются: затраты считаются по взвешенной смеси."/>
+    <text name="pi_note_animals" text="Значения основаны на данных о животных этой карты; лучший возраст продажи сопоставляет цену продажи с затратами на корм до этого момента."/>
+    <text name="pi_note_networkOff" text="Логистика производств выключена. Правила можно подготовить здесь; включите её в настройках."/>
+    <text name="pi_note_networkClient" text="Данные об активности отслеживает хост."/>
+
+    <!-- Field states and jobs -->
+    <!-- Animal advice -->
+    <text name="pi_advice_keep" text="Пусть производит"/>
+    <text name="pi_advice_sell" text="Продать сейчас"/>
+    <text name="pi_advice_grow" text="Растить до %d мес."/>
+    <text name="pi_advice_health" text="Сначала вылечить"/>
+    <text name="pi_advice_pastPeak" text="Пик пройден - продать"/>
+    <text name="pi_advice_evaluate" text="Решить, продавать ли"/>
+    <text name="pi_advice_ride" text="Ежедневно катать и чистить"/>
+
+    <!-- This Month -->
+    <text name="pi_hud_nothing" text="Ничего срочного"/>
+    <text name="pi_taskCat_sell" text="Продажа"/>
+    <text name="pi_taskCat_collect" text="Сбор"/>
+    <text name="pi_taskCat_vehicle" text="Техника"/>
+    <text name="pi_taskCat_animals" text="Животные"/>
+    <text name="pi_taskCat_production" text="Производства"/>
+    <text name="pi_task_alert" text="Продать: %s - %s /1000 л, где: %s"/>
+    <text name="pi_task_peak" text="Лучший месяц для продажи: %s (в наличии: %s)"/>
+    <text name="pi_task_bales" text="Собрать тюки с полей: %d × %s"/>
+    <text name="pi_task_vehicle" text="Разгрузить %s: %s %s"/>
+    <text name="pi_task_supply" text="%s: %s - %s"/>
+    <text name="pi_task_health" text="%s: животные в плохом здоровье"/>
+    <text name="pi_task_lowInput" text="%s: мало - %s (%s)"/>
+    <text name="pi_task_fullOutput" text="%s: почти полон - %s (%s)"/>
+    <!-- Notifications -->
+    <text name="pi_notify_alert" text="Ценовое оповещение: %s - %s /1000 л, где: %s"/>
+    <!-- Logistics rules -->
+    <text name="pl_mode_0" text="Как в игре"/>
+    <text name="pl_mode_1" text="Держать"/>
+    <text name="pl_mode_2" text="Снабжать"/>
+    <text name="pl_mode_3" text="В силос"/>
+    <text name="pl_mode_4" text="Продать сейчас"/>
+    <text name="pl_mode_5" text="Продать в лучш. мес."/>
+    <text name="pl_mode_6" text="Снабжать, излишки продать"/>
+    <text name="pl_priority_1" text="Низкий"/>
+    <text name="pl_priority_2" text="Обычный"/>
+    <text name="pl_priority_3" text="Высокий"/>
+
+    <!-- Settings -->
+    <text name="pi_menu_section_insights" text="Производства: аналитика"/>
+    <text name="pi_menu_section_logistics" text="Производства: логистика"/>
+    <text name="pi_menu_section_gameplay" text="Производства: игровой процесс"/>
+    <text name="pi_setting_off" text="Выкл."/>
+    <text name="pi_setting_farmWide" text="Вся ферма"/>
+    <text name="pi_setting_priceCurrent" text="Текущая цена"/>
+    <text name="pi_setting_pricePeak" text="Цена лучшего месяца"/>
+    <text name="pi_setting_insightsAnimalThreshold" text="Предупр. о запасах животных"/>
+    <text name="pi_setting_insightsAnimalThreshold_tooltip" text="Предупреждать, когда корм, вода или солома в загоне падают до этого уровня. 0% — только когда пусто."/>
+    <text name="pi_setting_insightsVehicleFullSize" text="Объём полного прицепа"/>
+    <text name="pi_setting_insightsVehicleFullSize_tooltip" text="Показывать только полные прицепы и технику с вместимостью не меньше этой."/>
+    <text name="pi_setting_insightsFreeWater" text="Бесплатная вода"/>
+    <text name="pi_setting_insightsFreeWater_tooltip" text="Считать воду бесплатной в расчётах рецептов и корма (например, если вы берёте её из озера)."/>
+    <text name="pi_setting_insightsPriceBasis" text="База цен продукции"/>
+    <text name="pi_setting_insightsPriceBasis_tooltip" text="Оценивать продукты по лучшей цене сегодня или по лучшей цене их лучшего месяца (если вы храните и продаёте тогда)."/>
+    <text name="pi_setting_insightsAdviceThreshold" text="Порог совета о переработке"/>
+    <text name="pi_setting_insightsAdviceThreshold_tooltip" text="Предлагать рецепт, только если он приносит на 1000 л минимум настолько больше, чем прямая продажа продукта."/>
+    <text name="pi_setting_logisticsEnabled" text="Логистическая сеть"/>
+    <text name="pi_setting_logisticsEnabled_tooltip" text="Каждый игровой час перемещать продукты между вашими производствами, загонами и силосами по правилам на вкладке «Сеть»."/>
+    <text name="pi_setting_logisticsScope" text="Радиус снабжения"/>
+    <text name="pi_setting_logisticsScope_tooltip" text="Вся ферма или только источники в пределах этого расстояния от здания, которому они нужны."/>
+    <text name="pi_setting_logisticsIncludeAnimals" text="Включить загоны"/>
+    <text name="pi_setting_logisticsIncludeAnimals_tooltip" text="Снабжать загоны кормом, водой и соломой из сети и позволять поставлять или продавать их продукцию (молоко, навоз ...)."/>
+    <text name="pi_setting_logisticsIncludeSilos" text="Включить силосы и склады"/>
+    <text name="pi_setting_logisticsIncludeSilos_tooltip" text="Позволить силосам и складам снабжать здания и принимать хранимые продукты."/>
+    <text name="pi_setting_logisticsDefaultTarget" text="Цель заполнения по умолч."/>
+    <text name="pi_setting_logisticsDefaultTarget_tooltip" text="Насколько заполненным держится сырьё, если у здания нет своей цели."/>
+    <text name="pi_setting_logisticsTransportRate" text="Стоимость перевозки"/>
+    <text name="pi_setting_logisticsTransportRate_tooltip" text="Взимается за каждые 1000 л на км, перевезённые сетью."/>
+    <text name="pi_setting_logisticsAutoWater" text="Автоматическая вода"/>
+    <text name="pi_setting_logisticsAutoWater_tooltip" text="Пополнять воду производствам и загонам, которым она нужна, по цене воды, указанной ниже."/>
+    <text name="pi_setting_logisticsWaterPrice" text="Цена воды /1000 л"/>
+    <text name="pi_setting_logisticsWaterPrice_tooltip" text="Сколько стоит автоматическая вода."/>
+    <text name="pi_setting_gpWaterNoValue" text="Вода не продаётся"/>
+    <text name="pi_setting_gpWaterNoValue_tooltip" text="Пункты продажи ничего не платят за воду, поэтому бесплатную озёрную воду нельзя превратить в деньги."/>
+    <text name="pi_setting_gpGrapeYield" text="Урожай винограда"/>
+    <text name="pi_setting_gpGrapeYield_tooltip" text="Умножает количество литров, собранных с винограда."/>
+    <text name="pi_setting_gpOliveYield" text="Урожай оливок"/>
+    <text name="pi_setting_gpOliveYield_tooltip" text="Умножает количество литров, собранных с оливок."/>
+    <text name="pi_setting_gpHorseValue" text="Стоимость лошадей"/>
+    <text name="pi_setting_gpHorseValue_tooltip" text="Умножает цену продажи лошадей."/>
+    <text name="pi_setting_gpPigValue" text="Стоимость свиней"/>
+    <text name="pi_setting_gpPigValue_tooltip" text="Умножает цену продажи свиней."/>
+    <text name="pi_setting_gpBeefValue" text="Стоимость мясного скота"/>
+    <text name="pi_setting_gpBeefValue_tooltip" text="Умножает цену продажи скота, не дающего молока. Молочные коровы не меняются."/>
+
+    <!-- ============================================================ -->
+    <!-- 1.0.0.3: purchasing, pallets, mutes, HUD, hours, help        -->
+    <!-- ============================================================ -->
+    <text name="input_PM_TOGGLE_HUD" text="HUD производств вкл. / выкл."/>
+
+    <!-- Permissions -->
+    <text name="pm_noPermission" text="У вас нет прав на управление производствами этой фермы."/>
+    <text name="pm_noPermissionAdmin" text="Только администратор может изменить эту настройку."/>
+
+    <!-- Buying inputs -->
+    <text name="pi_btn_buy" text="Купить сырьё"/>
+    <text name="pm_buy_title" text="Купить сырьё"/>
+    <text name="pm_buy_head" text="Доставка: %s"/>
+    <text name="pm_buy_line" text="%s: %s за %s"/>
+    <text name="pm_buy_unbuyable" text="Нельзя купить: %s"/>
+    <text name="pm_buy_fee" text="Плата за доставку: %s"/>
+    <text name="pm_buy_total" text="Итого: %s"/>
+    <text name="pm_buy_nothing" text="Нечего покупать: сырьё уже на уровне цели заполнения или его нельзя купить."/>
+    <text name="pm_buy_noMoney" text="Недостаточно денег: нужно %s."/>
+    <text name="pm_buy_done" text="Доставлено %s, куда: %s, стоимость: %s."/>
+
+    <!-- Pallets -->
+    <text name="pi_btn_takeOut" text="Выдать поддон"/>
+    <text name="pm_takeOut_done" text="Поддон (%s) с %s размещён: %s."/>
+    <text name="pm_takeOut_failed" text="Не удалось разместить поддон: %s."/>
+    <text name="pm_pallet_blocked" text="%s: зона поддонов заблокирована, продукцию нельзя разместить."/>
+    <text name="pi_task_palletBlocked" text="%s: зона поддонов заблокирована"/>
+
+    <!-- Mutes -->
+    <text name="pi_btn_mute" text="Заглушить"/>
+    <text name="pi_btn_unmute" text="Вкл. оповещения"/>
+    <text name="pi_muted" text="Заглушено"/>
+    <text name="pi_filter_showMuted" text="Показать заглуш."/>
+    <text name="pi_filter_hideMuted" text="Скрыть заглуш."/>
+
+    <!-- HUD -->
+    <text name="pi_hud_title" text="Производства: задач: %d"/>
+    <text name="pi_hud_more" text="+ ещё %d (вкладка «Этот месяц»)"/>
+    <text name="pi_menu_section_hud" text="Производства: HUD"/>
+    <text name="pi_setting_hudEnabled" text="HUD проблем"/>
+    <text name="pi_setting_hudEnabled_tooltip" text="Показывать на экране текущие проблемы с производством, животными и продажами, пока они не устранены. Правый Shift + H включает и выключает его."/>
+    <text name="pi_setting_hudPosition" text="Позиция HUD"/>
+    <text name="pi_setting_hudPosition_tooltip" text="Угол экрана, в котором показывается HUD проблем."/>
+    <text name="pi_setting_hudScale" text="Размер HUD"/>
+    <text name="pi_setting_hudScale_tooltip" text="Размер текста HUD проблем."/>
+    <text name="pi_setting_hudLines" text="Строки HUD"/>
+    <text name="pi_setting_hudLines_tooltip" text="Максимум проблем в списке одновременно; остальные только подсчитываются."/>
+    <text name="pi_setting_hudMinSeverity" text="HUD показывает"/>
+    <text name="pi_setting_hudMinSeverity_tooltip" text="Показывать предупреждения и срочные проблемы или только срочные."/>
+    <text name="pi_hudPos_1" text="Слева вверху"/>
+    <text name="pi_hudPos_2" text="Справа вверху"/>
+    <text name="pi_hudPos_3" text="Слева внизу"/>
+    <text name="pi_hudPos_4" text="Справа внизу"/>
+    <text name="pi_severity_2" text="Предупр. и срочные"/>
+    <text name="pi_severity_3" text="Только срочные"/>
+
+    <!-- Purchasing settings -->
+    <text name="pi_menu_section_trade" text="Производства: закупки"/>
+    <text name="pi_setting_tradeMarkup" text="Наценка на закупку"/>
+    <text name="pi_setting_tradeMarkup_tooltip" text="Добавляется к цене магазина для сырья, купленного через Менеджер производств."/>
+    <text name="pi_setting_tradeDeliveryBase" text="Плата за заказ"/>
+    <text name="pi_setting_tradeDeliveryBase_tooltip" text="Фиксированная плата за каждую доставку."/>
+    <text name="pi_setting_tradeDeliveryPer1000" text="Доставка за 1000 л"/>
+    <text name="pi_setting_tradeDeliveryPer1000_tooltip" text="Взимается за каждые доставленные 1000 л сверх фиксированной платы."/>
+    <text name="pi_setting_tradeFillTarget" text="Покупать до"/>
+    <text name="pi_setting_tradeFillTarget_tooltip" text="Насколько покупка заполняет каждое сырьё."/>
+
+    <!-- Logistics split / production speed -->
+    <text name="pi_setting_logisticsSplitMode" text="Деление при нехватке"/>
+    <text name="pi_setting_logisticsSplitMode_tooltip" text="Когда на всех не хватает: сначала обслужить самое срочное здание, дать каждому зданию равную долю или делить пропорционально потребности. Приоритеты по-прежнему учитываются первыми."/>
+    <text name="pi_split_1" text="Сначала срочные"/>
+    <text name="pi_split_2" text="Равные доли"/>
+    <text name="pi_split_3" text="По потребности"/>
+    <text name="pi_setting_gpProductionSpeed" text="Скорость производства"/>
+    <text name="pi_setting_gpProductionSpeed_tooltip" text="Как быстро работает каждое производство. Расходы в час меняются вместе с ней, поэтому каждый цикл стоит столько же."/>
+
+    <!-- Schedule hours -->
+    <text name="PS_ROW_START" text="Час начала"/>
+    <text name="PS_ROW_END" text="Час конца"/>
+    <text name="PS_HOURS_ALLDAY" text="Весь день"/>
+
+    <!-- Logistics page values -->
+    <text name="ui_na" text="Н/Д"/>
+    <text name="ui_dest_notSet" text="Не задано"/>
+    <text name="ui_dest_full" text="Полон"/>
+    <text name="ui_out_storing" text="Хранение"/>
+    <text name="ui_out_selling" text="Продажа"/>
+    <text name="ui_out_distributing" text="Развоз"/>
+    <text name="ui_unknownRecipe" text="Неизвестный рецепт"/>
+    <text name="ui_noRecipes" text="Нет рецептов"/>
+    <text name="ui_noActiveRecipes" text="Нет активных рецептов"/>
+    <text name="ui_err_noOutput" text="У этого рецепта нет продукции для изменения."/>
+    <text name="ui_export_none" text="Нет данных о производстве для экспорта."/>
+    <text name="ui_export_failed" text="Экспорт не удался."/>
+    <text name="ui_export_done" text="Экспорт выполнен. Сохранено как %s в modSettings/ProductionManagerDump."/>
+    <text name="ui_perMonth" text="%s/мес."/>
+    <text name="ui_estPallets" text="~%.1f/мес."/>
+    <text name="ui_estLiters" text="~%s л/мес."/>
+
+    <!-- Help tab -->
+    <text name="pi_tab_help" text="Справка"/>
+    <text name="pi_hdr_topic" text="Тема"/>
+    <text name="pi_help_overview" text="Сырьё, продукция, рецепты"/>
+    <text name="pi_help_overview_text" text="Уровни заполнения всех ваших производств, продукция на поддонах и в месяц, а также каждый рецепт с ингредиентами и статусом."/>
+    <text name="pi_help_logistics" text="Вкладка «Логистика»"/>
+    <text name="pi_help_logistics_text" text="Выберите рецепт: смените режим выхода, включите или выключите его, откройте график, купите сырьё или заглушите оповещения здания."/>
+    <text name="pi_help_schedule" text="Графики"/>
+    <text name="pi_help_schedule_text" text="Отметьте месяцы, когда рецепт может работать, и задайте часы начала и конца. Вне их он приостановлен, в их пределах возобновляется. Графики сохраняются вместе с сохранением игры."/>
+    <text name="pi_help_buy" text="Покупка сырья"/>
+    <text name="pi_help_buy_text" text="Покупка заполняет сырьё рецепта до цели закупки по цене магазина плюс наценка и плата за доставку. Перед оплатой вы видите полную стоимость."/>
+    <text name="pi_help_takeOut" text="Поддоны"/>
+    <text name="pi_help_takeOut_text" text="На вкладке «Сеть» кнопка «Выдать поддон» перемещает хранимую продукцию на поддон в зоне поддонов здания. О заблокированной зоне сообщается сразу."/>
+    <text name="pi_help_stock" text="Запасы"/>
+    <text name="pi_help_stock_text" text="Всё, чем владеет ферма, с оценкой сейчас и в лучший месяц. В подробностях: где это находится, все пункты продажи, цены по месяцам и более выгодные рецепты."/>
+    <text name="pi_help_profit" text="Рентабельность"/>
+    <text name="pi_help_profit_text" text="Каждый рецепт, который у вас есть или можно купить на карте или в магазине, в сравнении за 1000 л и за месяц, со сроком окупаемости."/>
+    <text name="pi_help_animals" text="Животные"/>
+    <text name="pi_help_animals_text" text="Возраст, здоровье, стоимость и совет для каждой группы, а также запасы, расходы на корм и продукция в месяц."/>
+    <text name="pi_help_network" text="Сеть"/>
+    <text name="pi_help_network_text" text="Правила необязательной логистической сети: что каждое здание поставляет, хранит или продаёт и что принимает. Включите сеть в настройках."/>
+    <text name="pi_help_tasks" text="Этот месяц"/>
+    <text name="pi_help_tasks_text" text="Всё, что нужно сделать сейчас. Заглушите неинтересную задачу; фильтр показывает заглушённые задачи, чтобы их можно было вернуть."/>
+    <text name="pi_help_hud" text="HUD и клавиши"/>
+    <text name="pi_help_hud_text" text="Правый Shift + P открывает этот экран, Правый Shift + H показывает или скрывает HUD проблем. Обе клавиши можно изменить в настройках управления."/>
+    <text name="pi_help_multiplayer" text="Мультиплеер"/>
+    <text name="pi_help_multiplayer_text" text="Администраторы меняют общие настройки сервера. Правила, графики и закупки требуют права на управление производствами фермы. Заглушения, оповещения и HUD — личные."/>
+  </texts>
+</l10n>

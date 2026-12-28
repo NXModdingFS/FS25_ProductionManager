@@ -91,7 +91,7 @@ function ProductionOverview:setupInGameMenu()
 end
 
 function ProductionOverview:loadMap(name)
-	print("Production Manager - ModHub V1.0.0.0 - Development V1.0.0.4")
+	print("Production Manager - v1.0.0.3")
 
 	-- Defensive: a menu-injection problem must never break the working dialog.
 	local ok, err = pcall(function() ProductionOverview:setupInGameMenu() end)

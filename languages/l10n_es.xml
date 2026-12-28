@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+  <texts>
+    <!-- ============================================================ -->
+    <!-- Production Manager - Main Dialog UI                          -->
+    <!-- ============================================================ -->
+    <text name="input_SHOW_PRODUCTION_DLG" text="Gestor de producciones" />
+    <text name="ui_productionDlg_title" text="Gestor de producciones"/>
+
+    <text name="ui_productionDlg_btnShowOutputs"     text="Ver salidas"/>
+    <text name="ui_productionDlg_btnShowInputs"      text="Ver entradas"/>
+    <text name="ui_productionDlg_btnShowRecipes"     text="Ver recetas"/>
+    <text name="ui_productionDlg_btnShowFillTypes"   text="Ver productos"/>
+    <text name="ui_productionDlg_btnShowFinances"    text="Ver finanzas"/>
+    <text name="ui_productionDlg_btnHideFinances"    text="Ocultar finanzas"/>
+    <text name="ui_productionDlg_btnShowLogistics"   text="Ver logística"/>
+    <text name="ui_productionDlg_btnHideLogistics"   text="Ocultar logística"/>
+    <text name="ui_productionDlg_btnChangeOutput"    text="Cambiar salida"/>
+    <text name="ui_productionDlg_btnActivate"        text="Activar"/>
+    <text name="ui_productionDlg_btnDeactivate"      text="Desactivar"/>
+    <!-- Schedule button: only visible on the Logistics page when a recipe row is selected -->
+    <text name="ui_productionDlg_btnSchedule"        text="Horario"/>
+    <text name="ui_productionDlg_btnExportCSV"       text="Exportar CSV"/>
+    <text name="ui_productionDlg_btnClose"           text="Cerrar"/>
+
+    <!-- Column headers -->
+    <text name="ui_productionDlg_hbName"             text="Nombre"/>
+    <text name="ui_productionDlg_hbInputs"           text="Entradas"/>
+    <text name="ui_productionDlg_hbOutputs"          text="Salidas"/>
+    <text name="ui_productionDlg_hbRecipes"          text="Recetas"/>
+    <text name="ui_productionDlg_hbRevenue"          text="Ingresos"/>
+    <text name="ui_productionDlg_hbCosts"            text="Costes"/>
+    <text name="ui_productionDlg_hbProfit"           text="Beneficio neto"/>
+    <text name="ui_productionDlg_hbDistributed"      text="Distribuido"/>
+    <text name="ui_productionDlg_hbBestPrice"        text="Mejor venta (/1000L)"/>
+    <text name="ui_productionDlg_hbProduct"          text="Producto"/>
+    <text name="ui_productionDlg_hbStored"           text="Almacenado"/>
+    <text name="ui_productionDlg_hbInPallets"        text="En palés"/>
+    <text name="ui_productionDlg_hbEstPerMonth"      text="Est. /mes"/>
+    <text name="ui_productionDlg_outNone"            text="Sin salidas"/>
+    <!-- In-game menu tab -->
+    <text name="ui_refresh"                          text="Actualizar"/>
+    <text name="ui_tab_inputs"                       text="Entradas"/>
+    <text name="ui_tab_outputs"                      text="Salidas"/>
+    <text name="ui_tab_recipes"                      text="Recetas"/>
+    <text name="ui_tab_finances"                     text="Finanzas"/>
+    <text name="ui_tab_logistics"                    text="Logística"/>
+    <text name="ui_productionDlg_hbRecipe"           text="Receta"/>
+    <text name="ui_productionDlg_hbCyclesPerMonth"   text="Ciclos/mes"/>
+    <text name="ui_productionDlg_hbSupplyDuration"   text="Reserva"/>
+    <text name="ui_productionDlg_hbOutputMode"       text="Salida"/>
+    <text name="ui_productionDlg_hbLocation"         text="Destino"/>
+    <text name="ui_productionDlg_hbStatus"           text="Estado"/>
+    <text name="ui_productionDlg_hbIngredients"      text="Ingredientes"/>
+
+    <!-- Row status labels -->
+    <text name="ui_prodmgr_status_active"            text="Activa"/>
+    <text name="ui_prodmgr_status_inactive"          text="Inactiva"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Settings Menu                           -->
+    <!-- ============================================================ -->
+    <text name="production_menu_section_title"               text="Gestor de producciones"/>
+    <text name="production_menu_automanage"                  text="Gestión automática"/>
+    <text name="production_menu_automanage_tooltip"          text="Reinicia automáticamente las producciones detenidas cuando hay entradas disponibles y las salidas no están llenas."/>
+    <text name="production_menu_hide_inactive"               text="Ocultar inactivas"/>
+    <text name="production_menu_hide_inactive_tooltip"       text="Oculta las instalaciones de producción sin recetas activas."/>
+    <text name="production_menu_notify_smart_control"        text="Aviso: control automático"/>
+    <text name="production_menu_notify_smart_control_tooltip" text="Muestra avisos cuando las producciones se inician, se detienen o se reanudan automáticamente."/>
+    <text name="production_menu_notify_low_inputs"           text="Aviso: entradas bajas"/>
+    <text name="production_menu_notify_low_inputs_tooltip"   text="Muestra avisos cuando el nivel de las entradas es bajo o están vacías."/>
+    <text name="production_menu_notify_high_outputs"         text="Aviso: salidas altas"/>
+    <text name="production_menu_notify_high_outputs_tooltip" text="Muestra avisos cuando el almacén de salida está casi lleno."/>
+    <text name="production_menu_low_input_threshold"         text="Umbral de entrada baja"/>
+    <text name="production_menu_low_input_threshold_tooltip" text="Porcentaje de llenado por debajo del cual una entrada se considera baja."/>
+    <text name="production_menu_high_output_threshold"       text="Umbral de salida alta"/>
+    <text name="production_menu_high_output_threshold_tooltip" text="Porcentaje de llenado por encima del cual una salida se considera llena."/>
+    <text name="production_menu_notification_duration"       text="Duración de avisos"/>
+    <text name="production_menu_notification_duration_tooltip" text="Cuánto tiempo se muestran los avisos en pantalla."/>
+
+    <!-- Setting option strings -->
+    <text name="production_setting_automanage_on"      text="Activado"/>
+    <text name="production_setting_automanage_off"     text="Desactivado"/>
+    <text name="production_setting_hide_inactive_on"   text="Ocultas"/>
+    <text name="production_setting_hide_inactive_off"  text="Visibles"/>
+    <text name="production_setting_notify_on"          text="Activado"/>
+    <text name="production_setting_notify_off"         text="Desactivado"/>
+    <text name="production_setting_duration_3s"        text="3 segundos"/>
+    <text name="production_setting_duration_4s"        text="4 segundos"/>
+    <text name="production_setting_duration_5s"        text="5 segundos"/>
+    <text name="production_setting_duration_6s"        text="6 segundos"/>
+    <text name="production_setting_duration_8s"        text="8 segundos"/>
+    <text name="production_setting_duration_10s"       text="10 segundos"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Notifications                           -->
+    <!-- ============================================================ -->
+    <!-- %1=recipe name, %2=facility name -->
+    <text name="production_notify_started"           text="%s en %s se ha iniciado."/>
+    <text name="production_notify_resumed"           text="%s en %s se ha reanudado."/>
+    <!-- %1=recipe name, %2=facility name, %3=reason -->
+    <text name="production_notify_stopped"           text="%s en %s se ha detenido. Motivo: %s"/>
+    <!-- %1=recipe name, %2=facility name, %3=comma-separated input names -->
+    <text name="production_notify_out_of_inputs"     text="%s en %s se ha quedado sin: %s"/>
+    <text name="production_notify_inputs_restored"   text="%s en %s: se han repuesto las entradas."/>
+    <text name="production_notify_low_inputs"        text="%s en %s: quedan pocas entradas: %s"/>
+    <text name="production_notify_high_outputs"      text="%s en %s: salidas casi llenas: %s"/>
+
+    <!-- Reason strings -->
+    <text name="production_notify_reason_output_full"    text="Almacén de salida lleno"/>
+    <text name="production_notify_reason_out_of_inputs"  text="Sin entradas"/>
+    <text name="production_notify_reason_low_inputs"     text="Pocas entradas"/>
+    <text name="production_notify_reason_unknown"        text="Desconocido"/>
+    <!-- New: shown when AutoManager skips restart because of schedule -->
+    <text name="production_notify_reason_scheduled"      text="Fuera de los meses u horas programados"/>
+
+    <!-- Location fallback strings -->
+    <text name="production_notify_unknown_location"      text="Ubicación desconocida"/>
+    <text name="production_notify_production_facility"   text="Instalación de producción"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Schedule Dialog                                   -->
+    <!-- ============================================================ -->
+    <!-- %s = recipe/production name -->
+    <text name="PS_DIALOG_TITLE"       text="Horario de producción: %s"/>
+    <text name="PS_COL_MONTH"          text="Mes"/>
+    <text name="PS_COL_STATE"          text="Estado"/>
+    <text name="PS_COL_PEAK"           text="Precio estacional"/>
+    <text name="PS_PEAK_MARK"          text="PICO"/>
+    <text name="PS_STATE_ACTIVE"       text="Activo"/>
+    <text name="PS_STATE_INACTIVE"     text="Inactivo"/>
+    <text name="PS_BTN_ALL_TOGGLE"     text="Alternar todos los meses"/>
+    <text name="PS_BTN_ALL_TOGGLE_ON"  text="Todos los meses SÍ"/>
+    <text name="PS_BTN_ALL_TOGGLE_OFF" text="Todos los meses NO"/>
+    <text name="PS_BTN_SCHED_TOGGLE"   text="Activar / desactivar horario"/>
+
+    <!-- Month names (FS25 period order: period 1 = March) -->
+    <text name="PS_MONTH_1"   text="Marzo"/>
+    <text name="PS_MONTH_2"   text="Abril"/>
+    <text name="PS_MONTH_3"   text="Mayo"/>
+    <text name="PS_MONTH_4"   text="Junio"/>
+    <text name="PS_MONTH_5"   text="Julio"/>
+    <text name="PS_MONTH_6"   text="Agosto"/>
+    <text name="PS_MONTH_7"   text="Septiembre"/>
+    <text name="PS_MONTH_8"   text="Octubre"/>
+    <text name="PS_MONTH_9"   text="Noviembre"/>
+    <text name="PS_MONTH_10"  text="Diciembre"/>
+    <text name="PS_MONTH_11"  text="Enero"/>
+    <text name="PS_MONTH_12"  text="Febrero"/>
+
+    <!-- ============================================================ -->
+    <!-- Productions Insights / Logistics (1.0.0.2)                   -->
+    <!-- ============================================================ -->
+
+    <!-- Productions Insights -->
+    <text name="pi_tab_stock" text="Stock"/>
+    <text name="pi_tab_profit" text="Rentabilidad"/>
+    <text name="pi_tab_animals" text="Animales"/>
+    <text name="pi_tab_network" text="Red"/>
+    <text name="pi_tab_tasks" text="Este mes"/>
+
+    <!-- Column headers -->
+    <text name="pi_hdr_product" text="Producto"/>
+    <text name="pi_hdr_stock" text="Stock"/>
+    <text name="pi_hdr_priceNow" text="Ahora /1000 L"/>
+    <text name="pi_hdr_valueNow" text="Valor actual"/>
+    <text name="pi_hdr_bestMonth" text="Mejor mes"/>
+    <text name="pi_hdr_bestValue" text="Mejor valor"/>
+    <text name="pi_hdr_alert" text="Alerta"/>
+    <text name="pi_hdr_facility" text="Instalación"/>
+    <text name="pi_hdr_recipe" text="Receta"/>
+    <text name="pi_hdr_cost1000" text="Coste /1000 L"/>
+    <text name="pi_hdr_value1000" text="Valor /1000 L"/>
+    <text name="pi_hdr_profit1000" text="Benef. /1000 L"/>
+    <text name="pi_hdr_profitMonth" text="Benef. /mes"/>
+    <text name="pi_hdr_source" text="Origen"/>
+    <text name="pi_hdr_pen" text="Corral / grupo"/>
+    <text name="pi_hdr_animals" text="Animales"/>
+    <text name="pi_hdr_age" text="Edad"/>
+    <text name="pi_hdr_condition" text="Salud / suministros"/>
+    <text name="pi_hdr_value" text="Valor"/>
+    <text name="pi_hdr_advice" text="Consejo"/>
+    <text name="pi_hdr_repro" text="Repro."/>
+    <text name="pi_hdr_building" text="Edificio / producto"/>
+    <text name="pi_hdr_role" text="Función"/>
+    <text name="pi_hdr_level" text="Nivel"/>
+    <text name="pi_hdr_rule" text="Regla"/>
+    <text name="pi_hdr_thisMonth" text="Este mes"/>
+    <text name="pi_hdr_income" text="Neto"/>
+    <text name="pi_hdr_category" text="Categoría"/>
+    <text name="pi_hdr_task" text="Tarea"/>
+    <text name="pi_hdr_detail" text="Detalles"/>
+    <text name="pi_hdr_amount" text="Cantidad"/>
+    <text name="pi_hdr_count" text="Número"/>
+    <text name="pi_hdr_price1000" text="Precio /1000 L"/>
+    <text name="pi_hdr_stockValue" text="Valor del stock"/>
+    <text name="pi_hdr_bestMonthPrice" text="Mejor mes /1000 L"/>
+    <text name="pi_hdr_viaRecipe" text="Con receta /1000 L"/>
+    <text name="pi_hdr_uplift" text="Extra /1000 L"/>
+    <text name="pi_hdr_perCycle" text="Por ciclo"/>
+    <text name="pi_hdr_perMonth" text="Por mes"/>
+    <text name="pi_hdr_capacity" text="Capacidad"/>
+    <text name="pi_hdr_fill" text="Llenado"/>
+    <text name="pi_hdr_bestAge" text="Mejor edad de venta"/>
+    <text name="pi_hdr_lifetime" text="Beneficio si es nuevo"/>
+    <text name="pi_hdr_cheapest" text="Alimento más barato"/>
+    <text name="pi_hdr_weight" text="Peso"/>
+
+    <!-- Buttons -->
+    <text name="pi_btn_details" text="Detalles"/>
+    <text name="pi_btn_closeDetails" text="Cerrar detalles"/>
+    <text name="pi_btn_filter" text="Filtrar"/>
+    <text name="pi_btn_sort" text="Ordenar"/>
+    <text name="pi_btn_alert" text="Alerta en mejor mes"/>
+    <text name="pi_btn_clearAlert" text="Quitar alerta"/>
+    <text name="pi_btn_mode" text="Regla de salida"/>
+    <text name="pi_btn_reserve" text="Reservar"/>
+    <text name="pi_btn_block" text="Bloquear"/>
+    <text name="pi_btn_unblock" text="Desbloquear"/>
+    <text name="pi_btn_priority" text="Prioridad"/>
+    <text name="pi_btn_target" text="Objetivo"/>
+    <text name="pi_btn_accept" text="Aceptar entregas"/>
+    <!-- Filters and labels -->
+    <text name="pi_filter_all" text="Todo"/>
+    <text name="pi_filter_inStock" text="En stock"/>
+    <text name="pi_filter_allSellable" text="Todo lo vendible"/>
+    <text name="pi_sort_monthly" text="Por mes"/>
+    <text name="pi_sort_per1000" text="Por 1000 L"/>
+    <text name="pi_recipeSource_owned" text="Propia"/>
+    <text name="pi_recipeSource_forSale" text="En venta"/>
+    <text name="pi_recipeSource_shop" text="Tienda"/>
+    <text name="pi_nodeKind_production" text="Producción"/>
+    <text name="pi_nodeKind_animals" text="Corral"/>
+    <text name="pi_nodeKind_silo" text="Silo / almacén"/>
+    <text name="pi_source_silo" text="Silos y naves"/>
+    <text name="pi_source_production" text="Producciones"/>
+    <text name="pi_source_animals" text="Corrales"/>
+    <text name="pi_source_pallet" text="Palés"/>
+    <text name="pi_source_bale" text="Pacas"/>
+    <text name="pi_source_objectStorage" text="Almacén de objetos"/>
+    <text name="pi_source_vehicle" text="Vehículos y remolques"/>
+    <text name="pi_total" text="Total"/>
+    <text name="pi_now" text="Ahora"/>
+    <text name="pi_peakNow" text="¡Mejor mes!"/>
+    <text name="pi_alert_on" text="Alerta activa"/>
+    <text name="pi_alert_peak" text="Alerta: avisar en su mejor mes"/>
+    <text name="pi_allYear" text="Todo el año"/>
+    <text name="pi_auto" text="Automático"/>
+    <text name="pi_missing" text="Falta"/>
+    <text name="pi_months" text="%d meses"/>
+    <text name="pi_health" text="Salud %d%%"/>
+    <text name="pi_sold" text="vendido %s"/>
+    <text name="pi_role_in" text="Entrada"/>
+    <text name="pi_role_out" text="Salida"/>
+    <text name="pi_rule_blocked" text="Bloqueado"/>
+    <text name="pi_rule_input" text="%s, llenar al %d%%"/>
+    <text name="pi_rule_reserve" text="(guardar %d%%)"/>
+    <text name="pi_silo_open" text="Acepta"/>
+    <text name="pi_silo_closed" text="Cerrado"/>
+    <text name="pi_short_food" text="C"/>
+    <text name="pi_short_water" text="A"/>
+    <text name="pi_short_straw" text="P"/>
+    <text name="pi_supply_food" text="Comida"/>
+    <text name="pi_supply_water" text="Agua"/>
+    <text name="pi_supply_straw" text="Paja"/>
+
+    <!-- Detail views -->
+    <text name="pi_detail_where" text="Dónde está"/>
+    <text name="pi_detail_sellPoints" text="Puntos de venta"/>
+    <text name="pi_detail_byMonth" text="Mejor precio por mes"/>
+    <text name="pi_detail_bestUse" text="Vale más procesado"/>
+    <text name="pi_detail_inputs" text="Entradas"/>
+    <text name="pi_detail_outputs" text="Salidas"/>
+    <text name="pi_detail_economics" text="Economía"/>
+    <text name="pi_detail_supplies" text="Suministros"/>
+    <text name="pi_detail_groups" text="Grupos"/>
+    <text name="pi_detail_feed" text="Grupos de alimento"/>
+    <text name="pi_eco_cycles" text="Ciclos por mes"/>
+    <text name="pi_eco_running" text="Costes de funcionamiento por mes"/>
+    <text name="pi_eco_profitCycle" text="Beneficio por ciclo"/>
+    <text name="pi_eco_profitMonth" text="Beneficio por mes (en marcha todo el mes)"/>
+    <text name="pi_eco_outputMonth" text="Producto principal por mes"/>
+    <text name="pi_eco_price" text="Precio de compra"/>
+    <text name="pi_eco_payback" text="Se amortiza en"/>
+    <text name="pi_eco_feedMonth" text="Coste de alimento por mes"/>
+    <text name="pi_eco_outputValue" text="Valor producido por mes"/>
+    <text name="pi_eco_net" text="Neto por mes"/>
+    <text name="pi_pen_summary" text="%s - %d / %d animales, %d libres - valor %s"/>
+
+    <!-- Notes -->
+    <text name="pi_note_empty" text="Aún no hay nada que mostrar."/>
+    <text name="pi_note_error" text="No se pudo crear esta vista - consulta log.txt."/>
+    <text name="pi_note_noStock" text="No hay nada de este producto en la granja."/>
+    <text name="pi_note_noSellPoint" text="Ahora mismo ningún punto de venta compra este producto."/>
+    <text name="pi_note_sellDirect" text="Ninguna receta supera la venta directa según tu umbral de consejo."/>
+    <text name="pi_note_noAlert" text="No hay alerta de precio para este producto."/>
+    <text name="pi_note_profit" text="Las entradas que tienes y se venden en algún sitio se valoran a su precio de venta; las que tendrías que comprar, a su precio de tienda. Las salidas usan tu base de precios. El beneficio mensual supone que la receta funciona todo el mes. * = algunos precios de entrada estimados."/>
+    <text name="pi_note_shared" text="Esta instalación comparte su capacidad: %d recetas activas reciben cada una una parte igual, así que las cifras mensuales se dividen en consecuencia."/>
+    <text name="pi_note_estimated" text="Algunos precios son estimados porque ningún punto de venta compra ese producto."/>
+    <text name="pi_note_unpricedDetail" text="Ningún punto de venta compra el producto principal, así que esta receta no se clasifica."/>
+    <text name="pi_note_unpriced" text="%d recetas ocultas: ningún punto de venta compra su producto principal, así que no se puede valorar su beneficio."/>
+    <text name="pi_note_feedSerial" text="En este corral los grupos de alimento son alternativos: para los costes se usa el más barato."/>
+    <text name="pi_note_feedParallel" text="En este corral los grupos de alimento se combinan: los costes usan la mezcla ponderada."/>
+    <text name="pi_note_animals" text="Los valores usan los datos de animales de este mapa; la mejor edad de venta compara el valor de venta con el alimento hasta entonces."/>
+    <text name="pi_note_networkOff" text="La logística de producciones está desactivada. Puedes preparar reglas aquí; actívala en Ajustes."/>
+    <text name="pi_note_networkClient" text="El anfitrión registra las cifras de actividad."/>
+
+    <!-- Field states and jobs -->
+    <!-- Animal advice -->
+    <text name="pi_advice_keep" text="Seguir produciendo"/>
+    <text name="pi_advice_sell" text="Vender ya"/>
+    <text name="pi_advice_grow" text="Criar hasta %d meses"/>
+    <text name="pi_advice_health" text="Recuperar salud primero"/>
+    <text name="pi_advice_pastPeak" text="Ya pasó su mejor momento - vender"/>
+    <text name="pi_advice_evaluate" text="Valorar si vender"/>
+    <text name="pi_advice_ride" text="Montar y limpiar a diario"/>
+
+    <!-- This Month -->
+    <text name="pi_hud_nothing" text="Nada urgente"/>
+    <text name="pi_taskCat_sell" text="Vender"/>
+    <text name="pi_taskCat_collect" text="Recoger"/>
+    <text name="pi_taskCat_vehicle" text="Vehículos"/>
+    <text name="pi_taskCat_animals" text="Animales"/>
+    <text name="pi_taskCat_production" text="Producciones"/>
+    <text name="pi_task_alert" text="Vender %s: %s /1000 L en %s"/>
+    <text name="pi_task_peak" text="Mejor mes para vender %s (%s en stock)"/>
+    <text name="pi_task_bales" text="Recoger %d pacas de %s de los campos"/>
+    <text name="pi_task_vehicle" text="Descargar %s: %s %s"/>
+    <text name="pi_task_supply" text="%s: %s en %s"/>
+    <text name="pi_task_health" text="%s: animales con mala salud"/>
+    <text name="pi_task_lowInput" text="%s: %s bajo (%s)"/>
+    <text name="pi_task_fullOutput" text="%s: %s casi lleno (%s)"/>
+    <!-- Notifications -->
+    <text name="pi_notify_alert" text="Alerta de precio: %s se vende a %s /1000 L en %s"/>
+    <!-- Logistics rules -->
+    <text name="pl_mode_0" text="Por defecto del juego"/>
+    <text name="pl_mode_1" text="Retener"/>
+    <text name="pl_mode_2" text="Abastecer granja"/>
+    <text name="pl_mode_3" text="Guardar en silo"/>
+    <text name="pl_mode_4" text="Vender ya"/>
+    <text name="pl_mode_5" text="Vender en mejor mes"/>
+    <text name="pl_mode_6" text="Abastecer, vender sobrante"/>
+    <text name="pl_priority_1" text="Baja"/>
+    <text name="pl_priority_2" text="Normal"/>
+    <text name="pl_priority_3" text="Alta"/>
+
+    <!-- Settings -->
+    <text name="pi_menu_section_insights" text="Análisis de producciones"/>
+    <text name="pi_menu_section_logistics" text="Logística de producciones"/>
+    <text name="pi_menu_section_gameplay" text="Producciones: jugabilidad"/>
+    <text name="pi_setting_off" text="No"/>
+    <text name="pi_setting_farmWide" text="Toda la granja"/>
+    <text name="pi_setting_priceCurrent" text="Precio actual"/>
+    <text name="pi_setting_pricePeak" text="Precio del mejor mes"/>
+    <text name="pi_setting_insightsAnimalThreshold" text="Aviso de suministros animales"/>
+    <text name="pi_setting_insightsAnimalThreshold_tooltip" text="Avisa cuando la comida, el agua o la paja de un corral bajan a este nivel. Con 0% solo avisa si está vacío."/>
+    <text name="pi_setting_insightsVehicleFullSize" text="Tamaño de remolque lleno"/>
+    <text name="pi_setting_insightsVehicleFullSize_tooltip" text="Solo lista remolques y vehículos llenos con al menos esta capacidad."/>
+    <text name="pi_setting_insightsFreeWater" text="Agua gratis"/>
+    <text name="pi_setting_insightsFreeWater_tooltip" text="Considera que el agua no cuesta nada en los cálculos de recetas y alimento (p. ej. si la sacas de un lago)."/>
+    <text name="pi_setting_insightsPriceBasis" text="Base de precio de salidas"/>
+    <text name="pi_setting_insightsPriceBasis_tooltip" text="Valora los productos al mejor precio de hoy, o al mejor precio de su mejor mes (si los almacenas y vendes entonces)."/>
+    <text name="pi_setting_insightsAdviceThreshold" text="Umbral de consejo de procesado"/>
+    <text name="pi_setting_insightsAdviceThreshold_tooltip" text="Solo sugiere una receta si gana al menos esta cantidad más por 1000 L que vender el producto directamente."/>
+    <text name="pi_setting_logisticsEnabled" text="Red logística"/>
+    <text name="pi_setting_logisticsEnabled_tooltip" text="Mueve productos entre tus producciones, corrales y silos cada hora de juego, según las reglas de la pestaña Red."/>
+    <text name="pi_setting_logisticsScope" text="Alcance de suministro"/>
+    <text name="pi_setting_logisticsScope_tooltip" text="Toda la granja, o solo orígenes a esta distancia del edificio que los necesita."/>
+    <text name="pi_setting_logisticsIncludeAnimals" text="Incluir corrales"/>
+    <text name="pi_setting_logisticsIncludeAnimals_tooltip" text="Abastece los corrales con comida, agua y paja desde la red y permite suministrar o vender sus productos (leche, estiércol...)."/>
+    <text name="pi_setting_logisticsIncludeSilos" text="Incluir silos y naves"/>
+    <text name="pi_setting_logisticsIncludeSilos_tooltip" text="Permite que silos y naves abastezcan edificios y reciban productos almacenados."/>
+    <text name="pi_setting_logisticsDefaultTarget" text="Objetivo de llenado por defecto"/>
+    <text name="pi_setting_logisticsDefaultTarget_tooltip" text="Hasta qué nivel se mantienen las entradas, salvo que un edificio tenga su propio objetivo."/>
+    <text name="pi_setting_logisticsTransportRate" text="Coste de transporte"/>
+    <text name="pi_setting_logisticsTransportRate_tooltip" text="Se cobra por cada 1000 L y km que mueve la red."/>
+    <text name="pi_setting_logisticsAutoWater" text="Agua automática"/>
+    <text name="pi_setting_logisticsAutoWater_tooltip" text="Rellena el agua de las producciones y corrales que la necesiten, al precio indicado abajo."/>
+    <text name="pi_setting_logisticsWaterPrice" text="Precio del agua /1000 L"/>
+    <text name="pi_setting_logisticsWaterPrice_tooltip" text="Lo que cuesta el agua automática."/>
+    <text name="pi_setting_gpWaterNoValue" text="El agua no tiene valor de venta"/>
+    <text name="pi_setting_gpWaterNoValue_tooltip" text="Los puntos de venta no pagan nada por el agua, así que el agua gratis de un lago no se puede convertir en dinero."/>
+    <text name="pi_setting_gpGrapeYield" text="Rendimiento de uva"/>
+    <text name="pi_setting_gpGrapeYield_tooltip" text="Multiplica los litros cosechados de uva."/>
+    <text name="pi_setting_gpOliveYield" text="Rendimiento de aceituna"/>
+    <text name="pi_setting_gpOliveYield_tooltip" text="Multiplica los litros cosechados de aceitunas."/>
+    <text name="pi_setting_gpHorseValue" text="Valor de caballos"/>
+    <text name="pi_setting_gpHorseValue_tooltip" text="Multiplica el valor de venta de los caballos."/>
+    <text name="pi_setting_gpPigValue" text="Valor de cerdos"/>
+    <text name="pi_setting_gpPigValue_tooltip" text="Multiplica el valor de venta de los cerdos."/>
+    <text name="pi_setting_gpBeefValue" text="Valor de vacuno de carne"/>
+    <text name="pi_setting_gpBeefValue_tooltip" text="Multiplica el valor de venta del ganado que no da leche. Las vacas lecheras no cambian."/>
+
+    <!-- ============================================================ -->
+    <!-- 1.0.0.3: purchasing, pallets, mutes, HUD, hours, help        -->
+    <!-- ============================================================ -->
+    <text name="input_PM_TOGGLE_HUD" text="HUD de producciones sí / no"/>
+
+    <!-- Permissions -->
+    <text name="pm_noPermission" text="No tienes permiso para gestionar las producciones de esta granja."/>
+    <text name="pm_noPermissionAdmin" text="Solo un administrador puede cambiar este ajuste."/>
+
+    <!-- Buying inputs -->
+    <text name="pi_btn_buy" text="Comprar entradas"/>
+    <text name="pm_buy_title" text="Comprar entradas"/>
+    <text name="pm_buy_head" text="Entrega en %s:"/>
+    <text name="pm_buy_line" text="%s: %s por %s"/>
+    <text name="pm_buy_unbuyable" text="No se puede comprar: %s"/>
+    <text name="pm_buy_fee" text="Gastos de envío: %s"/>
+    <text name="pm_buy_total" text="Total: %s"/>
+    <text name="pm_buy_nothing" text="Nada que comprar: las entradas ya están en su objetivo de llenado o no se pueden comprar."/>
+    <text name="pm_buy_noMoney" text="Dinero insuficiente: se necesitan %s."/>
+    <text name="pm_buy_done" text="Entregado %s en %s por %s."/>
+
+    <!-- Pallets -->
+    <text name="pi_btn_takeOut" text="Sacar palé"/>
+    <text name="pm_takeOut_done" text="Palé de %s con %s colocado en %s."/>
+    <text name="pm_takeOut_failed" text="No se pudo colocar ningún palé en %s."/>
+    <text name="pm_pallet_blocked" text="%s: la zona de palés está bloqueada, no se puede colocar la salida."/>
+    <text name="pi_task_palletBlocked" text="%s: zona de palés bloqueada"/>
+
+    <!-- Mutes -->
+    <text name="pi_btn_mute" text="Silenciar alertas"/>
+    <text name="pi_btn_unmute" text="Activar alertas"/>
+    <text name="pi_muted" text="Silenciado"/>
+    <text name="pi_filter_showMuted" text="Ver silenciados"/>
+    <text name="pi_filter_hideMuted" text="Sin silenciados"/>
+
+    <!-- HUD -->
+    <text name="pi_hud_title" text="Producciones: %d pendientes"/>
+    <text name="pi_hud_more" text="+ %d más (pestaña Este mes)"/>
+    <text name="pi_menu_section_hud" text="Producciones: HUD"/>
+    <text name="pi_setting_hudEnabled" text="HUD de problemas"/>
+    <text name="pi_setting_hudEnabled_tooltip" text="Muestra en pantalla los problemas actuales de producción, animales y ventas hasta que se resuelvan. Mayús derecha + H lo activa o desactiva."/>
+    <text name="pi_setting_hudPosition" text="Posición del HUD"/>
+    <text name="pi_setting_hudPosition_tooltip" text="Esquina de la pantalla donde se muestra el HUD de problemas."/>
+    <text name="pi_setting_hudScale" text="Tamaño del HUD"/>
+    <text name="pi_setting_hudScale_tooltip" text="Tamaño del texto del HUD de problemas."/>
+    <text name="pi_setting_hudLines" text="Líneas del HUD"/>
+    <text name="pi_setting_hudLines_tooltip" text="Máximo de problemas mostrados a la vez; el resto se cuenta."/>
+    <text name="pi_setting_hudMinSeverity" text="El HUD muestra"/>
+    <text name="pi_setting_hudMinSeverity_tooltip" text="Muestra avisos y problemas urgentes, o solo problemas urgentes."/>
+    <text name="pi_hudPos_1" text="Arriba izquierda"/>
+    <text name="pi_hudPos_2" text="Arriba derecha"/>
+    <text name="pi_hudPos_3" text="Abajo izquierda"/>
+    <text name="pi_hudPos_4" text="Abajo derecha"/>
+    <text name="pi_severity_2" text="Avisos y urgentes"/>
+    <text name="pi_severity_3" text="Solo urgentes"/>
+
+    <!-- Purchasing settings -->
+    <text name="pi_menu_section_trade" text="Producciones: compras"/>
+    <text name="pi_setting_tradeMarkup" text="Recargo de compra"/>
+    <text name="pi_setting_tradeMarkup_tooltip" text="Se añade al precio de tienda de las entradas compradas desde el Gestor de producciones."/>
+    <text name="pi_setting_tradeDeliveryBase" text="Gastos de envío por pedido"/>
+    <text name="pi_setting_tradeDeliveryBase_tooltip" text="Tarifa fija que se cobra en cada entrega."/>
+    <text name="pi_setting_tradeDeliveryPer1000" text="Gastos de envío por 1000 L"/>
+    <text name="pi_setting_tradeDeliveryPer1000_tooltip" text="Se cobra por cada 1000 L entregados, además de la tarifa fija."/>
+    <text name="pi_setting_tradeFillTarget" text="Comprar hasta"/>
+    <text name="pi_setting_tradeFillTarget_tooltip" text="Hasta qué nivel llena cada entrada una compra."/>
+
+    <!-- Logistics split / production speed -->
+    <text name="pi_setting_logisticsSplitMode" text="Reparto si falta stock"/>
+    <text name="pi_setting_logisticsSplitMode_tooltip" text="Cuando no hay suficiente para todos: abastecer primero al edificio más urgente, dar a cada edificio una parte igual o repartir en proporción a lo que necesita cada uno. Las prioridades siguen yendo primero."/>
+    <text name="pi_split_1" text="Más urgente primero"/>
+    <text name="pi_split_2" text="Partes iguales"/>
+    <text name="pi_split_3" text="Según demanda"/>
+    <text name="pi_setting_gpProductionSpeed" text="Velocidad de producción"/>
+    <text name="pi_setting_gpProductionSpeed_tooltip" text="Lo rápido que funciona cada producción. Los costes de funcionamiento por hora se ajustan con ella, así que cada ciclo cuesta lo mismo."/>
+
+    <!-- Schedule hours -->
+    <text name="PS_ROW_START" text="Hora de inicio"/>
+    <text name="PS_ROW_END" text="Hora de fin"/>
+    <text name="PS_HOURS_ALLDAY" text="Todo el día"/>
+
+    <!-- Logistics page values -->
+    <text name="ui_na" text="N/D"/>
+    <text name="ui_dest_notSet" text="Sin definir"/>
+    <text name="ui_dest_full" text="Lleno"/>
+    <text name="ui_out_storing" text="Almacenar"/>
+    <text name="ui_out_selling" text="Vender"/>
+    <text name="ui_out_distributing" text="Distribuir"/>
+    <text name="ui_unknownRecipe" text="Receta desconocida"/>
+    <text name="ui_noRecipes" text="Sin recetas"/>
+    <text name="ui_noActiveRecipes" text="Sin recetas activas"/>
+    <text name="ui_err_noOutput" text="Esta receta no tiene ninguna salida que cambiar."/>
+    <text name="ui_export_none" text="No hay datos de producción para exportar."/>
+    <text name="ui_export_failed" text="Error al exportar."/>
+    <text name="ui_export_done" text="Exportación correcta. Guardado como %s en modSettings/ProductionManagerDump."/>
+    <text name="ui_perMonth" text="%s/mes"/>
+    <text name="ui_estPallets" text="~%.1f/mes"/>
+    <text name="ui_estLiters" text="~%s L/mes"/>
+
+    <!-- Help tab -->
+    <text name="pi_tab_help" text="Ayuda"/>
+    <text name="pi_hdr_topic" text="Tema"/>
+    <text name="pi_help_overview" text="Entradas, salidas, recetas"/>
+    <text name="pi_help_overview_text" text="Niveles de llenado de cada producción que posees, salida en palés y por mes, y cada receta con sus ingredientes y estado."/>
+    <text name="pi_help_logistics" text="Pestaña Logística"/>
+    <text name="pi_help_logistics_text" text="Selecciona una receta: cambia su modo de salida, actívala o desactívala, abre su horario, compra sus entradas o silencia las alertas del edificio."/>
+    <text name="pi_help_schedule" text="Horarios"/>
+    <text name="pi_help_schedule_text" text="Marca los meses en que puede funcionar una receta y define las horas de inicio y fin. Fuera de ellos se pausa y dentro se reanuda. Los horarios se guardan con la partida."/>
+    <text name="pi_help_buy" text="Comprar entradas"/>
+    <text name="pi_help_buy_text" text="Comprar llena las entradas de una receta hasta el objetivo de compra, al precio de tienda más el recargo y los gastos de envío. Verás el presupuesto completo antes de pagar."/>
+    <text name="pi_help_takeOut" text="Palés"/>
+    <text name="pi_help_takeOut_text" text="En la pestaña Red, Sacar palé pasa la salida almacenada a un palé en la zona de palés del edificio. Si la zona de palés está bloqueada, se avisa al momento."/>
+    <text name="pi_help_stock" text="Stock"/>
+    <text name="pi_help_stock_text" text="Todo lo que posee la granja, valorado ahora y en su mejor mes. Los detalles muestran dónde está, cada punto de venta, los precios mensuales y las recetas que pagan más."/>
+    <text name="pi_help_profit" text="Rentabilidad"/>
+    <text name="pi_help_profit_text" text="Cada receta que posees o puedes comprar en el mapa o en la tienda, comparada por 1000 L y por mes, con el plazo de amortización."/>
+    <text name="pi_help_animals" text="Animales"/>
+    <text name="pi_help_animals_text" text="Edad, salud, valor y consejo de cada grupo, además de suministros, coste de alimento y producción por mes."/>
+    <text name="pi_help_network" text="Red"/>
+    <text name="pi_help_network_text" text="Reglas de la red logística opcional: qué suministra, almacena o vende cada edificio y qué acepta. Activa la red en Ajustes."/>
+    <text name="pi_help_tasks" text="Este mes"/>
+    <text name="pi_help_tasks_text" text="Todo lo que hay que hacer ahora. Silencia las tareas que no te interesen; el filtro muestra las tareas silenciadas para que puedas reactivarlas."/>
+    <text name="pi_help_hud" text="HUD y teclas"/>
+    <text name="pi_help_hud_text" text="Mayús derecha + P abre esta pantalla, Mayús derecha + H muestra u oculta el HUD de problemas. Ambas se pueden cambiar en los controles del juego."/>
+    <text name="pi_help_multiplayer" text="Multijugador"/>
+    <text name="pi_help_multiplayer_text" text="Los administradores cambian los ajustes del servidor. Reglas, horarios y compras requieren el permiso de producción de la granja. Silencios, alertas y el HUD son personales."/>
+  </texts>
+</l10n>

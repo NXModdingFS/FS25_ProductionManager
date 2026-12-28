@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+  <texts>
+    <!-- ============================================================ -->
+    <!-- Production Manager - Main Dialog UI                          -->
+    <!-- ============================================================ -->
+    <text name="input_SHOW_PRODUCTION_DLG" text="Správce výroby" />
+    <text name="ui_productionDlg_title" text="Správce výroby"/>
+
+    <text name="ui_productionDlg_btnShowOutputs"     text="Zobrazit výstupy"/>
+    <text name="ui_productionDlg_btnShowInputs"      text="Zobrazit vstupy"/>
+    <text name="ui_productionDlg_btnShowRecipes"     text="Zobrazit recepty"/>
+    <text name="ui_productionDlg_btnShowFillTypes"   text="Zobrazit produkty"/>
+    <text name="ui_productionDlg_btnShowFinances"    text="Zobrazit finance"/>
+    <text name="ui_productionDlg_btnHideFinances"    text="Skrýt finance"/>
+    <text name="ui_productionDlg_btnShowLogistics"   text="Zobrazit logistiku"/>
+    <text name="ui_productionDlg_btnHideLogistics"   text="Skrýt logistiku"/>
+    <text name="ui_productionDlg_btnChangeOutput"    text="Změnit výstup"/>
+    <text name="ui_productionDlg_btnActivate"        text="Aktivovat"/>
+    <text name="ui_productionDlg_btnDeactivate"      text="Deaktivovat"/>
+    <!-- Schedule button: only visible on the Logistics page when a recipe row is selected -->
+    <text name="ui_productionDlg_btnSchedule"        text="Plán"/>
+    <text name="ui_productionDlg_btnExportCSV"       text="Export CSV"/>
+    <text name="ui_productionDlg_btnClose"           text="Zavřít"/>
+
+    <!-- Column headers -->
+    <text name="ui_productionDlg_hbName"             text="Název"/>
+    <text name="ui_productionDlg_hbInputs"           text="Vstupy"/>
+    <text name="ui_productionDlg_hbOutputs"          text="Výstupy"/>
+    <text name="ui_productionDlg_hbRecipes"          text="Recepty"/>
+    <text name="ui_productionDlg_hbRevenue"          text="Příjmy"/>
+    <text name="ui_productionDlg_hbCosts"            text="Náklady"/>
+    <text name="ui_productionDlg_hbProfit"           text="Čistý zisk"/>
+    <text name="ui_productionDlg_hbDistributed"      text="Rozvezeno"/>
+    <text name="ui_productionDlg_hbBestPrice"        text="Nejl. cena (/1000L)"/>
+    <text name="ui_productionDlg_hbProduct"          text="Produkt"/>
+    <text name="ui_productionDlg_hbStored"           text="Uskladněno"/>
+    <text name="ui_productionDlg_hbInPallets"        text="Na paletách"/>
+    <text name="ui_productionDlg_hbEstPerMonth"      text="Odhad /měs."/>
+    <text name="ui_productionDlg_outNone"            text="Žádné výstupy"/>
+    <!-- In-game menu tab -->
+    <text name="ui_refresh"                          text="Obnovit"/>
+    <text name="ui_tab_inputs"                       text="Vstupy"/>
+    <text name="ui_tab_outputs"                      text="Výstupy"/>
+    <text name="ui_tab_recipes"                      text="Recepty"/>
+    <text name="ui_tab_finances"                     text="Finance"/>
+    <text name="ui_tab_logistics"                    text="Logistika"/>
+    <text name="ui_productionDlg_hbRecipe"           text="Recept"/>
+    <text name="ui_productionDlg_hbCyclesPerMonth"   text="Cykly/měs."/>
+    <text name="ui_productionDlg_hbSupplyDuration"   text="Zásoba"/>
+    <text name="ui_productionDlg_hbOutputMode"       text="Výstup"/>
+    <text name="ui_productionDlg_hbLocation"         text="Cíl"/>
+    <text name="ui_productionDlg_hbStatus"           text="Stav"/>
+    <text name="ui_productionDlg_hbIngredients"      text="Suroviny"/>
+
+    <!-- Row status labels -->
+    <text name="ui_prodmgr_status_active"            text="Aktivní"/>
+    <text name="ui_prodmgr_status_inactive"          text="Neaktivní"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Settings Menu                           -->
+    <!-- ============================================================ -->
+    <text name="production_menu_section_title"               text="Správce výroby"/>
+    <text name="production_menu_automanage"                  text="Automatická správa"/>
+    <text name="production_menu_automanage_tooltip"          text="Automaticky znovu spustit zastavené výroby, když jsou vstupy k dispozici a výstupy nejsou plné."/>
+    <text name="production_menu_hide_inactive"               text="Skrýt neaktivní"/>
+    <text name="production_menu_hide_inactive_tooltip"       text="Skrýt výrobny, které nemají žádné aktivní recepty."/>
+    <text name="production_menu_notify_smart_control"        text="Oznámení: chytré řízení"/>
+    <text name="production_menu_notify_smart_control_tooltip" text="Zobrazovat oznámení, když jsou výroby automaticky spuštěny, zastaveny nebo obnoveny."/>
+    <text name="production_menu_notify_low_inputs"           text="Oznámení: málo vstupů"/>
+    <text name="production_menu_notify_low_inputs_tooltip"   text="Zobrazovat oznámení, když stav vstupů klesá nebo jsou zcela prázdné."/>
+    <text name="production_menu_notify_high_outputs"         text="Oznámení: plné výstupy"/>
+    <text name="production_menu_notify_high_outputs_tooltip" text="Zobrazovat oznámení, když je sklad výstupů téměř plný."/>
+    <text name="production_menu_low_input_threshold"         text="Práh nízkého vstupu"/>
+    <text name="production_menu_low_input_threshold_tooltip" text="Procento naplnění, pod kterým se vstup považuje za nízký."/>
+    <text name="production_menu_high_output_threshold"       text="Práh plného výstupu"/>
+    <text name="production_menu_high_output_threshold_tooltip" text="Procento naplnění, nad kterým se výstup považuje za plný."/>
+    <text name="production_menu_notification_duration"       text="Délka oznámení"/>
+    <text name="production_menu_notification_duration_tooltip" text="Jak dlouho se oznámení zobrazují na obrazovce."/>
+
+    <!-- Setting option strings -->
+    <text name="production_setting_automanage_on"      text="Zapnuto"/>
+    <text name="production_setting_automanage_off"     text="Vypnuto"/>
+    <text name="production_setting_hide_inactive_on"   text="Skryté"/>
+    <text name="production_setting_hide_inactive_off"  text="Zobrazené"/>
+    <text name="production_setting_notify_on"          text="Zapnuto"/>
+    <text name="production_setting_notify_off"         text="Vypnuto"/>
+    <text name="production_setting_duration_3s"        text="3 sekundy"/>
+    <text name="production_setting_duration_4s"        text="4 sekundy"/>
+    <text name="production_setting_duration_5s"        text="5 sekund"/>
+    <text name="production_setting_duration_6s"        text="6 sekund"/>
+    <text name="production_setting_duration_8s"        text="8 sekund"/>
+    <text name="production_setting_duration_10s"       text="10 sekund"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Notifications                           -->
+    <!-- ============================================================ -->
+    <!-- %1=recipe name, %2=facility name -->
+    <text name="production_notify_started"           text="%s (%s): spuštěno."/>
+    <text name="production_notify_resumed"           text="%s (%s): obnoveno."/>
+    <!-- %1=recipe name, %2=facility name, %3=reason -->
+    <text name="production_notify_stopped"           text="%s (%s): zastaveno. Důvod: %s"/>
+    <!-- %1=recipe name, %2=facility name, %3=comma-separated input names -->
+    <text name="production_notify_out_of_inputs"     text="%s (%s): došlo: %s"/>
+    <text name="production_notify_inputs_restored"   text="%s (%s): vstupy byly doplněny."/>
+    <text name="production_notify_low_inputs"        text="%s (%s): docházejí vstupy: %s"/>
+    <text name="production_notify_high_outputs"      text="%s (%s): výstupy jsou téměř plné: %s"/>
+
+    <!-- Reason strings -->
+    <text name="production_notify_reason_output_full"    text="Sklad výstupů je plný"/>
+    <text name="production_notify_reason_out_of_inputs"  text="Došly vstupy"/>
+    <text name="production_notify_reason_low_inputs"     text="Docházejí vstupy"/>
+    <text name="production_notify_reason_unknown"        text="Neznámý"/>
+    <!-- New: shown when AutoManager skips restart because of schedule -->
+    <text name="production_notify_reason_scheduled"      text="Mimo naplánované měsíce nebo hodiny"/>
+
+    <!-- Location fallback strings -->
+    <text name="production_notify_unknown_location"      text="Neznámé místo"/>
+    <text name="production_notify_production_facility"   text="Výrobna"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Schedule Dialog                                   -->
+    <!-- ============================================================ -->
+    <!-- %s = recipe/production name -->
+    <text name="PS_DIALOG_TITLE"       text="Plán výroby: %s"/>
+    <text name="PS_COL_MONTH"          text="Měsíc"/>
+    <text name="PS_COL_STATE"          text="Stav"/>
+    <text name="PS_COL_PEAK"           text="Sezónní cena"/>
+    <text name="PS_PEAK_MARK"          text="VRCHOL"/>
+    <text name="PS_STATE_ACTIVE"       text="Aktivní"/>
+    <text name="PS_STATE_INACTIVE"     text="Neaktivní"/>
+    <text name="PS_BTN_ALL_TOGGLE"     text="Přepnout všechny měsíce"/>
+    <text name="PS_BTN_ALL_TOGGLE_ON"  text="Všechny ZAP"/>
+    <text name="PS_BTN_ALL_TOGGLE_OFF" text="Všechny VYP"/>
+    <text name="PS_BTN_SCHED_TOGGLE"   text="Zapnout / vypnout plán"/>
+
+    <!-- Month names (FS25 period order: period 1 = March) -->
+    <text name="PS_MONTH_1"   text="Březen"/>
+    <text name="PS_MONTH_2"   text="Duben"/>
+    <text name="PS_MONTH_3"   text="Květen"/>
+    <text name="PS_MONTH_4"   text="Červen"/>
+    <text name="PS_MONTH_5"   text="Červenec"/>
+    <text name="PS_MONTH_6"   text="Srpen"/>
+    <text name="PS_MONTH_7"   text="Září"/>
+    <text name="PS_MONTH_8"   text="Říjen"/>
+    <text name="PS_MONTH_9"   text="Listopad"/>
+    <text name="PS_MONTH_10"  text="Prosinec"/>
+    <text name="PS_MONTH_11"  text="Leden"/>
+    <text name="PS_MONTH_12"  text="Únor"/>
+
+    <!-- ============================================================ -->
+    <!-- Productions Insights / Logistics (1.0.0.2)                   -->
+    <!-- ============================================================ -->
+
+    <!-- Productions Insights -->
+    <text name="pi_tab_stock" text="Zásoby"/>
+    <text name="pi_tab_profit" text="Ziskovost"/>
+    <text name="pi_tab_animals" text="Zvířata"/>
+    <text name="pi_tab_network" text="Síť"/>
+    <text name="pi_tab_tasks" text="Tento měsíc"/>
+
+    <!-- Column headers -->
+    <text name="pi_hdr_product" text="Produkt"/>
+    <text name="pi_hdr_stock" text="Zásoba"/>
+    <text name="pi_hdr_priceNow" text="Nyní /1000 L"/>
+    <text name="pi_hdr_valueNow" text="Hodnota nyní"/>
+    <text name="pi_hdr_bestMonth" text="Nejl. měsíc"/>
+    <text name="pi_hdr_bestValue" text="Nejl. hodnota"/>
+    <text name="pi_hdr_alert" text="Upozornění"/>
+    <text name="pi_hdr_facility" text="Výrobna"/>
+    <text name="pi_hdr_recipe" text="Recept"/>
+    <text name="pi_hdr_cost1000" text="Náklad /1000 L"/>
+    <text name="pi_hdr_value1000" text="Hodnota /1000 L"/>
+    <text name="pi_hdr_profit1000" text="Zisk /1000 L"/>
+    <text name="pi_hdr_profitMonth" text="Zisk /měs."/>
+    <text name="pi_hdr_source" text="Zdroj"/>
+    <text name="pi_hdr_pen" text="Výběh / skupina"/>
+    <text name="pi_hdr_animals" text="Zvířata"/>
+    <text name="pi_hdr_age" text="Věk"/>
+    <text name="pi_hdr_condition" text="Zdraví / zásoby"/>
+    <text name="pi_hdr_value" text="Hodnota"/>
+    <text name="pi_hdr_advice" text="Rada"/>
+    <text name="pi_hdr_repro" text="Rozmn."/>
+    <text name="pi_hdr_building" text="Budova / produkt"/>
+    <text name="pi_hdr_role" text="Role"/>
+    <text name="pi_hdr_level" text="Stav"/>
+    <text name="pi_hdr_rule" text="Pravidlo"/>
+    <text name="pi_hdr_thisMonth" text="Tento měsíc"/>
+    <text name="pi_hdr_income" text="Čistý"/>
+    <text name="pi_hdr_category" text="Kategorie"/>
+    <text name="pi_hdr_task" text="Úkol"/>
+    <text name="pi_hdr_detail" text="Podrobnosti"/>
+    <text name="pi_hdr_amount" text="Množství"/>
+    <text name="pi_hdr_count" text="Počet"/>
+    <text name="pi_hdr_price1000" text="Cena /1000 L"/>
+    <text name="pi_hdr_stockValue" text="Hodnota zásob"/>
+    <text name="pi_hdr_bestMonthPrice" text="Nejl. měs. /1000 L"/>
+    <text name="pi_hdr_viaRecipe" text="Receptem /1000 L"/>
+    <text name="pi_hdr_uplift" text="Navíc /1000 L"/>
+    <text name="pi_hdr_perCycle" text="Za cyklus"/>
+    <text name="pi_hdr_perMonth" text="Za měsíc"/>
+    <text name="pi_hdr_capacity" text="Kapacita"/>
+    <text name="pi_hdr_fill" text="Naplnění"/>
+    <text name="pi_hdr_bestAge" text="Nejl. věk prodeje"/>
+    <text name="pi_hdr_lifetime" text="Zisk při nákupu"/>
+    <text name="pi_hdr_cheapest" text="Nejlevnější krmivo"/>
+    <text name="pi_hdr_weight" text="Hmotnost"/>
+
+    <!-- Buttons -->
+    <text name="pi_btn_details" text="Podrobnosti"/>
+    <text name="pi_btn_closeDetails" text="Zavřít podrobnosti"/>
+    <text name="pi_btn_filter" text="Filtr"/>
+    <text name="pi_btn_sort" text="Řadit"/>
+    <text name="pi_btn_alert" text="Upozornit v nejl. měsíci"/>
+    <text name="pi_btn_clearAlert" text="Zrušit upozornění"/>
+    <text name="pi_btn_mode" text="Pravidlo výstupu"/>
+    <text name="pi_btn_reserve" text="Rezerva"/>
+    <text name="pi_btn_block" text="Blokovat"/>
+    <text name="pi_btn_unblock" text="Odblokovat"/>
+    <text name="pi_btn_priority" text="Priorita"/>
+    <text name="pi_btn_target" text="Cíl naplnění"/>
+    <text name="pi_btn_accept" text="Přijímat dodávky"/>
+    <!-- Filters and labels -->
+    <text name="pi_filter_all" text="Vše"/>
+    <text name="pi_filter_inStock" text="Skladem"/>
+    <text name="pi_filter_allSellable" text="Vše prodejné"/>
+    <text name="pi_sort_monthly" text="Za měsíc"/>
+    <text name="pi_sort_per1000" text="Za 1000 L"/>
+    <text name="pi_recipeSource_owned" text="Vlastněno"/>
+    <text name="pi_recipeSource_forSale" text="Na prodej"/>
+    <text name="pi_recipeSource_shop" text="Obchod"/>
+    <text name="pi_nodeKind_production" text="Výroba"/>
+    <text name="pi_nodeKind_animals" text="Výběh"/>
+    <text name="pi_nodeKind_silo" text="Silo / sklad"/>
+    <text name="pi_source_silo" text="Sila a sklady"/>
+    <text name="pi_source_production" text="Výroby"/>
+    <text name="pi_source_animals" text="Výběhy"/>
+    <text name="pi_source_pallet" text="Palety"/>
+    <text name="pi_source_bale" text="Balíky"/>
+    <text name="pi_source_objectStorage" text="Sklad objektů"/>
+    <text name="pi_source_vehicle" text="Vozidla a přívěsy"/>
+    <text name="pi_total" text="Celkem"/>
+    <text name="pi_now" text="Nyní"/>
+    <text name="pi_peakNow" text="Nejlepší měsíc!"/>
+    <text name="pi_alert_on" text="Upozornění nastaveno"/>
+    <text name="pi_alert_peak" text="Upozornění: oznámit v nejlepším měsíci"/>
+    <text name="pi_allYear" text="Celý rok"/>
+    <text name="pi_auto" text="Automaticky"/>
+    <text name="pi_missing" text="Chybí"/>
+    <text name="pi_months" text="%d měs."/>
+    <text name="pi_health" text="Zdraví %d%%"/>
+    <text name="pi_sold" text="prodáno %s"/>
+    <text name="pi_role_in" text="Vstup"/>
+    <text name="pi_role_out" text="Výstup"/>
+    <text name="pi_rule_blocked" text="Blokováno"/>
+    <text name="pi_rule_input" text="%s, plnit na %d%%"/>
+    <text name="pi_rule_reserve" text="(ponechat %d%%)"/>
+    <text name="pi_silo_open" text="Přijímá"/>
+    <text name="pi_silo_closed" text="Zavřeno"/>
+    <text name="pi_short_food" text="K"/>
+    <text name="pi_short_water" text="V"/>
+    <text name="pi_short_straw" text="S"/>
+    <text name="pi_supply_food" text="Krmivo"/>
+    <text name="pi_supply_water" text="Voda"/>
+    <text name="pi_supply_straw" text="Sláma"/>
+
+    <!-- Detail views -->
+    <text name="pi_detail_where" text="Kde se nachází"/>
+    <text name="pi_detail_sellPoints" text="Prodejní místa"/>
+    <text name="pi_detail_byMonth" text="Nejlepší cena podle měsíců"/>
+    <text name="pi_detail_bestUse" text="Zpracované má větší cenu"/>
+    <text name="pi_detail_inputs" text="Vstupy"/>
+    <text name="pi_detail_outputs" text="Výstupy"/>
+    <text name="pi_detail_economics" text="Ekonomika"/>
+    <text name="pi_detail_supplies" text="Zásoby"/>
+    <text name="pi_detail_groups" text="Skupiny"/>
+    <text name="pi_detail_feed" text="Skupiny krmiv"/>
+    <text name="pi_eco_cycles" text="Cykly za měsíc"/>
+    <text name="pi_eco_running" text="Provozní náklady za měsíc"/>
+    <text name="pi_eco_profitCycle" text="Zisk za cyklus"/>
+    <text name="pi_eco_profitMonth" text="Zisk za měsíc (provoz celý měsíc)"/>
+    <text name="pi_eco_outputMonth" text="Hlavní výstup za měsíc"/>
+    <text name="pi_eco_price" text="Kupní cena"/>
+    <text name="pi_eco_payback" text="Návratnost za"/>
+    <text name="pi_eco_feedMonth" text="Náklady na krmivo za měsíc"/>
+    <text name="pi_eco_outputValue" text="Hodnota výstupu za měsíc"/>
+    <text name="pi_eco_net" text="Čistý za měsíc"/>
+    <text name="pi_pen_summary" text="%s - zvířata: %d / %d, volno: %d - hodnota: %s"/>
+
+    <!-- Notes -->
+    <text name="pi_note_empty" text="Zatím zde není nic k zobrazení."/>
+    <text name="pi_note_error" text="Toto zobrazení nelze sestavit - viz log.txt."/>
+    <text name="pi_note_noStock" text="Tento produkt na farmě není."/>
+    <text name="pi_note_noSellPoint" text="Tento produkt momentálně nevykupuje žádné prodejní místo."/>
+    <text name="pi_note_sellDirect" text="Žádný recept nepřekoná přímý prodej o váš práh doporučení."/>
+    <text name="pi_note_noAlert" text="Pro tento produkt není nastaveno cenové upozornění."/>
+    <text name="pi_note_profit" text="Vstupy, které máte a dají se někde prodat, jsou oceněny prodejní cenou; vstupy, které byste museli koupit, cenou v obchodě. Výstupy používají váš cenový základ. Měsíční zisk předpokládá provoz receptu celý měsíc. * = některé ceny vstupů jsou odhadnuty."/>
+    <text name="pi_note_shared" text="Tato výrobna sdílí kapacitu: aktivní recepty (%d) dostávají stejný podíl, takže měsíční hodnoty jsou odpovídajícím způsobem rozděleny."/>
+    <text name="pi_note_estimated" text="Některé ceny jsou odhady, protože tento produkt nevykupuje žádné prodejní místo."/>
+    <text name="pi_note_unpricedDetail" text="Hlavní produkt nevykupuje žádné prodejní místo, proto tento recept není hodnocen."/>
+    <text name="pi_note_unpriced" text="Skryté recepty: %d. Jejich hlavní produkt nevykupuje žádné prodejní místo, takže nelze posoudit zisk."/>
+    <text name="pi_note_feedSerial" text="V tomto výběhu jsou skupiny krmiv alternativy: pro náklady se použije nejlevnější."/>
+    <text name="pi_note_feedParallel" text="V tomto výběhu se skupiny krmiv kombinují: náklady používají váženou směs."/>
+    <text name="pi_note_animals" text="Hodnoty vycházejí z dat zvířat této mapy; nejlepší věk prodeje porovnává prodejní hodnotu s náklady na krmivo do té doby."/>
+    <text name="pi_note_networkOff" text="Logistika výroby je vypnutá. Pravidla lze připravit zde; zapněte ji v Nastavení."/>
+    <text name="pi_note_networkClient" text="Údaje o činnosti sleduje hostitel."/>
+
+    <!-- Field states and jobs -->
+    <!-- Animal advice -->
+    <text name="pi_advice_keep" text="Nechat produkovat"/>
+    <text name="pi_advice_sell" text="Prodat nyní"/>
+    <text name="pi_advice_grow" text="Chovat do %d měs."/>
+    <text name="pi_advice_health" text="Nejdřív obnovit zdraví"/>
+    <text name="pi_advice_pastPeak" text="Za vrcholem - prodat"/>
+    <text name="pi_advice_evaluate" text="Zvážit prodej"/>
+    <text name="pi_advice_ride" text="Denně jezdit a čistit"/>
+
+    <!-- This Month -->
+    <text name="pi_hud_nothing" text="Nic naléhavého"/>
+    <text name="pi_taskCat_sell" text="Prodej"/>
+    <text name="pi_taskCat_collect" text="Sběr"/>
+    <text name="pi_taskCat_vehicle" text="Vozidla"/>
+    <text name="pi_taskCat_animals" text="Zvířata"/>
+    <text name="pi_taskCat_production" text="Výroby"/>
+    <text name="pi_task_alert" text="Prodat: %s - %s /1000 L, místo: %s"/>
+    <text name="pi_task_peak" text="Nejlepší měsíc k prodeji: %s (skladem: %s)"/>
+    <text name="pi_task_bales" text="Sebrat balíky z polí: %d × %s"/>
+    <text name="pi_task_vehicle" text="Vyložit %s: %s %s"/>
+    <text name="pi_task_supply" text="%s: %s - %s"/>
+    <text name="pi_task_health" text="%s: zvířata ve špatném zdraví"/>
+    <text name="pi_task_lowInput" text="%s: málo - %s (%s)"/>
+    <text name="pi_task_fullOutput" text="%s: téměř plné - %s (%s)"/>
+    <!-- Notifications -->
+    <text name="pi_notify_alert" text="Cenové upozornění: %s - %s /1000 L, místo: %s"/>
+    <!-- Logistics rules -->
+    <text name="pl_mode_0" text="Výchozí (hra)"/>
+    <text name="pl_mode_1" text="Držet"/>
+    <text name="pl_mode_2" text="Zásobovat"/>
+    <text name="pl_mode_3" text="Do sila"/>
+    <text name="pl_mode_4" text="Prodat nyní"/>
+    <text name="pl_mode_5" text="Prodat v nejl. měs."/>
+    <text name="pl_mode_6" text="Zásobovat, zbytek prodat"/>
+    <text name="pl_priority_1" text="Nízká"/>
+    <text name="pl_priority_2" text="Normální"/>
+    <text name="pl_priority_3" text="Vysoká"/>
+
+    <!-- Settings -->
+    <text name="pi_menu_section_insights" text="Výroba: přehledy"/>
+    <text name="pi_menu_section_logistics" text="Výroba: logistika"/>
+    <text name="pi_menu_section_gameplay" text="Výroba: hratelnost"/>
+    <text name="pi_setting_off" text="Vyp"/>
+    <text name="pi_setting_farmWide" text="Celá farma"/>
+    <text name="pi_setting_priceCurrent" text="Aktuální cena"/>
+    <text name="pi_setting_pricePeak" text="Cena v nejl. měsíci"/>
+    <text name="pi_setting_insightsAnimalThreshold" text="Varování zásob zvířat"/>
+    <text name="pi_setting_insightsAnimalThreshold_tooltip" text="Varovat, když krmivo, voda nebo sláma ve výběhu klesne na tuto úroveň. 0% varuje jen při prázdném."/>
+    <text name="pi_setting_insightsVehicleFullSize" text="Velikost plného přívěsu"/>
+    <text name="pi_setting_insightsVehicleFullSize_tooltip" text="Uvádět jen plné přívěsy a vozidla s alespoň touto kapacitou."/>
+    <text name="pi_setting_insightsFreeWater" text="Voda zdarma"/>
+    <text name="pi_setting_insightsFreeWater_tooltip" text="Počítat vodu v receptech a krmení jako bezplatnou (např. když ji berete z jezera)."/>
+    <text name="pi_setting_insightsPriceBasis" text="Cenový základ výstupů"/>
+    <text name="pi_setting_insightsPriceBasis_tooltip" text="Oceňovat produkty dnešní nejlepší cenou, nebo nejlepší cenou v jejich nejlepším měsíci (pokud skladujete a prodáváte až tehdy)."/>
+    <text name="pi_setting_insightsAdviceThreshold" text="Práh doporučení zpracování"/>
+    <text name="pi_setting_insightsAdviceThreshold_tooltip" text="Navrhnout recept jen tehdy, když vydělá na 1000 L alespoň o tolik více než přímý prodej produktu."/>
+    <text name="pi_setting_logisticsEnabled" text="Logistická síť"/>
+    <text name="pi_setting_logisticsEnabled_tooltip" text="Přesouvat produkty mezi vašimi výrobami, výběhy a sily každou herní hodinu podle pravidel na kartě Síť."/>
+    <text name="pi_setting_logisticsScope" text="Dosah zásobování"/>
+    <text name="pi_setting_logisticsScope_tooltip" text="Celá farma, nebo jen zdroje v této vzdálenosti od budovy, která je potřebuje."/>
+    <text name="pi_setting_logisticsIncludeAnimals" text="Zahrnout výběhy"/>
+    <text name="pi_setting_logisticsIncludeAnimals_tooltip" text="Zásobovat výběhy krmivem, vodou a slámou ze sítě a umožnit dodávat nebo prodávat jejich produkty (mléko, hnůj ...)."/>
+    <text name="pi_setting_logisticsIncludeSilos" text="Zahrnout sila a sklady"/>
+    <text name="pi_setting_logisticsIncludeSilos_tooltip" text="Umožnit silům a skladům zásobovat budovy a přijímat uskladněné produkty."/>
+    <text name="pi_setting_logisticsDefaultTarget" text="Výchozí cíl naplnění"/>
+    <text name="pi_setting_logisticsDefaultTarget_tooltip" text="Jak plné se udržují vstupy, pokud budova nemá vlastní cíl."/>
+    <text name="pi_setting_logisticsTransportRate" text="Náklady na dopravu"/>
+    <text name="pi_setting_logisticsTransportRate_tooltip" text="Účtováno za každých 1000 L na km přesunutých sítí."/>
+    <text name="pi_setting_logisticsAutoWater" text="Automatická voda"/>
+    <text name="pi_setting_logisticsAutoWater_tooltip" text="Doplňovat vodu výrobám a výběhům, které ji potřebují, za cenu vody uvedenou níže."/>
+    <text name="pi_setting_logisticsWaterPrice" text="Cena vody /1000 L"/>
+    <text name="pi_setting_logisticsWaterPrice_tooltip" text="Kolik stojí automatická voda."/>
+    <text name="pi_setting_gpWaterNoValue" text="Voda bez prodejní ceny"/>
+    <text name="pi_setting_gpWaterNoValue_tooltip" text="Prodejní místa za vodu nic neplatí, takže vodu z jezera zdarma nelze proměnit v peníze."/>
+    <text name="pi_setting_gpGrapeYield" text="Výnos hroznů"/>
+    <text name="pi_setting_gpGrapeYield_tooltip" text="Násobí litry sklizené z hroznů."/>
+    <text name="pi_setting_gpOliveYield" text="Výnos oliv"/>
+    <text name="pi_setting_gpOliveYield_tooltip" text="Násobí litry sklizené z oliv."/>
+    <text name="pi_setting_gpHorseValue" text="Hodnota koní"/>
+    <text name="pi_setting_gpHorseValue_tooltip" text="Násobí prodejní hodnotu koní."/>
+    <text name="pi_setting_gpPigValue" text="Hodnota prasat"/>
+    <text name="pi_setting_gpPigValue_tooltip" text="Násobí prodejní hodnotu prasat."/>
+    <text name="pi_setting_gpBeefValue" text="Hodnota masného skotu"/>
+    <text name="pi_setting_gpBeefValue_tooltip" text="Násobí prodejní hodnotu skotu, který nedává mléko. Dojnice se nemění."/>
+
+    <!-- ============================================================ -->
+    <!-- 1.0.0.3: purchasing, pallets, mutes, HUD, hours, help        -->
+    <!-- ============================================================ -->
+    <text name="input_PM_TOGGLE_HUD" text="HUD výroby zap / vyp"/>
+
+    <!-- Permissions -->
+    <text name="pm_noPermission" text="Nemáte oprávnění spravovat výroby této farmy."/>
+    <text name="pm_noPermissionAdmin" text="Toto nastavení může změnit jen administrátor."/>
+
+    <!-- Buying inputs -->
+    <text name="pi_btn_buy" text="Koupit vstupy"/>
+    <text name="pm_buy_title" text="Koupit vstupy"/>
+    <text name="pm_buy_head" text="Dodávka do: %s"/>
+    <text name="pm_buy_line" text="%s: %s za %s"/>
+    <text name="pm_buy_unbuyable" text="Nelze koupit: %s"/>
+    <text name="pm_buy_fee" text="Poplatek za dodání: %s"/>
+    <text name="pm_buy_total" text="Celkem: %s"/>
+    <text name="pm_buy_nothing" text="Není co koupit: vstupy už dosáhly cíle naplnění, nebo je nelze koupit."/>
+    <text name="pm_buy_noMoney" text="Nedostatek peněz: potřeba %s."/>
+    <text name="pm_buy_done" text="Dodáno %s do: %s, cena: %s."/>
+
+    <!-- Pallets -->
+    <text name="pi_btn_takeOut" text="Vydat paletu"/>
+    <text name="pm_takeOut_done" text="Paleta (%s) s %s umístěna: %s."/>
+    <text name="pm_takeOut_failed" text="Paletu se nepodařilo umístit: %s."/>
+    <text name="pm_pallet_blocked" text="%s: prostor pro palety je zablokován, výstup nelze umístit."/>
+    <text name="pi_task_palletBlocked" text="%s: prostor pro palety blokován"/>
+
+    <!-- Mutes -->
+    <text name="pi_btn_mute" text="Ztlumit upozornění"/>
+    <text name="pi_btn_unmute" text="Zrušit ztlumení"/>
+    <text name="pi_muted" text="Ztlumeno"/>
+    <text name="pi_filter_showMuted" text="Zobrazit ztlumené"/>
+    <text name="pi_filter_hideMuted" text="Skrýt ztlumené"/>
+
+    <!-- HUD -->
+    <text name="pi_hud_title" text="Výroba: úkoly: %d"/>
+    <text name="pi_hud_more" text="+ %d další (karta Tento měsíc)"/>
+    <text name="pi_menu_section_hud" text="Výroba: HUD"/>
+    <text name="pi_setting_hudEnabled" text="HUD problémů"/>
+    <text name="pi_setting_hudEnabled_tooltip" text="Zobrazovat na obrazovce aktuální problémy s výrobou, zvířaty a prodejem, dokud nejsou vyřešeny. Pravý Shift + H jej přepíná."/>
+    <text name="pi_setting_hudPosition" text="Pozice HUD"/>
+    <text name="pi_setting_hudPosition_tooltip" text="Roh obrazovky, ve kterém se HUD problémů zobrazuje."/>
+    <text name="pi_setting_hudScale" text="Velikost HUD"/>
+    <text name="pi_setting_hudScale_tooltip" text="Velikost textu HUD problémů."/>
+    <text name="pi_setting_hudLines" text="Řádky HUD"/>
+    <text name="pi_setting_hudLines_tooltip" text="Nejvíce problémů uvedených najednou; ostatní se jen spočítají."/>
+    <text name="pi_setting_hudMinSeverity" text="HUD zobrazuje"/>
+    <text name="pi_setting_hudMinSeverity_tooltip" text="Zobrazovat varování a naléhavé problémy, nebo jen naléhavé problémy."/>
+    <text name="pi_hudPos_1" text="Vlevo nahoře"/>
+    <text name="pi_hudPos_2" text="Vpravo nahoře"/>
+    <text name="pi_hudPos_3" text="Vlevo dole"/>
+    <text name="pi_hudPos_4" text="Vpravo dole"/>
+    <text name="pi_severity_2" text="Varování a naléhavé"/>
+    <text name="pi_severity_3" text="Jen naléhavé"/>
+
+    <!-- Purchasing settings -->
+    <text name="pi_menu_section_trade" text="Výroba: nákup"/>
+    <text name="pi_setting_tradeMarkup" text="Přirážka k nákupu"/>
+    <text name="pi_setting_tradeMarkup_tooltip" text="Přičte se k ceně v obchodě u vstupů koupených přes Správce výroby."/>
+    <text name="pi_setting_tradeDeliveryBase" text="Poplatek za objednávku"/>
+    <text name="pi_setting_tradeDeliveryBase_tooltip" text="Pevný poplatek účtovaný za každou dodávku."/>
+    <text name="pi_setting_tradeDeliveryPer1000" text="Poplatek za dodání /1000 L"/>
+    <text name="pi_setting_tradeDeliveryPer1000_tooltip" text="Účtováno za každých dodaných 1000 L, navíc k pevnému poplatku."/>
+    <text name="pi_setting_tradeFillTarget" text="Kupovat do"/>
+    <text name="pi_setting_tradeFillTarget_tooltip" text="Jak moc nákup naplní každý vstup."/>
+
+    <!-- Logistics split / production speed -->
+    <text name="pi_setting_logisticsSplitMode" text="Dělení nedostatku"/>
+    <text name="pi_setting_logisticsSplitMode_tooltip" text="Když nestačí pro všechny: obsloužit nejdříve nejnaléhavější budovu, dát každé budově stejný podíl, nebo dělit podle potřeby každé z nich. Priority mají stále přednost."/>
+    <text name="pi_split_1" text="Nejnaléhavější první"/>
+    <text name="pi_split_2" text="Stejné podíly"/>
+    <text name="pi_split_3" text="Podle potřeby"/>
+    <text name="pi_setting_gpProductionSpeed" text="Rychlost výroby"/>
+    <text name="pi_setting_gpProductionSpeed_tooltip" text="Jak rychle běží každá výroba. Provozní náklady za hodinu se mění s ní, takže každý cyklus stojí stejně."/>
+
+    <!-- Schedule hours -->
+    <text name="PS_ROW_START" text="Hodina startu"/>
+    <text name="PS_ROW_END" text="Hodina konce"/>
+    <text name="PS_HOURS_ALLDAY" text="Celý den"/>
+
+    <!-- Logistics page values -->
+    <text name="ui_na" text="N/A"/>
+    <text name="ui_dest_notSet" text="Nenastaveno"/>
+    <text name="ui_dest_full" text="Plné"/>
+    <text name="ui_out_storing" text="Skladování"/>
+    <text name="ui_out_selling" text="Prodej"/>
+    <text name="ui_out_distributing" text="Rozvoz"/>
+    <text name="ui_unknownRecipe" text="Neznámý recept"/>
+    <text name="ui_noRecipes" text="Žádné recepty"/>
+    <text name="ui_noActiveRecipes" text="Žádné aktivní recepty"/>
+    <text name="ui_err_noOutput" text="Tento recept nemá výstup ke změně."/>
+    <text name="ui_export_none" text="Žádná data výroby k exportu."/>
+    <text name="ui_export_failed" text="Export se nezdařil."/>
+    <text name="ui_export_done" text="Export úspěšný. Uloženo jako %s v modSettings/ProductionManagerDump."/>
+    <text name="ui_perMonth" text="%s/měs."/>
+    <text name="ui_estPallets" text="~%.1f/měs."/>
+    <text name="ui_estLiters" text="~%s L/měs."/>
+
+    <!-- Help tab -->
+    <text name="pi_tab_help" text="Nápověda"/>
+    <text name="pi_hdr_topic" text="Téma"/>
+    <text name="pi_help_overview" text="Vstupy, výstupy, recepty"/>
+    <text name="pi_help_overview_text" text="Stav naplnění každé vaší výroby, výstup na paletách a za měsíc a každý recept se surovinami a stavem."/>
+    <text name="pi_help_logistics" text="Karta Logistika"/>
+    <text name="pi_help_logistics_text" text="Vyberte recept: změňte režim výstupu, aktivujte nebo deaktivujte jej, otevřete jeho plán, kupte vstupy nebo ztlumte upozornění budovy."/>
+    <text name="pi_help_schedule" text="Plány"/>
+    <text name="pi_help_schedule_text" text="Zaškrtněte měsíce, kdy smí recept běžet, a nastavte hodinu startu a konce. Mimo ně je pozastaven, v nich obnoven. Plány se ukládají s uloženou hrou."/>
+    <text name="pi_help_buy" text="Nákup vstupů"/>
+    <text name="pi_help_buy_text" text="Nákup naplní vstupy receptu do cíle nákupu za cenu v obchodě plus přirážka a poplatky za dodání. Před zaplacením vidíte celou cenovou nabídku."/>
+    <text name="pi_help_takeOut" text="Palety"/>
+    <text name="pi_help_takeOut_text" text="Na kartě Síť přesune Vydat paletu uskladněný výstup na paletu v prostoru pro palety budovy. Zablokovaný prostor je hlášen okamžitě."/>
+    <text name="pi_help_stock" text="Zásoby"/>
+    <text name="pi_help_stock_text" text="Vše, co farma vlastní, oceněné nyní a v nejlepším měsíci. Podrobnosti ukazují, kde to je, každé prodejní místo, měsíční ceny a recepty, které vynesou víc."/>
+    <text name="pi_help_profit" text="Ziskovost"/>
+    <text name="pi_help_profit_text" text="Každý recept, který vlastníte nebo můžete koupit na mapě či v obchodě, porovnaný za 1000 L a za měsíc, s dobou návratnosti."/>
+    <text name="pi_help_animals" text="Zvířata"/>
+    <text name="pi_help_animals_text" text="Věk, zdraví, hodnota a rada pro každou skupinu, plus zásoby, náklady na krmivo a produkce za měsíc."/>
+    <text name="pi_help_network" text="Síť"/>
+    <text name="pi_help_network_text" text="Pravidla volitelné logistické sítě: co každá budova dodává, skladuje nebo prodává a co přijímá. Síť zapněte v Nastavení."/>
+    <text name="pi_help_tasks" text="Tento měsíc"/>
+    <text name="pi_help_tasks_text" text="Vše, co je teď potřeba udělat. Ztlumte úkol, který vás nezajímá; filtr zobrazí ztlumené úkoly, abyste je mohli znovu zapnout."/>
+    <text name="pi_help_hud" text="HUD a klávesy"/>
+    <text name="pi_help_hud_text" text="Pravý Shift + P otevře tuto obrazovku, Pravý Shift + H zobrazí nebo skryje HUD problémů. Obojí lze změnit v ovládání hry."/>
+    <text name="pi_help_multiplayer" text="Hra více hráčů"/>
+    <text name="pi_help_multiplayer_text" text="Administrátoři mění nastavení pro celý server. Pravidla, plány a nákupy vyžadují oprávnění k výrobě farmy. Ztlumení, upozornění a HUD jsou osobní."/>
+  </texts>
+</l10n>

@@ -14,8 +14,8 @@
 -- is not a top-level sub-tab because it needs a selected production - it is reached
 -- from the Logistics tab, same as the dialog.
 --
--- The last five sub-tabs (Stock, Profitability, Animals, Network, This Month) share
--- one page and are driven by ProductionInsightsView (gui/ProductionInsightsView.lua).
+-- The last six sub-tabs (Stock, Profitability, Animals, Network, This Month, Help)
+-- share one page and are driven by ProductionInsightsView (gui/ProductionInsightsView.lua).
 
 InGameMenuProductionsManager = {}
 InGameMenuProductionsManager._mt = Class(InGameMenuProductionsManager, TabbedMenuFrameElement)
@@ -31,11 +31,12 @@ InGameMenuProductionsManager.CATEGORIES = {
     ANIMALS   = 8,
     NETWORK   = 9,
     TASKS     = 10,
-}
+    HELP      = 11,
+    }
 
 -- Sub-tab -> ProductionInsightsView view
 InGameMenuProductionsManager.INSIGHTS_VIEWS = {
-    [6] = 1, [7] = 2, [8] = 3, [9] = 4, [10] = 5,
+    [6] = 1, [7] = 2, [8] = 3, [9] = 4, [10] = 5, [11] = 6,
 }
 
 InGameMenuProductionsManager.CATEGORY_TEXTS = {
@@ -49,7 +50,8 @@ InGameMenuProductionsManager.CATEGORY_TEXTS = {
     "pi_tab_animals",
     "pi_tab_network",
     "pi_tab_tasks",
-}
+    "pi_tab_help",
+    }
 
 InGameMenuProductionsManager.NUM_CATEGORIES = #InGameMenuProductionsManager.CATEGORY_TEXTS
 
@@ -109,6 +111,19 @@ function InGameMenuProductionsManager.new(i18n, messageCenter)
         inputAction = InputAction.MENU_EXTRA_2,
         disabled = true,
         callback = function() self:menuOpenSchedule() end,
+    }
+    self.buyButtonInfo = {
+        text = string.upper(self.i18n:getText("pi_btn_buy")),
+        inputAction = InputAction.MENU_ACTIVATE,
+        disabled = true,
+        callback = function() self:onBuyInputs() end,
+    }
+    -- Logistics refreshes itself every few seconds, so its EXTRA_1 slot mutes instead
+    self.muteButtonInfo = {
+        text = string.upper(self.i18n:getText("pi_btn_mute")),
+        inputAction = InputAction.MENU_EXTRA_1,
+        disabled = true,
+        callback = function() self:onToggleMute() end,
     }
 
     -- Schedule-mode buttons
@@ -189,6 +204,7 @@ function InGameMenuProductionsManager:initialize()
     self.subCategoryTabs[CAT.ANIMALS]   = self.animalsTab
     self.subCategoryTabs[CAT.NETWORK]   = self.networkTab
     self.subCategoryTabs[CAT.TASKS]     = self.tasksTab
+    self.subCategoryTabs[CAT.HELP]      = self.helpTab
 
     self.subCategoryPages = {
         [CAT.INPUTS]    = self.inputsPage,
@@ -201,7 +217,8 @@ function InGameMenuProductionsManager:initialize()
         [CAT.ANIMALS]   = self.insightsPage,
         [CAT.NETWORK]   = self.insightsPage,
         [CAT.TASKS]     = self.insightsPage,
-    }
+        [CAT.HELP]      = self.insightsPage,
+        }
     self.pageLists = {
         [CAT.INPUTS]    = self.inputsTable,
         [CAT.OUTPUTS]   = self.outputsTable,
@@ -365,12 +382,15 @@ function InGameMenuProductionsManager:updateSubCategoryPages(state)
         self.changeOutputButtonInfo.disabled = true
         self.activateButtonInfo.disabled     = true
         self.scheduleButtonInfo.disabled     = true
+        self.buyButtonInfo.disabled          = true
+        self.muteButtonInfo.disabled         = true
         self:setMenuButtonInfo({
             self.backButtonInfo,
-            self.refreshButtonInfo,
+            self.muteButtonInfo,
             self.changeOutputButtonInfo,
             self.activateButtonInfo,
             self.scheduleButtonInfo,
+            self.buyButtonInfo,
         })
     else
         self:setMenuButtonInfo({
@@ -397,17 +417,8 @@ function InGameMenuProductionsManager:onListSelectionChanged(list, section, inde
     if row ~= nil and row.rowType == "logistics" then
         self.selectedLogisticsRow = row
 
-        local productionPoint = row.production.productionPoint
-        local recipeName      = row.logistic.recipe
-        local recipeProduction = nil
-        if productionPoint ~= nil and productionPoint.productions ~= nil then
-            for _, prod in pairs(productionPoint.productions) do
-                if prod.name == recipeName then
-                    recipeProduction = prod
-                    break
-                end
-            end
-        end
+        local productionPoint  = row.production.productionPoint
+        local recipeProduction = row.logistic.production
 
         if recipeProduction ~= nil then
             local running = recipeProduction.status == ProductionPoint.PROD_STATUS.RUNNING
@@ -427,12 +438,17 @@ function InGameMenuProductionsManager:onListSelectionChanged(list, section, inde
 
         self.changeOutputButtonInfo.disabled = false
         self.scheduleButtonInfo.disabled     = false
+        self.buyButtonInfo.disabled          = recipeProduction == nil
+        self.muteButtonInfo.disabled         = false
+        self:updateMuteButtonText(productionPoint)
     else
         self.selectedLogisticsRow = nil
         self.selectedRecipeRow    = nil
         self.changeOutputButtonInfo.disabled = true
         self.activateButtonInfo.disabled     = true
         self.scheduleButtonInfo.disabled     = true
+        self.buyButtonInfo.disabled          = true
+        self.muteButtonInfo.disabled         = true
     end
 
     self:setMenuButtonInfoDirty()
@@ -450,6 +466,36 @@ end
 function InGameMenuProductionsManager:onToggleRecipe()
     if self.selectedRecipeRow == nil then return end
     self:onClickToggleRecipe()   -- aliased
+end
+
+-- Buy the selected recipe's inputs up to the fill target (quote + confirmation)
+function InGameMenuProductionsManager:onBuyInputs()
+    local row = self.selectedLogisticsRow
+    if row == nil or ProductionTrade == nil then return end
+    ProductionTrade:requestBuy(row.production.productionPoint, row.logistic.production)
+end
+
+local function buildingKeyOf(point)
+    return point ~= nil and ProductionUtil.getBuildingKey(point.owningPlaceable) or nil
+end
+
+function InGameMenuProductionsManager:updateMuteButtonText(point)
+    local muted = ProductionUserData ~= nil and ProductionUserData:isBuildingMuted(buildingKeyOf(point))
+    self.muteButtonInfo.text = string.upper(self.i18n:getText(muted and "pi_btn_unmute" or "pi_btn_mute"))
+end
+
+-- Mute / unmute every alert of the selected building (personal)
+function InGameMenuProductionsManager:onToggleMute()
+    local row = self.selectedLogisticsRow
+    if row == nil or ProductionUserData == nil then return end
+    local point = row.production.productionPoint
+    local key = buildingKeyOf(point)
+    if key == nil then return end
+    ProductionUserData:toggleMute(ProductionUserData.buildingMuteKey(key))
+    if ProductionTasks ~= nil then ProductionTasks:rebuild() end
+    self:updateMuteButtonText(point)
+    self:updateContent()
+    self:setMenuButtonInfoDirty()
 end
 
 -- ============================================================
@@ -538,6 +584,8 @@ function InGameMenuProductionsManager:menuToggleFocusedMonth()
     if row ~= nil and row.rowType == "schedule" then
         self:toggleScheduleMonth(row.monthIdx)   -- aliased
         self:refreshScheduleFooter()
+    elseif row ~= nil and row.rowType == "schedule_hour" then
+        self:cycleScheduleHour(row.which)        -- aliased
     end
 end
 
@@ -545,6 +593,10 @@ end
 function InGameMenuProductionsManager:onClickTableRow(element)
     if not self.showSchedule then return end
     if element == nil then return end
+    if element.psHourWhich ~= nil then
+        self:cycleScheduleHour(element.psHourWhich)
+        return
+    end
     local idx = element.psMonthIdx
     if idx == nil then return end
     self:toggleScheduleMonth(idx)
@@ -566,6 +618,7 @@ if ProductionDlgFrame ~= nil then
         "populateCellForItemInSection",
         "onClickExportCSV",
         "toggleScheduleMonth",
+        "cycleScheduleHour",
         "onClickChangeOutput",
         "onClickToggleRecipe",
         "onClickSchedule",

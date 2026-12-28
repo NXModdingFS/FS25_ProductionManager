@@ -112,7 +112,7 @@
     <text name="production_notify_reason_low_inputs"     text="Inputs running low"/>
     <text name="production_notify_reason_unknown"        text="Unknown"/>
     <!-- New: shown when AutoManager skips restart because of schedule -->
-    <text name="production_notify_reason_scheduled"      text="Outside scheduled months"/>
+    <text name="production_notify_reason_scheduled"      text="Outside scheduled months or hours"/>
 
     <!-- Location fallback strings -->
     <text name="production_notify_unknown_location"      text="Unknown Location"/>
@@ -390,5 +390,132 @@
     <text name="pi_setting_gpPigValue_tooltip" text="Multiply the sale value of pigs."/>
     <text name="pi_setting_gpBeefValue" text="Beef cattle value"/>
     <text name="pi_setting_gpBeefValue_tooltip" text="Multiply the sale value of cattle that give no milk. Dairy cows are unchanged."/>
+
+    <!-- ============================================================ -->
+    <!-- 1.0.0.3: purchasing, pallets, mutes, HUD, hours, help        -->
+    <!-- ============================================================ -->
+    <text name="input_PM_TOGGLE_HUD" text="Productions HUD on / off"/>
+
+    <!-- Permissions -->
+    <text name="pm_noPermission" text="You do not have permission to manage this farm's productions."/>
+    <text name="pm_noPermissionAdmin" text="Only an admin can change this setting."/>
+
+    <!-- Buying inputs -->
+    <text name="pi_btn_buy" text="Buy inputs"/>
+    <text name="pm_buy_title" text="Buy inputs"/>
+    <text name="pm_buy_head" text="Delivery to %s:"/>
+    <text name="pm_buy_line" text="%s: %s for %s"/>
+    <text name="pm_buy_unbuyable" text="Cannot be bought: %s"/>
+    <text name="pm_buy_fee" text="Delivery fee: %s"/>
+    <text name="pm_buy_total" text="Total: %s"/>
+    <text name="pm_buy_nothing" text="Nothing to buy: the inputs are already at their fill target or cannot be bought."/>
+    <text name="pm_buy_noMoney" text="Not enough money: %s needed."/>
+    <text name="pm_buy_done" text="Delivered %s to %s for %s."/>
+
+    <!-- Pallets -->
+    <text name="pi_btn_takeOut" text="Take out pallet"/>
+    <text name="pm_takeOut_done" text="%s pallet with %s placed at %s."/>
+    <text name="pm_takeOut_failed" text="No pallet could be placed at %s."/>
+    <text name="pm_pallet_blocked" text="%s: the pallet area is blocked, output cannot be placed."/>
+    <text name="pi_task_palletBlocked" text="%s: pallet area blocked"/>
+
+    <!-- Mutes -->
+    <text name="pi_btn_mute" text="Mute alerts"/>
+    <text name="pi_btn_unmute" text="Unmute alerts"/>
+    <text name="pi_muted" text="Muted"/>
+    <text name="pi_filter_showMuted" text="Show muted"/>
+    <text name="pi_filter_hideMuted" text="Hide muted"/>
+
+    <!-- HUD -->
+    <text name="pi_hud_title" text="Productions: %d to do"/>
+    <text name="pi_hud_more" text="+ %d more (This Month tab)"/>
+    <text name="pi_menu_section_hud" text="Productions: HUD"/>
+    <text name="pi_setting_hudEnabled" text="Problem HUD"/>
+    <text name="pi_setting_hudEnabled_tooltip" text="Show current production, animal and sales problems on screen until they are fixed. Right Shift + H toggles it."/>
+    <text name="pi_setting_hudPosition" text="HUD position"/>
+    <text name="pi_setting_hudPosition_tooltip" text="Screen corner the problem HUD is shown in."/>
+    <text name="pi_setting_hudScale" text="HUD size"/>
+    <text name="pi_setting_hudScale_tooltip" text="Text size of the problem HUD."/>
+    <text name="pi_setting_hudLines" text="HUD lines"/>
+    <text name="pi_setting_hudLines_tooltip" text="Most problems listed at once; the rest are counted."/>
+    <text name="pi_setting_hudMinSeverity" text="HUD shows"/>
+    <text name="pi_setting_hudMinSeverity_tooltip" text="Show warnings and urgent problems, or urgent problems only."/>
+    <text name="pi_hudPos_1" text="Top left"/>
+    <text name="pi_hudPos_2" text="Top right"/>
+    <text name="pi_hudPos_3" text="Bottom left"/>
+    <text name="pi_hudPos_4" text="Bottom right"/>
+    <text name="pi_severity_2" text="Warnings and urgent"/>
+    <text name="pi_severity_3" text="Urgent only"/>
+
+    <!-- Purchasing settings -->
+    <text name="pi_menu_section_trade" text="Productions: Purchasing"/>
+    <text name="pi_setting_tradeMarkup" text="Purchase markup"/>
+    <text name="pi_setting_tradeMarkup_tooltip" text="Added to the shop price of inputs bought from the Productions Manager."/>
+    <text name="pi_setting_tradeDeliveryBase" text="Delivery fee per order"/>
+    <text name="pi_setting_tradeDeliveryBase_tooltip" text="Fixed fee charged for every delivery."/>
+    <text name="pi_setting_tradeDeliveryPer1000" text="Delivery fee per 1000 L"/>
+    <text name="pi_setting_tradeDeliveryPer1000_tooltip" text="Charged for every 1000 L delivered, on top of the fixed fee."/>
+    <text name="pi_setting_tradeFillTarget" text="Buy up to"/>
+    <text name="pi_setting_tradeFillTarget_tooltip" text="How full a purchase fills each input."/>
+
+    <!-- Logistics split / production speed -->
+    <text name="pi_setting_logisticsSplitMode" text="Sharing short stock"/>
+    <text name="pi_setting_logisticsSplitMode_tooltip" text="When there is not enough for everyone: serve the most urgent building first, give each building an equal share, or share in proportion to what each needs. Priorities still come first."/>
+    <text name="pi_split_1" text="Most urgent first"/>
+    <text name="pi_split_2" text="Equal shares"/>
+    <text name="pi_split_3" text="By demand"/>
+    <text name="pi_setting_gpProductionSpeed" text="Production speed"/>
+    <text name="pi_setting_gpProductionSpeed_tooltip" text="How fast every production runs. Running costs per hour scale with it, so each cycle costs the same."/>
+
+    <!-- Schedule hours -->
+    <text name="PS_ROW_START" text="Start hour"/>
+    <text name="PS_ROW_END" text="End hour"/>
+    <text name="PS_HOURS_ALLDAY" text="All day"/>
+
+    <!-- Logistics page values -->
+    <text name="ui_na" text="N/A"/>
+    <text name="ui_dest_notSet" text="Not set"/>
+    <text name="ui_dest_full" text="Full"/>
+    <text name="ui_out_storing" text="Storing"/>
+    <text name="ui_out_selling" text="Selling"/>
+    <text name="ui_out_distributing" text="Distributing"/>
+    <text name="ui_unknownRecipe" text="Unknown recipe"/>
+    <text name="ui_noRecipes" text="No recipes"/>
+    <text name="ui_noActiveRecipes" text="No active recipes"/>
+    <text name="ui_err_noOutput" text="This recipe has no output to change."/>
+    <text name="ui_export_none" text="No production data to export."/>
+    <text name="ui_export_failed" text="Export failed."/>
+    <text name="ui_export_done" text="Export successful. Saved as %s in modSettings/ProductionManagerDump."/>
+    <text name="ui_perMonth" text="%s/mo"/>
+    <text name="ui_estPallets" text="~%.1f/mo"/>
+    <text name="ui_estLiters" text="~%s L/mo"/>
+
+    <!-- Help tab -->
+    <text name="pi_tab_help" text="Help"/>
+    <text name="pi_hdr_topic" text="Topic"/>
+    <text name="pi_help_overview" text="Inputs, Outputs, Recipes"/>
+    <text name="pi_help_overview_text" text="Fill levels of every production you own, output in pallets and per month, and each recipe with its ingredients and status."/>
+    <text name="pi_help_logistics" text="Logistics tab"/>
+    <text name="pi_help_logistics_text" text="Select a recipe: change its output mode, activate or deactivate it, open its schedule, buy its inputs or mute the building's alerts."/>
+    <text name="pi_help_schedule" text="Schedules"/>
+    <text name="pi_help_schedule_text" text="Tick the months a recipe may run and set start and end hours. Outside them it is paused, inside them resumed. Schedules are saved with the savegame."/>
+    <text name="pi_help_buy" text="Buying inputs"/>
+    <text name="pi_help_buy_text" text="Buy fills a recipe's inputs up to the purchase target at the shop price plus markup and delivery fees. You see the full quote before paying."/>
+    <text name="pi_help_takeOut" text="Pallets"/>
+    <text name="pi_help_takeOut_text" text="On the Network tab, Take out pallet moves stored output into a pallet at the building's pallet area. A blocked pallet area is reported straight away."/>
+    <text name="pi_help_stock" text="Stock"/>
+    <text name="pi_help_stock_text" text="Everything the farm owns, valued now and in its best month. Details show where it is, every sell point, monthly prices and recipes that pay more."/>
+    <text name="pi_help_profit" text="Profitability"/>
+    <text name="pi_help_profit_text" text="Every recipe you own, can buy on the map or in the shop, compared per 1000 L and per month, with payback time."/>
+    <text name="pi_help_animals" text="Animals"/>
+    <text name="pi_help_animals_text" text="Each group's age, health, value and advice, plus supplies, feed cost and output per month."/>
+    <text name="pi_help_network" text="Network"/>
+    <text name="pi_help_network_text" text="Rules for the optional logistics network: what each building supplies, stores or sells, and what it accepts. Switch the network on in Settings."/>
+    <text name="pi_help_tasks" text="This Month"/>
+    <text name="pi_help_tasks_text" text="Everything that needs doing now. Mute a task you do not care about; the filter shows muted tasks so you can unmute them."/>
+    <text name="pi_help_hud" text="HUD and hotkeys"/>
+    <text name="pi_help_hud_text" text="Right Shift + P opens this screen, Right Shift + H shows or hides the problem HUD. Both can be changed in the game's controls."/>
+    <text name="pi_help_multiplayer" text="Multiplayer"/>
+    <text name="pi_help_multiplayer_text" text="Admins change host-wide settings. Rules, schedules and purchases need the farm's production permission. Mutes, alerts and the HUD are personal."/>
   </texts>
 </l10n>
