@@ -1,6 +1,6 @@
 -- ProductionInsightsView.lua
--- The Stock, Profitability, Animals, Network (Productions Logistics) and This Month
--- sub-tabs of the Productions Manager screen.
+-- The Stock, Profitability, Animals, Network (Productions Logistics), This Month and
+-- Help sub-tabs of the Productions Manager screen.
 --
 -- The Productions Manager frame owns the tab bar, title, balance and footer; when
 -- one of these sub-tabs is picked it hands over to this view, which fills the shared
@@ -17,16 +17,23 @@
 ProductionInsightsView = {}
 local ProductionInsightsView_mt = { __index = ProductionInsightsView }
 
-ProductionInsightsView.VIEW = { STOCK = 1, PROFIT = 2, ANIMALS = 3, NETWORK = 4, TASKS = 5 }
-ProductionInsightsView.VIEW_TITLES = { "pi_tab_stock", "pi_tab_profit", "pi_tab_animals", "pi_tab_network", "pi_tab_tasks" }
+ProductionInsightsView.VIEW = { STOCK = 1, PROFIT = 2, ANIMALS = 3, NETWORK = 4, TASKS = 5, HELP = 6 }
+ProductionInsightsView.VIEW_TITLES = { "pi_tab_stock", "pi_tab_profit", "pi_tab_animals", "pi_tab_network", "pi_tab_tasks", "pi_tab_help" }
 
 ProductionInsightsView.HEADERS = {
     { "pi_hdr_product", "pi_hdr_stock", "pi_hdr_priceNow", "pi_hdr_valueNow", "pi_hdr_bestMonth", "pi_hdr_bestValue", "pi_hdr_alert" },
     { "pi_hdr_facility", "pi_hdr_recipe", "pi_hdr_cost1000", "pi_hdr_value1000", "pi_hdr_profit1000", "pi_hdr_profitMonth", "pi_hdr_source" },
     { "pi_hdr_pen", "pi_hdr_animals", "pi_hdr_age", "pi_hdr_condition", "pi_hdr_value", "pi_hdr_advice", "pi_hdr_repro" },
     { "pi_hdr_building", "pi_hdr_role", "pi_hdr_level", "pi_hdr_rule", "pi_hdr_thisMonth", "pi_hdr_income", "" },
-    { "pi_hdr_category", "pi_hdr_task", "", "", "", "", "" },
-}
+    { "pi_hdr_category", "pi_hdr_task", "", "", "", "", "pi_muted" },
+    { "pi_hdr_topic", "", "", "", "", "", "" },
+    }
+
+    -- Help topics: { title key, text key } shown on the Help tab
+    ProductionInsightsView.HELP_TOPICS = {
+    "overview", "logistics", "schedule", "buy", "takeOut", "stock", "profit",
+    "animals", "network", "tasks", "hud", "multiplayer",
+    }
 ProductionInsightsView.DETAIL_HEADERS = { "pi_hdr_detail", "", "", "", "", "", "" }
 
 -- This Month rows: info / warning / urgent
@@ -86,6 +93,7 @@ function ProductionInsightsView.new(host)
     self.profitFilter = 1
     self.profitSortMonthly = true
     self.networkFilter = 1
+    self.tasksShowMuted = false
 
     local function button(textKey, action, callback)
         return { text = string.upper(g_i18n:getText(textKey)), inputAction = action, callback = callback }
@@ -104,6 +112,10 @@ function ProductionInsightsView.new(host)
     self.priorityButtonInfo = button("pi_btn_priority", InputAction.MENU_CANCEL, function() self:onRuleChange("priority") end)
     self.targetButtonInfo  = button("pi_btn_target", InputAction.MENU_EXTRA_2, function() self:onRuleChange("target") end)
     self.acceptButtonInfo  = button("pi_btn_accept", InputAction.MENU_ACTIVATE, function() self:onRuleChange("accept") end)
+    self.buyButtonInfo     = button("pi_btn_buy", InputAction.MENU_ACCEPT, function() self:onBuy() end)
+    self.takeOutButtonInfo = button("pi_btn_takeOut", InputAction.MENU_ACCEPT, function() self:onTakeOut() end)
+    self.muteButtonInfo    = button("pi_btn_mute", InputAction.MENU_ACTIVATE, function() self:onMute() end)
+    self.nodeMuteButtonInfo = button("pi_btn_mute", InputAction.MENU_ACTIVATE, function() self:onMuteBuilding() end)
 
     return self
 end
@@ -209,6 +221,7 @@ function ProductionInsightsView:buildViewRows()
     if self.view == V.PROFIT then return self:buildProfitRows() end
     if self.view == V.ANIMALS then return self:buildAnimalRows() end
     if self.view == V.NETWORK then return self:buildNetworkRows() end
+    if self.view == V.HELP then return self:buildHelpRows() end
     return self:buildTaskRows()
 end
 
@@ -252,6 +265,8 @@ function ProductionInsightsView:filterLabel()
     elseif self.view == V.NETWORK then
         local kind = self.NETWORK_FILTERS[self.networkFilter]
         return kind and g_i18n:getText("pi_nodeKind_" .. kind) or g_i18n:getText("pi_filter_all")
+    elseif self.view == V.TASKS then
+        return g_i18n:getText(self.tasksShowMuted and "pi_filter_showMuted" or "pi_filter_hideMuted")
     end
     return nil
 end
@@ -304,10 +319,17 @@ function ProductionInsightsView:updateFooter()
         add(self.refreshButtonInfo, true)
     elseif self.view == V.NETWORK then
         local kind = data ~= nil and data.kind or nil
+        local point = data ~= nil and data.node ~= nil and data.node.point or nil
         if kind == "output" then
+            if point ~= nil and ProductionTrade ~= nil then
+                add(self.takeOutButtonInfo, ProductionTrade.canTakeOut(point, data.fillTypeIndex))
+            end
             add(self.modeButtonInfo, true)
             add(self.reserveButtonInfo, true)
         elseif kind == "input" then
+            if point ~= nil and ProductionTrade ~= nil then
+                add(self.buyButtonInfo, true)
+            end
             local rule = ProductionLogistics:getRule(data.node.key, data.productKey, data.node.kind)
             self.blockButtonInfo.text = string.upper(g_i18n:getText(rule.blocked and "pi_btn_unblock" or "pi_btn_block"))
             add(self.blockButtonInfo, true)
@@ -315,9 +337,18 @@ function ProductionInsightsView:updateFooter()
             add(self.targetButtonInfo, true)
         elseif kind == "node" and data.node.kind == ProductionLogistics.KIND_SILO then
             add(self.acceptButtonInfo, true)
+        elseif kind == "node" then
+            local muted = ProductionUserData:isBuildingMuted(data.node.key)
+            self.nodeMuteButtonInfo.text = string.upper(g_i18n:getText(muted and "pi_btn_unmute" or "pi_btn_mute"))
+            add(self.nodeMuteButtonInfo, true)
         end
         add(self.filterButtonInfo, true)
     elseif self.view == V.TASKS then
+        local task = data ~= nil and data.task or nil
+        local muted = task ~= nil and ProductionUserData:isMuted(task.muteKey)
+        self.muteButtonInfo.text = string.upper(g_i18n:getText(muted and "pi_btn_unmute" or "pi_btn_mute"))
+        add(self.muteButtonInfo, task ~= nil and task.muteKey ~= nil)
+        add(self.filterButtonInfo, true)
         add(self.refreshButtonInfo, true)
     end
 
@@ -885,13 +916,69 @@ end
 
 function ProductionInsightsView:buildTaskRows()
     local rows = {}
-    for _, task in ipairs(ProductionTasks:getTasks()) do
-        local color = self.SEVERITY_COLORS[task.severity] or C.WHITE
+    for _, task in ipairs(ProductionTasks:getTasks(self.tasksShowMuted)) do
+        local color = task.muted and C.GREY or (self.SEVERITY_COLORS[task.severity] or C.WHITE)
         table.insert(rows, { name = ProductionTasks.categoryTitle(task.category), nameColor = color,
-            wide = task.text, wideColor = color })
+            wide = task.text, wideColor = color, data = { task = task },
+            status = task.muted and g_i18n:getText("pi_muted") or nil, statusColor = C.GREY })
     end
     if #rows == 0 then
         table.insert(rows, noteRow(g_i18n:getText("pi_hud_nothing"), C.GREEN))
+    end
+    return rows
+end
+
+-- Mute / unmute the selected This Month task (personal)
+function ProductionInsightsView:onMute()
+    local row = self:getSelectedRow()
+    local task = row ~= nil and row.data ~= nil and row.data.task or nil
+    if task == nil or task.muteKey == nil then return end
+    ProductionUserData:toggleMute(task.muteKey)
+    ProductionTasks:rebuild()
+    self:rebuild()
+end
+
+-- Mute / unmute every alert of the selected Network building (personal)
+function ProductionInsightsView:onMuteBuilding()
+    local row = self:getSelectedRow()
+    local node = row ~= nil and row.data ~= nil and row.data.node or nil
+    if node == nil or node.key == nil then return end
+    ProductionUserData:toggleMute(ProductionUserData.buildingMuteKey(node.key))
+    ProductionTasks:rebuild()
+    self:rebuild()
+end
+
+-- Buy the selected Network input up to the fill target
+function ProductionInsightsView:onBuy()
+    local row = self:getSelectedRow()
+    local data = row ~= nil and row.data or nil
+    if data == nil or data.node == nil or data.node.point == nil or ProductionTrade == nil then return end
+    local input = data.node.inputs[data.productKey]
+    if input == nil then return end
+    if not ProductionUtil.canManageFarm(data.node.farmId) then
+        ProductionUtil.notifyDenied(nil)
+        return
+    end
+    ProductionTrade:requestBuyFillTypes(data.node.point, input.fillTypes)
+end
+
+-- Take one pallet of the selected Network output out of its building
+function ProductionInsightsView:onTakeOut()
+    local row = self:getSelectedRow()
+    local data = row ~= nil and row.data or nil
+    if data == nil or data.node == nil or data.node.point == nil or ProductionTrade == nil then return end
+    ProductionTrade:requestTakeOut(data.node.point, data.fillTypeIndex)
+end
+
+-- ==================================================================
+-- HELP
+-- ==================================================================
+
+function ProductionInsightsView:buildHelpRows()
+    local rows = {}
+    for _, topic in ipairs(self.HELP_TOPICS) do
+        table.insert(rows, { name = g_i18n:getText("pi_help_" .. topic), nameColor = C.GOLD,
+            wide = g_i18n:getText("pi_help_" .. topic .. "_text"), wideColor = C.WHITE })
     end
     return rows
 end
@@ -939,6 +1026,8 @@ function ProductionInsightsView:onFilter()
         self.profitFilter = self.profitFilter % #self.PROFIT_FILTERS + 1
     elseif self.view == V.NETWORK then
         self.networkFilter = self.networkFilter % #self.NETWORK_FILTERS + 1
+    elseif self.view == V.TASKS then
+        self.tasksShowMuted = not self.tasksShowMuted
     end
     self.selectedIndex = 1
     self:refresh()

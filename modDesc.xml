@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="105">
     <author>NX Modding</author>
-    <version>1.0.0.2</version>
+    <version>1.0.0.3</version>
     <title>
         <en>Productions Manager</en>
         <de>Produktionsmanager</de>
@@ -21,7 +21,7 @@ Features:
 • CSV Export: Export all production data for external analysis
 • New tabs: Stock, Profitability, Animals, Network and This Month
 • Productions Logistics: optional demand-driven supply network between productions, pens and silos
-• Multi-Language Support: Available in 3 languages
+• Multi-Language Support: Available in 12 languages
 
 Open the in-game menu (ESC) and select the Productions Manager tab.
 
@@ -37,10 +37,22 @@ NEW - Productions Logistics (optional, off by default):
 • Per product rules on the Network tab: supply, store, hold, sell now, sell in the best month, or supply and sell the surplus; keep a reserve; block, prioritise or set a fill target on inputs.
 • Nearest source first, farm-wide or within a radius; automatic feed, straw and water; transport cost per 1000 L per km; monthly activity per building.
 
-NEW - Optional gameplay settings (off by default, host-controlled in multiplayer): water with no sale value, grape and olive yield multipliers, horse / pig / beef cattle value multipliers.
+NEW - Optional gameplay settings (off by default, host-controlled in multiplayer): water with no sale value, grape and olive yield multipliers, horse / pig / beef cattle value multipliers, production speed 50-300%.
+
+NEW in 1.0.0.3 - Buy inputs and take out pallets: buy a recipe's missing inputs from the menu (full quote with markup and delivery fee before you pay), and take stored output out as a pallet. Blocked pallet areas are reported.
+
+NEW - Problem HUD and hotkeys: an optional on-screen list of what needs attention, staying until fixed (position, size and lines adjustable). Right Shift + P opens the Productions Manager, Right Shift + H toggles the HUD. Mute alerts per building or per task.
+
+NEW - Schedules by hour, saved with the savegame and synced in multiplayer; a Help tab; logistics can share short stock evenly or by demand.
 
 Version History:
-• 1.0.0.2 (Latest)
+• 1.0.0.3 (Latest)
+  - Added buying inputs, taking out pallets, blocked pallet area alerts, the problem HUD, hotkeys, alert muting, schedule hours, a Help tab, production speed and logistics stock sharing
+  - Multiplayer: admin-only host settings, farm permission checks for rules, schedules and purchases; schedules now saved in the savegame and synced; notifications now reach every farm's players
+  - Fixes: switched-off schedule months no longer come back after a reload; recipes with identical names no longer get mixed up
+  - Now in 12 languages: added Spanish, Italian, Polish, Czech, Russian, Brazilian Portuguese, Portuguese, Dutch and Turkish; every on-screen text can be translated
+
+• 1.0.0.2
   - Added Productions Insights, Productions Logistics and the optional gameplay settings described above
   - Settings are now defined in one place; only host-wide settings are synced, display preferences stay personal, and joining players receive the host's settings
   - Finance Fix: running costs now use the game's monthly production cost instead of hourly cost x 24 x days per month, which overstated costs on saves with more than one day per month
@@ -73,7 +85,7 @@ Funktionen:
 • Automatische Verwaltung: Produktionen basierend auf Eingangsverfügbarkeit und Ausgangskapazität automatisch aktivieren/deaktivieren
 • Intelligente Benachrichtigungen: Warnungen erhalten, wenn Produktionen stoppen/starten oder wenn Eingaben niedrig/Ausgaben hoch sind
 • CSV-Export: Alle Produktionsdaten für externe Analyse exportieren
-• Mehrsprachige Unterstützung: In 3 Sprachen verfügbar
+• Mehrsprachige Unterstützung: In 12 Sprachen verfügbar
 
 Öffnen Sie das Spielmenü (ESC) und wählen Sie den Tab Produktionsmanager.
 
@@ -86,10 +98,22 @@ NEU in 1.0.0.2 - fünf neue Tabs im Produktionsmanager:
 
 NEU - Produktions-Logistik (optional, standardmäßig aus): bedarfsgesteuertes Versorgungsnetz zwischen Produktionen, Ställen und Silos mit Regeln pro Produkt (liefern, einlagern, halten, verkaufen, im besten Monat verkaufen, Reserve, Sperren, Priorität, Füllziel), Transportkosten und Monatsstatistik.
 
-NEU - Optionale Spieleinstellungen (standardmäßig aus): Wasser ohne Verkaufswert, Ertragsfaktor Trauben/Oliven, Wertfaktoren für Pferde, Schweine und Mastrinder.
+NEU - Optionale Spieleinstellungen (standardmäßig aus): Wasser ohne Verkaufswert, Ertragsfaktor Trauben/Oliven, Wertfaktoren für Pferde, Schweine und Mastrinder, Produktionsgeschwindigkeit 50-300%.
+
+NEU in 1.0.0.3 - Eingänge kaufen und Paletten entnehmen: fehlende Eingänge eines Rezepts im Menü kaufen (vollständiges Angebot mit Aufschlag und Liefergebühr vor dem Bezahlen) und gelagerte Ausgaben als Palette entnehmen. Blockierte Palettenplätze werden gemeldet.
+
+NEU - Problem-HUD und Tastenkürzel: optionale Bildschirmliste mit allem, was Aufmerksamkeit braucht, bis es behoben ist (Position, Größe und Zeilen einstellbar). Rechte Umschalt + P öffnet den Produktionsmanager, Rechte Umschalt + H blendet das HUD ein/aus. Warnungen pro Gebäude oder Aufgabe stummschalten.
+
+NEU - Zeitpläne nach Uhrzeit, im Spielstand gespeichert und im Mehrspieler synchronisiert; ein Hilfe-Tab; die Logistik kann knappe Bestände gleichmäßig oder nach Bedarf verteilen.
 
 Versionsverlauf:
-• 1.0.0.2 (Neueste Version)
+• 1.0.0.3 (Neueste Version)
+  - Neu: Eingänge kaufen, Paletten entnehmen, Meldung blockierter Palettenplätze, Problem-HUD, Tastenkürzel, Warnungen stummschalten, Zeitplan nach Uhrzeit, Hilfe-Tab, Produktionsgeschwindigkeit und Bestandsverteilung der Logistik
+  - Mehrspieler: Host-Einstellungen nur für Admins, Rechteprüfung des Hofs für Regeln, Zeitpläne und Käufe; Zeitpläne werden im Spielstand gespeichert und synchronisiert; Benachrichtigungen erreichen die Spieler jedes Hofs
+  - Fehlerbehebungen: abgewählte Zeitplanmonate kehren nach dem Laden nicht mehr zurück; Rezepte mit gleichem Namen werden nicht mehr verwechselt
+  - Jetzt in 12 Sprachen: Spanisch, Italienisch, Polnisch, Tschechisch, Russisch, brasilianisches Portugiesisch, Portugiesisch, Niederländisch und Türkisch hinzugefügt; alle Bildschirmtexte sind übersetzbar
+
+• 1.0.0.2
   - Produktions-Einblicke, Produktions-Logistik und optionale Spieleinstellungen hinzugefügt
   - Finanzkorrektur: Betriebskosten nutzen jetzt die monatlichen Produktionskosten des Spiels statt Stundenkosten x 24 x Tage pro Monat, was die Kosten bei mehr als einem Tag pro Monat zu hoch auswies
   - Fehlerbehebungen: Manuelles Aktivieren/Deaktivieren verwendet jetzt die korrekte Produktions-ID (behebt den Fehler "setProductionState(): unknown productionId") und der Rezeptstatus flackert nicht mehr
@@ -122,7 +146,7 @@ Fonctionnalités:
 • Gestion automatique: Active/désactive automatiquement les productions en fonction de la disponibilité des entrées et de la capacité de sortie
 • Notifications intelligentes: Recevez des alertes lorsque les productions s'arrêtent/démarrent ou lorsque les entrées sont faibles/sorties élevées
 • Export CSV: Exportez toutes les données de production pour analyse externe
-• Support multilingue: Disponible en 3 langues
+• Support multilingue: Disponible en 12 langues
 
 Ouvrez le menu de jeu (ESC) et sélectionnez l'onglet Gestionnaire de Production.
 
@@ -135,10 +159,22 @@ NOUVEAU en 1.0.0.2 - cinq nouveaux onglets dans le Gestionnaire de Production :
 
 NOUVEAU - Logistique de production (optionnelle, désactivée par défaut) : réseau d'approvisionnement selon la demande entre productions, enclos et silos, avec règles par produit (livrer, stocker, garder, vendre, vendre au meilleur mois, réserve, blocage, priorité, objectif de remplissage), coût de transport et statistiques mensuelles.
 
-NOUVEAU - Réglages de jeu optionnels (désactivés par défaut) : eau sans valeur de vente, multiplicateur de rendement raisin/olive, multiplicateurs de valeur chevaux, porcs et bovins à viande.
+NOUVEAU - Réglages de jeu optionnels (désactivés par défaut) : eau sans valeur de vente, multiplicateur de rendement raisin/olive, multiplicateurs de valeur chevaux, porcs et bovins à viande, vitesse de production 50-300 %.
+
+NOUVEAU en 1.0.0.3 - Acheter des intrants et sortir des palettes : achetez les intrants manquants d'une recette depuis le menu (devis complet avec majoration et frais de livraison avant paiement) et sortez la production stockée sur une palette. Les zones de palettes bloquées sont signalées.
+
+NOUVEAU - HUD des problèmes et raccourcis : liste optionnelle à l'écran de ce qui demande votre attention, jusqu'à résolution (position, taille et lignes réglables). Maj droite + P ouvre le Gestionnaire de Production, Maj droite + H affiche/masque le HUD. Alertes muettes par bâtiment ou par tâche.
+
+NOUVEAU - Plannings par heure, enregistrés dans la sauvegarde et synchronisés en multijoueur ; un onglet Aide ; la logistique peut répartir un stock insuffisant à parts égales ou selon la demande.
 
 Historique des versions:
-• 1.0.0.2 (Dernière version)
+• 1.0.0.3 (Dernière version)
+  - Nouveau : achat d'intrants, sortie de palettes, alerte de zone de palettes bloquée, HUD des problèmes, raccourcis, alertes muettes, plannings par heure, onglet Aide, vitesse de production et répartition du stock par la logistique
+  - Multijoueur : réglages de l'hôte réservés aux admins, contrôle des droits de la ferme pour règles, plannings et achats ; plannings enregistrés dans la sauvegarde et synchronisés ; les notifications atteignent les joueurs de chaque ferme
+  - Corrections : les mois de planning désactivés ne reviennent plus après un chargement ; les recettes portant le même nom ne sont plus confondues
+  - Désormais en 12 langues : ajout de l'espagnol, l'italien, le polonais, le tchèque, le russe, le portugais du Brésil, le portugais, le néerlandais et le turc ; tous les textes à l'écran sont traduisibles
+
+• 1.0.0.2
   - Ajout des Analyses de production, de la Logistique de production et des réglages de jeu optionnels
   - Correction financière : les coûts de fonctionnement utilisent désormais le coût mensuel de production du jeu au lieu du coût horaire x 24 x jours par mois, qui surestimait les coûts avec plus d'un jour par mois
   - Corrections : l'activation/désactivation manuelle utilise désormais le bon identifiant de production (corrige l'erreur "setProductionState(): unknown productionId") et le statut de la recette ne clignote plus
@@ -179,9 +215,25 @@ Historique des versions:
         <sourceFile filename="core/ProductionTasks.lua" />
         <sourceFile filename="core/ProductionGameplay.lua" />
         <sourceFile filename="core/ProductionLogistics.lua" />
+        <sourceFile filename="core/ProductionTrade.lua" />
+        <sourceFile filename="core/ProductionHud.lua" />
         <sourceFile filename="core/ProductionRuntime.lua" />
         <!-- Last: sources the GUI files, which use the core modules above -->
         <sourceFile filename="ProductionOverview.lua" />
     </extraSourceFiles>
+
+    <actions>
+        <action name="SHOW_PRODUCTION_DLG" category="ONFOOT VEHICLE" />
+        <action name="PM_TOGGLE_HUD" category="ONFOOT VEHICLE" />
+    </actions>
+
+    <inputBinding>
+        <actionBinding action="SHOW_PRODUCTION_DLG">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_rshift KEY_p" />
+        </actionBinding>
+        <actionBinding action="PM_TOGGLE_HUD">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_rshift KEY_h" />
+        </actionBinding>
+    </inputBinding>
 
 </modDesc>

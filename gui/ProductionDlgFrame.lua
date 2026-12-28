@@ -144,6 +144,8 @@ function ProductionDlgFrame:inputEvent(action, value, eventUsed)
 				local row = self.displayRows[idx]
 				if row and row.rowType == "schedule" then
 					self:toggleScheduleMonth(row.monthIdx)
+				elseif row and row.rowType == "schedule_hour" then
+					self:cycleScheduleHour(row.which)
 				end
 			end
 			return true
@@ -179,24 +181,22 @@ end
 -- Used by the Schedule button to know which production to open the dialog for.
 function ProductionDlgFrame:getSelectedProduction()
 	if self.selectedLogisticsRow == nil then return nil, nil end
-	local row            = self.selectedLogisticsRow
+	local row             = self.selectedLogisticsRow
 	local productionPoint = row.production.productionPoint
-	local recipeName     = row.logistic.recipe
-	if productionPoint == nil or productionPoint.productions == nil then
-		return nil, productionPoint
-	end
-	for _, prod in pairs(productionPoint.productions) do
-		if prod.name == recipeName then
-			return prod, productionPoint
-		end
-	end
-	return nil, productionPoint
+	-- The row carries the production itself; matching by recipe name broke when a
+	-- building had two recipes with the same name
+	return row.logistic.production, productionPoint
 end
 
 function ProductionDlgFrame:onClickSchedule()
 	if ProductionScheduleManager == nil then return end
 	local production, productionPoint = self:getSelectedProduction()
 	if production == nil or productionPoint == nil then return end
+
+	if not ProductionUtil.canManageFarm(productionPoint.ownerFarmId) then
+		ProductionUtil.notifyDenied(nil)
+		return
+	end
 
 	local pointKey = ProductionScheduleManager:getPointKey(productionPoint)
 	if pointKey == nil then return end
@@ -217,6 +217,8 @@ function ProductionDlgFrame:onClickSchedule()
 	ProductionScheduleManager.ctxProdName        = prodName
 	ProductionScheduleManager.ctxMonths          = months
 	ProductionScheduleManager.ctxScheduleEnabled = (entry.scheduleEnabled == true)
+	ProductionScheduleManager.ctxStartHour       = entry.startHour or 0
+	ProductionScheduleManager.ctxEndHour         = entry.endHour or 24
 
 	-- Seasonal price peak for the primary output, so the schedule can highlight
 	-- the best months to sell. Display-only, so it lives on the frame (not the
@@ -328,6 +330,25 @@ function ProductionDlgFrame:buildScheduleRows()
 			peakPrice = (peak ~= nil and peak.price) or nil
 		})
 	end
+	-- Hours of the day the recipe may run (00-24 = all day)
+	table.insert(self.displayRows, { rowType = "schedule_hour", which = "start" })
+	table.insert(self.displayRows, { rowType = "schedule_hour", which = "end" })
+end
+
+-- Steps the start (0-23) or end (1-24) hour of the schedule being edited
+function ProductionDlgFrame:cycleScheduleHour(which)
+	if ProductionScheduleManager == nil then return end
+	if which == "start" then
+		ProductionScheduleManager.ctxStartHour = ((ProductionScheduleManager.ctxStartHour or 0) + 1) % 24
+	else
+		ProductionScheduleManager.ctxEndHour = (ProductionScheduleManager.ctxEndHour or 24) % 24 + 1
+	end
+	local idx = self.overviewTable:getSelectedIndexInSection()
+	self:buildDisplayRows()
+	self.overviewTable:reloadData()
+	if idx ~= nil and self.overviewTable.setSelectedIndex ~= nil then
+		self.overviewTable:setSelectedIndex(idx, true)
+	end
 end
 
 function ProductionDlgFrame:toggleScheduleMonth(idx)
@@ -346,6 +367,10 @@ end
 function ProductionDlgFrame:onClickTableRow(element)
 	if not self.showSchedule then return end
 	if element == nil then return end
+	if element.psHourWhich ~= nil then
+		self:cycleScheduleHour(element.psHourWhich)
+		return
+	end
 	local idx = element.psMonthIdx
 	if idx == nil then return end
 	self:toggleScheduleMonth(idx)
@@ -627,7 +652,7 @@ function ProductionDlgFrame:loadProductionData()
 						
 						for _, production in pairs(productionPoint.productions) do
 							
-							local fullName = production.name or "Unknown Recipe"
+							local fullName = production.name or g_i18n:getText("ui_unknownRecipe")
 							
 							local outputFillTypeInfo = nil
 							if production.outputs and #production.outputs > 0 then
@@ -657,9 +682,10 @@ function ProductionDlgFrame:loadProductionData()
 						
 							local cyclesPerMonth = production.cyclesPerMonth or 0
 							
-							local supplyDuration = "N/A"
-							local outputMode = "Storing"
-							local destination = "N/A"
+							local na = g_i18n:getText("ui_na")
+							local supplyDuration = na
+							local outputMode = "storing"   -- key: storing / selling / distributing / none
+							local destination = na
 							local destinationColor = {1, 0, 0, 1}
 							
 						
@@ -702,26 +728,26 @@ function ProductionDlgFrame:loadProductionData()
 									if productionPoint.getOutputDistributionMode then
 										local mode = productionPoint:getOutputDistributionMode(fillType)
 										if mode == ProductionPoint.OUTPUT_MODE.DIRECT_SELL then
-											outputMode = "Selling"
+											outputMode = "selling"
 										elseif mode == ProductionPoint.OUTPUT_MODE.AUTO_DELIVER then
-											outputMode = "Distributing"
-											
+											outputMode = "distributing"
+
 											local destName = self:getDistributionDestination(productionPoint, fillType)
 											if destName then
 												destination = destName
 												destinationColor = {1, 1, 1, 1}
 											else
-												destination = "Not Set"
+												destination = g_i18n:getText("ui_dest_notSet")
 												destinationColor = {1, 0.5, 0, 1}
 											end
 										end
 									end
 									
-									if outputMode ~= "Distributing" then
+									if outputMode ~= "distributing" then
 										local fillLevel = productionPoint.storage:getFillLevel(fillType)
 										local capacity = productionPoint.storage:getCapacity(fillType)
 										if fillLevel > capacity * 0.9 then
-											destination = "Full"
+											destination = g_i18n:getText("ui_dest_full")
 											destinationColor = {1, 0, 0, 1}
 										end
 									end
@@ -729,7 +755,7 @@ function ProductionDlgFrame:loadProductionData()
 							else
 								
 								supplyDuration = "-"
-								outputMode = "-"
+								outputMode = "none"
 								destination = "-"
 								destinationColor = {0.5, 0.5, 0.5, 1}
 							end
@@ -1078,7 +1104,12 @@ function ProductionDlgFrame:onClickToggleRecipe()
     local prodPoint = self.selectedRecipeRow.production.productionPoint
     
     if prodPoint == nil then
-        return
+    	return
+    end
+
+    if not ProductionUtil.canManageFarm(prodPoint.ownerFarmId) then
+    	ProductionUtil.notifyDenied(nil)
+    	return
     end
 
     -- productionsIdToObj is keyed by the production's XML string id, NOT by its
@@ -1123,21 +1154,19 @@ function ProductionDlgFrame:onClickChangeOutput()
 	local productionPoint = row.production.productionPoint
 	local logistic = row.logistic
 	
-	local fillType = nil
-	local production = nil
-	
-	for _, prod in pairs(productionPoint.productions) do
-		if prod.name == logistic.recipe then
-			if prod.outputs and #prod.outputs > 0 then
-				fillType = prod.outputs[1].type
-				production = prod
-				break
-			end
-		end
+	if not ProductionUtil.canManageFarm(productionPoint.ownerFarmId) then
+		ProductionUtil.notifyDenied(nil)
+		return
 	end
-	
+
+	local production = logistic.production
+	local fillType = nil
+	if production ~= nil and production.outputs ~= nil and #production.outputs > 0 then
+		fillType = production.outputs[1].type
+	end
+
 	if fillType == nil or production == nil then
-		InfoDialog.show("Cannot find output fill type for this recipe")
+		InfoDialog.show(g_i18n:getText("ui_err_noOutput"))
 		return
 	end
 	
@@ -1279,7 +1308,7 @@ end
 
 function ProductionDlgFrame:onClickExportCSV()
 	if #self.productions == 0 then
-		InfoDialog.show("No production data to export")
+		InfoDialog.show(g_i18n:getText("ui_export_none"))
 		return
 	end
 	
@@ -1305,7 +1334,7 @@ function ProductionDlgFrame:onClickExportCSV()
 	
 	local file = io.open(filepath, "w")
 	if file == nil then
-		InfoDialog.show("Export Failed")
+		InfoDialog.show(g_i18n:getText("ui_export_failed"))
 		return
 	end
 
@@ -1345,7 +1374,7 @@ function ProductionDlgFrame:onClickExportCSV()
 	end
 
 	file:close()
-	InfoDialog.show(string.format("Export Successful!\n\nExported to:\n%s", filename))
+	InfoDialog.show(ProductionUtil.text("ui_export_done", filename))
 end
 
 -- ============================================================
@@ -1377,18 +1406,7 @@ function ProductionDlgFrame:onListSelectionChanged(list, section, index)
 				end
 				
 				if self.toggleRecipeButton ~= nil then
-					local productionPoint = row.production.productionPoint
-					local recipeName = row.logistic.recipe
-					local recipeProduction = nil
-					
-					
-					for _, prod in pairs(productionPoint.productions) do
-						if prod.name == recipeName then
-							recipeProduction = prod
-							Logging.info("ProductionDlgFrame: Selection changed - Recipe '%s' has status: %s", recipeName, tostring(recipeProduction.status))
-							break
-						end
-					end
+					local recipeProduction = row.logistic.production
 					
 					if recipeProduction then
 						self.selectedRecipeRow = {
@@ -1453,9 +1471,46 @@ function ProductionDlgFrame:populateCellForItemInSection(list, section, index, c
 		local prod = row.production
 		local currencySymbol = g_i18n:getCurrencySymbol(true)
 
+		-- Schedule view: start / end hour rows
+		if row.rowType == "schedule_hour" then
+			cell.psMonthIdx = nil
+			cell.psHourWhich = row.which
+			local key = row.which == "start" and "PS_ROW_START" or "PS_ROW_END"
+			local hour = 0
+			if ProductionScheduleManager ~= nil then
+				if row.which == "start" then
+					hour = ProductionScheduleManager.ctxStartHour or 0
+				else
+					hour = ProductionScheduleManager.ctxEndHour or 24
+				end
+			end
+			cell:getAttribute("productionName"):setText(g_i18n:getText(key))
+			cell:getAttribute("productionName"):setVisible(true)
+			cell:getAttribute("statusText"):setVisible(false)
+			cell:getAttribute("fillIcon1"):setVisible(false)
+			cell:getAttribute("fillCapacity1"):setText(string.format("%02d:00", hour % 24))
+			cell:getAttribute("fillCapacity1"):setTextColor(0.3, 0.7, 1, 1)
+			cell:getAttribute("fillCapacity1"):setVisible(true)
+			cell:getAttribute("fillIcon2"):setVisible(false)
+			local window = ""
+			if ProductionScheduleManager ~= nil then
+				window = ProductionScheduleManager.formatHours({
+					startHour = ProductionScheduleManager.ctxStartHour, endHour = ProductionScheduleManager.ctxEndHour })
+			end
+			cell:getAttribute("fillCapacity2"):setText(window)
+			cell:getAttribute("fillCapacity2"):setTextColor(0.65, 0.65, 0.65, 1)
+			cell:getAttribute("fillCapacity2"):setVisible(true)
+			for i = 3, 10 do
+				cell:getAttribute("fillIcon" .. i):setVisible(false)
+				cell:getAttribute("fillCapacity" .. i):setVisible(false)
+			end
+			return
+		end
+
 		-- Schedule view: render a single month row
 		if row.rowType == "schedule" then
 			cell.psMonthIdx = row.monthIdx
+			cell.psHourWhich = nil
 
 			cell:getAttribute("productionName"):setText(row.monthName or "?")
 			cell:getAttribute("productionName"):setVisible(true)
@@ -1654,10 +1709,10 @@ function ProductionDlgFrame:populateCellForItemInSection(list, section, index, c
 			-- otherwise litres). Narrow column, so keep the text short.
 			cell:getAttribute("fillIcon4"):setVisible(false)
 			if ft.monthlyPallets ~= nil and ft.monthlyPallets > 0 then
-				cell:getAttribute("fillCapacity4"):setText(string.format("~%.1f/mo", ft.monthlyPallets))
+				cell:getAttribute("fillCapacity4"):setText(ProductionUtil.text("ui_estPallets", ft.monthlyPallets))
 				cell:getAttribute("fillCapacity4"):setTextColor(0.6, 0.9, 0.6, 1)
 			elseif ft.monthlyLiters ~= nil and ft.monthlyLiters > 0 then
-				cell:getAttribute("fillCapacity4"):setText(string.format("~%sL/mo",
+				cell:getAttribute("fillCapacity4"):setText(ProductionUtil.text("ui_estLiters",
 					self:formatNumber(math.floor(ft.monthlyLiters))))
 				cell:getAttribute("fillCapacity4"):setTextColor(0.6, 0.9, 0.6, 1)
 			else
@@ -1693,7 +1748,7 @@ function ProductionDlgFrame:populateCellForItemInSection(list, section, index, c
 			cell:getAttribute("productionName"):setVisible(true)
 			cell:getAttribute("statusText"):setVisible(false)
 			cell:getAttribute("fillIcon1"):setVisible(false)
-			cell:getAttribute("fillCapacity1"):setText("No Recipes")
+			cell:getAttribute("fillCapacity1"):setText(g_i18n:getText("ui_noRecipes"))
 			cell:getAttribute("fillCapacity1"):setTextColor(1, 0.5, 0, 1)
 			cell:getAttribute("fillCapacity1"):setVisible(true)
 			for i = 2, 10 do
@@ -1785,7 +1840,7 @@ function ProductionDlgFrame:populateCellForItemInSection(list, section, index, c
 				cell:getAttribute("statusText"):setVisible(false)
 				
 				cell:getAttribute("fillIcon1"):setVisible(false)
-				cell:getAttribute("fillCapacity1"):setText("No Active Recipes")
+				cell:getAttribute("fillCapacity1"):setText(g_i18n:getText("ui_noActiveRecipes"))
 				cell:getAttribute("fillCapacity1"):setTextColor(1, 0.5, 0, 1)
 				cell:getAttribute("fillCapacity1"):setVisible(true)
 				
@@ -1799,20 +1854,20 @@ function ProductionDlgFrame:populateCellForItemInSection(list, section, index, c
 				local recipeStatus = g_i18n:getText("ui_prodmgr_status_inactive")
 				local statusColor = {1, 0, 0, 1} 
 
-				local productionPoint = prod.productionPoint
-				if productionPoint and productionPoint.productions then
-					for _, production in pairs(productionPoint.productions) do
-						if production.name == logistic.recipe then
-							if production.status == ProductionPoint.PROD_STATUS.RUNNING then
-								recipeStatus = g_i18n:getText("ui_prodmgr_status_active")
-								statusColor = {0, 1, 0, 1} 
-							elseif production.status == ProductionPoint.PROD_STATUS.MISSING_INPUTS then
-								recipeStatus = g_i18n:getText("ui_prodmgr_status_active") .. "(!)"
-								statusColor = {1, 0.6, 0, 1} 
-							end
-							break
-						end
+				local production = logistic.production
+				if production ~= nil then
+					if production.status == ProductionPoint.PROD_STATUS.RUNNING then
+						recipeStatus = g_i18n:getText("ui_prodmgr_status_active")
+						statusColor = {0, 1, 0, 1}
+					elseif production.status == ProductionPoint.PROD_STATUS.MISSING_INPUTS then
+						recipeStatus = g_i18n:getText("ui_prodmgr_status_active") .. "(!)"
+						statusColor = {1, 0.6, 0, 1}
 					end
+				end
+				-- Muted buildings are marked so it is clear why no alerts arrive
+				if ProductionUserData ~= nil and prod.productionPoint ~= nil
+				and ProductionUserData:isBuildingMuted(ProductionUtil.getBuildingKey(prod.productionPoint.owningPlaceable)) then
+					recipeStatus = recipeStatus .. " [M]"
 				end
 				
 				-- Append schedule indicator [S] to status if scheduled
@@ -1858,11 +1913,12 @@ function ProductionDlgFrame:populateCellForItemInSection(list, section, index, c
 				
 				
 				cell:getAttribute("fillIcon4"):setVisible(false)
-				cell:getAttribute("fillCapacity4"):setText(logistic.outputMode)
+				local modeText = logistic.outputMode == "none" and "-" or g_i18n:getText("ui_out_" .. logistic.outputMode)
+				cell:getAttribute("fillCapacity4"):setText(modeText)
 				local modeColor = {1, 1, 1, 1}
-				if logistic.outputMode == "Selling" then
+				if logistic.outputMode == "selling" then
 					modeColor = {0, 1, 0, 1}
-				elseif logistic.outputMode == "Distributing" then
+				elseif logistic.outputMode == "distributing" then
 					modeColor = {0.3, 0.7, 1, 1}
 				end
 				cell:getAttribute("fillCapacity4"):setTextColor(modeColor[1], modeColor[2], modeColor[3], modeColor[4])
@@ -1893,9 +1949,12 @@ function ProductionDlgFrame:populateCellForItemInSection(list, section, index, c
 			cell:getAttribute("productionName"):setText(prod.name)
 			cell:getAttribute("productionName"):setVisible(true)
 			
-			local revenueText = string.format("%s%s/mo", currencySymbol, self:formatNumber(math.floor(prod.monthlyRevenue)))
-			local costsText = string.format("%s%s/mo", currencySymbol, self:formatNumber(math.floor(prod.monthlyCosts)))
-			local profitText = string.format("%s%s/mo", currencySymbol, self:formatNumber(math.floor(prod.monthlyIncome)))
+			local function perMonth(value)
+				return ProductionUtil.text("ui_perMonth", currencySymbol .. self:formatNumber(math.floor(value)))
+			end
+			local revenueText = perMonth(prod.monthlyRevenue)
+			local costsText = perMonth(prod.monthlyCosts)
+			local profitText = perMonth(prod.monthlyIncome)
 			
 			cell:getAttribute("fillIcon1"):setVisible(false)
 			cell:getAttribute("fillCapacity1"):setText(revenueText)
@@ -1920,8 +1979,7 @@ function ProductionDlgFrame:populateCellForItemInSection(list, section, index, c
 			-- excluded from revenue/profit and shown separately.
 			cell:getAttribute("fillIcon4"):setVisible(false)
 			if prod.monthlyDistributedValue > 0 then
-				cell:getAttribute("fillCapacity4"):setText(string.format("%s%s/mo",
-					currencySymbol, self:formatNumber(math.floor(prod.monthlyDistributedValue))))
+				cell:getAttribute("fillCapacity4"):setText(perMonth(prod.monthlyDistributedValue))
 				cell:getAttribute("fillCapacity4"):setTextColor(0.3, 0.7, 1, 1)
 			else
 				cell:getAttribute("fillCapacity4"):setText("-")

@@ -2,7 +2,7 @@
 > Edits of this mod file are not permitted.
 > You may submit a bug report via the Github Repo, however, the prefered method is through our discord this allows us to easily ask questions sould I need more evidence https://discord.gg/aDTTXAhE2m
 
-<ins>**NX Productions**</ins> (ModHub v1.0.0.0 · Latest v1.0.0.2)
+<ins>**NX Productions**</ins> (ModHub v1.0.0.0 · Latest v1.0.0.3)
 
 A production management mod for Farming Simulator 25: an overview of every production facility with automatic management, plus stock, profitability, animal and logistics tools in one place.
 
@@ -18,7 +18,7 @@ A production management mod for Farming Simulator 25: an overview of every produ
 
 **Usage:**
 
-Open the in-game menu (ESC) and select the **Productions Manager** tab. Use the sub-tabs along the top to switch pages; the buttons along the bottom change with each page.
+Open the in-game menu (ESC) and select the **Productions Manager** tab, or press **Right Shift + P**. Use the sub-tabs along the top to switch pages; the buttons along the bottom change with each page. **Right Shift + H** shows or hides the problem HUD. Both keys can be changed in the game's controls.
 
 <ins>**Key Features**</ins>
 
@@ -64,19 +64,47 @@ Open the in-game menu (ESC) and select the **Productions Manager** tab. Use the 
 
 - Nearest source first, farm-wide or within a set radius; automatic feed, straw and water; transport cost per 1000 L per km; this month's activity per building
 
+**New in v1.0.0.3**
+
+- Buy inputs: buy a recipe's missing inputs from the Logistics or Network tab. A quote shows every product, the markup, the delivery fee and the total before you pay
+
+- Take out pallets: move stored output into a pallet at the building's pallet area (Network tab). Blocked pallet areas are reported as a notification and on the This Month list
+
+- Problem HUD: an optional on-screen list of what needs attention, staying until it is fixed. Position, size, number of lines and severity are adjustable
+
+- Mute alerts: per building (Logistics or Network tab) or per task (This Month tab); a filter shows muted tasks so they can be unmuted
+
+- Schedules by hour: set start and end hours as well as months (overnight windows work). Schedules are now saved with the savegame and synchronized in multiplayer; existing schedules are migrated automatically
+
+- Production speed: 50-300%, with running costs scaled so each cycle costs the same
+
+- Logistics: when stock is short, share it most-urgent-first, in equal shares, or by demand
+
+- Help tab: a short guide to every page
+
+- Multiplayer: host-wide settings can only be changed by admins; rules, schedules, purchases and recipe changes need the farm's production permission. Notifications now reach every farm's players, and auto-management works for every farm and on dedicated servers
+
+- 12 languages: English, German, French, Spanish, Italian, Polish, Czech, Russian, Brazilian Portuguese, Portuguese, Dutch and Turkish
+
+- Fixes: switched-off schedule months no longer come back after a reload; recipes with identical names no longer get mixed up
+
 **Settings Menu**
 
-Access settings via ESC → Settings → Game Settings. The mod adds four sections:
+Access settings via ESC → Settings → Game Settings. The mod adds these sections:
 
 - Productions Manager: auto-management, hide inactive productions, notifications and their thresholds and duration
 
 - Productions Insights (personal to each player): animal supply warning level, full trailer size, free water, price basis (current or best month) and the processing advice threshold
 
-- Productions Logistics: network on/off, supply range, include animal pens and silos, default fill target, transport cost, automatic water and its price
+- Productions Logistics: network on/off, supply range, include animal pens and silos, default fill target, transport cost, automatic water and its price, how short stock is shared
 
-- Productions: Gameplay (off by default): water has no sale value, grape and olive yield multipliers, horse / pig / beef cattle value multipliers
+- Productions: HUD (personal): problem HUD on/off, position, size, lines and which problems it shows
 
-Productions Manager, Logistics and Gameplay settings are controlled by the host and synchronized to every player in multiplayer; players joining a game receive the host's settings.
+- Productions: Purchasing: markup, delivery fee per order and per 1000 L, and how full a purchase fills each input
+
+- Productions: Gameplay (off by default): water has no sale value, grape and olive yield multipliers, horse / pig / beef cattle value multipliers, production speed
+
+Productions Manager, Purchasing, Logistics and Gameplay settings are controlled by the host (only admins can change them) and synchronized to every player in multiplayer; players joining a game receive the host's settings.
 
 <ins>**Automatic Productions:**</ins>
 

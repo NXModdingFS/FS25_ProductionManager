@@ -21,7 +21,9 @@
 --     target      fill the building up to this % of its capacity
 --
 -- Each run: demands are served highest priority / emptiest first, from the nearest
--- source (optionally only within a radius), then STORE and SELL rules are applied
+-- source (optionally only within a radius). When stock is short, the split setting
+-- decides who gets it: most urgent first, an equal share each, or a share in
+-- proportion to what each building needs. Then STORE and SELL rules are applied
 -- and water is topped up if enabled. Transport is charged per 1000 L per km.
 -- Activity is counted per building and product for this month and last month.
 
@@ -65,10 +67,7 @@ end
 -- ------------------------------------------------------------------
 
 function ProductionLogistics.getBuildingKey(placeable)
-    if placeable == nil then return nil end
-    if placeable.uniqueId ~= nil then return tostring(placeable.uniqueId) end
-    if placeable.id ~= nil then return tostring(placeable.id) end
-    return nil
+    return ProductionUtil.getBuildingKey(placeable)
 end
 
 function ProductionLogistics.productKey(fillTypeIndex)
@@ -452,8 +451,79 @@ local function collectDemands(nodes)
     return demands
 end
 
+ProductionLogistics.SPLIT_URGENT, ProductionLogistics.SPLIT_EVEN, ProductionLogistics.SPLIT_DEMAND = 1, 2, 3
+
+-- Shares out short stock. Demands accepting the same fill types compete for the same
+-- supply; within each priority tier (highest first) the tier is served in full if
+-- possible, otherwise its demands are capped to an even or proportional share.
+-- Supply is the farm-wide total (range limits are applied later, per transfer).
+local function capDemands(demands, nodes, mode)
+    if mode ~= ProductionLogistics.SPLIT_EVEN and mode ~= ProductionLogistics.SPLIT_DEMAND then return end
+
+    local groups = {}
+    for _, demand in ipairs(demands) do
+        local key = table.concat(demand.input.fillTypes, ",")
+        local group = groups[key]
+        if group == nil then
+            group = { fillTypes = demand.input.fillTypes, tiers = {} }
+            groups[key] = group
+        end
+        group.tiers[demand.priority] = group.tiers[demand.priority] or {}
+        table.insert(group.tiers[demand.priority], demand)
+    end
+
+    for _, group in pairs(groups) do
+        local supply = 0
+        for _, source in ipairs(nodes) do
+            for _, fillTypeIndex in ipairs(group.fillTypes) do
+                if source.outputs[fillTypeIndex] then supply = supply + available(source, fillTypeIndex) end
+            end
+        end
+
+        for priority = ProductionLogistics.PRIORITY_HIGH, ProductionLogistics.PRIORITY_LOW, -1 do
+            local tier = group.tiers[priority]
+            if tier ~= nil then
+                local want = 0
+                for _, demand in ipairs(tier) do want = want + demand.amount end
+                if supply >= want then
+                    supply = supply - want
+                elseif mode == ProductionLogistics.SPLIT_DEMAND then
+                    for _, demand in ipairs(tier) do demand.amount = want > 0 and demand.amount * supply / want or 0 end
+                    supply = 0
+                else
+                    -- Even: equal shares; whoever needs less than a share passes the rest on
+                    local caps, open, remaining = {}, {}, supply
+                    for _, demand in ipairs(tier) do caps[demand] = 0; table.insert(open, demand) end
+                    while #open > 0 and remaining > 0.001 do
+                        local share = remaining / #open
+                        local stillOpen = {}
+                        for _, demand in ipairs(open) do
+                            local need = demand.amount - caps[demand]
+                            if need <= share then
+                                caps[demand] = demand.amount
+                                remaining = remaining - need
+                            else
+                                table.insert(stillOpen, demand)
+                            end
+                        end
+                        if #stillOpen == #open then
+                            for _, demand in ipairs(open) do caps[demand] = caps[demand] + share end
+                            remaining = 0
+                        end
+                        open = stillOpen
+                    end
+                    for _, demand in ipairs(tier) do demand.amount = caps[demand] end
+                    supply = 0
+                end
+            end
+        end
+    end
+end
+
 function ProductionLogistics:serveDemands(nodes, ledger)
-    for _, demand in ipairs(collectDemands(nodes)) do
+    local demands = collectDemands(nodes)
+    capDemands(demands, nodes, setting("logisticsSplitMode", ProductionLogistics.SPLIT_URGENT))
+    for _, demand in ipairs(demands) do
         local need = demand.amount
         local candidates = {}
         for _, source in ipairs(nodes) do
@@ -733,15 +803,32 @@ function ProductionLogisticsRuleEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
+function ProductionLogistics.getFarmOfBuilding(buildingKey)
+    local placeable = ProductionUtil.findPlaceableByKey(buildingKey)
+    return placeable ~= nil and placeable.ownerFarmId or nil
+end
+
 function ProductionLogisticsRuleEvent:run(connection)
-    ProductionLogistics:setRuleLocal(self.buildingKey, self.productKey, self.rule)
     if not connection:getIsServer() then
-        -- We are the server and a client sent this: pass it on to everyone else
-        g_server:broadcastEvent(self, false, connection)
+        -- We are the server and a client sent this: check, apply, pass it on
+        if not ProductionUtil.canManageFarm(ProductionLogistics.getFarmOfBuilding(self.buildingKey), connection) then
+            ProductionUtil.notifyDenied(connection)
+            return
+        end
+        ProductionLogistics:setRuleLocal(self.buildingKey, self.productKey, self.rule)
+        -- Everyone, the sender included: a client only applies a rule once the
+        -- server has accepted it, so leaving the sender out left its view stale
+        g_server:broadcastEvent(ProductionLogisticsRuleEvent.new(self.buildingKey, self.productKey, self.rule), false)
+        return
     end
+    ProductionLogistics:setRuleLocal(self.buildingKey, self.productKey, self.rule)
 end
 
 function ProductionLogisticsRuleEvent.send(buildingKey, productKey, rule)
+    if not ProductionUtil.canManageFarm(ProductionLogistics.getFarmOfBuilding(buildingKey)) then
+        ProductionUtil.notifyDenied(nil)
+        return
+    end
     if g_server ~= nil then
         ProductionLogistics:setRuleLocal(buildingKey, productKey, rule)
         g_server:broadcastEvent(ProductionLogisticsRuleEvent.new(buildingKey, productKey, rule))

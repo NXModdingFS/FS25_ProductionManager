@@ -2,6 +2,9 @@
 -- The player's own Productions Insights choices, kept per savegame and per player
 -- (never synced, so every player in multiplayer has their own):
 --   * price alerts - per product: notify when it reaches its best month
+--   * mutes        - alerts the player does not want to see: a whole building
+--                    ("B:<buildingKey>") or one task ("<category>:<...>" keys built
+--                    by ProductionTasks)
 --
 -- Stored in modSettings/FS25_NXProductions/insights_<save>.xml and written on every
 -- change (the file is tiny, and clients have no savegame folder to hook into).
@@ -9,6 +12,7 @@
 ProductionUserData = {}
 
 ProductionUserData.alerts = {}          -- [fillTypeName] = {}
+ProductionUserData.mutes = {}           -- [muteKey] = true
 ProductionUserData.triggered = {}       -- [fillTypeName] = { fillTypeIndex, price, station } (runtime)
 ProductionUserData.notifiedDay = {}     -- [fillTypeName] = day notified (runtime)
 
@@ -27,6 +31,7 @@ end
 
 function ProductionUserData:load()
     self.alerts = {}
+    self.mutes = {}
     local _, path = getFilePath()
     if not fileExists(path) then return end
 
@@ -41,6 +46,15 @@ function ProductionUserData:load()
         if name ~= nil then
             self.alerts[name] = {}
         end
+        i = i + 1
+    end
+
+    i = 0
+    while true do
+        local key = string.format("insights.mutes.mute(%d)", i)
+        if not hasXMLProperty(xmlFile, key) then break end
+        local muteKey = getXMLString(xmlFile, key .. "#key")
+        if muteKey ~= nil then self.mutes[muteKey] = true end
         i = i + 1
     end
 
@@ -61,6 +75,12 @@ function ProductionUserData:save()
     local i = 0
     for name, _ in pairs(self.alerts) do
         setXMLString(xmlFile, string.format("insights.alerts.alert(%d)#fillType", i), name)
+        i = i + 1
+    end
+
+    i = 0
+    for muteKey, _ in pairs(self.mutes) do
+        setXMLString(xmlFile, string.format("insights.mutes.mute(%d)#key", i), muteKey)
         i = i + 1
     end
 
@@ -126,6 +146,34 @@ function ProductionUserData:getTriggeredAlerts()
     return self.triggered
 end
 
+-- ------------------------------------------------------------------
+-- Mutes
+-- ------------------------------------------------------------------
+
+function ProductionUserData.buildingMuteKey(buildingKey)
+    return "B:" .. tostring(buildingKey)
+end
+
+function ProductionUserData:isMuted(muteKey)
+    return muteKey ~= nil and self.mutes[muteKey] == true
+end
+
+function ProductionUserData:isBuildingMuted(buildingKey)
+    return buildingKey ~= nil and self.mutes[ProductionUserData.buildingMuteKey(buildingKey)] == true
+end
+
+-- Flips a mute; returns the new state
+function ProductionUserData:toggleMute(muteKey)
+    if muteKey == nil then return false end
+    if self.mutes[muteKey] then
+        self.mutes[muteKey] = nil
+    else
+        self.mutes[muteKey] = true
+    end
+    self:save()
+    return self.mutes[muteKey] == true
+end
+
 function ProductionUserData:reset()
-    self.alerts, self.triggered, self.notifiedDay = {}, {}, {}
+    self.alerts, self.triggered, self.notifiedDay, self.mutes = {}, {}, {}, {}
 end

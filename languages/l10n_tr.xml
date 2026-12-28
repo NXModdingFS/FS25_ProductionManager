@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+  <texts>
+    <!-- ============================================================ -->
+    <!-- Production Manager - Main Dialog UI                          -->
+    <!-- ============================================================ -->
+    <text name="input_SHOW_PRODUCTION_DLG" text="Üretim Yöneticisi" />
+    <text name="ui_productionDlg_title" text="Üretim Yöneticisi"/>
+
+    <text name="ui_productionDlg_btnShowOutputs"     text="Çıktıları Göster"/>
+    <text name="ui_productionDlg_btnShowInputs"      text="Girdileri Göster"/>
+    <text name="ui_productionDlg_btnShowRecipes"     text="Tarifleri Göster"/>
+    <text name="ui_productionDlg_btnShowFillTypes"   text="Ürünleri Göster"/>
+    <text name="ui_productionDlg_btnShowFinances"    text="Finansı Göster"/>
+    <text name="ui_productionDlg_btnHideFinances"    text="Finansı Gizle"/>
+    <text name="ui_productionDlg_btnShowLogistics"   text="Lojistiği Göster"/>
+    <text name="ui_productionDlg_btnHideLogistics"   text="Lojistiği Gizle"/>
+    <text name="ui_productionDlg_btnChangeOutput"    text="Çıktıyı Değiştir"/>
+    <text name="ui_productionDlg_btnActivate"        text="Etkinleştir"/>
+    <text name="ui_productionDlg_btnDeactivate"      text="Devre Dışı Bırak"/>
+    <!-- Schedule button: only visible on the Logistics page when a recipe row is selected -->
+    <text name="ui_productionDlg_btnSchedule"        text="Program"/>
+    <text name="ui_productionDlg_btnExportCSV"       text="CSV Aktar"/>
+    <text name="ui_productionDlg_btnClose"           text="Kapat"/>
+
+    <!-- Column headers -->
+    <text name="ui_productionDlg_hbName"             text="Ad"/>
+    <text name="ui_productionDlg_hbInputs"           text="Girdiler"/>
+    <text name="ui_productionDlg_hbOutputs"          text="Çıktılar"/>
+    <text name="ui_productionDlg_hbRecipes"          text="Tarifler"/>
+    <text name="ui_productionDlg_hbRevenue"          text="Gelir"/>
+    <text name="ui_productionDlg_hbCosts"            text="Giderler"/>
+    <text name="ui_productionDlg_hbProfit"           text="Net Kâr"/>
+    <text name="ui_productionDlg_hbDistributed"      text="Dağıtılan"/>
+    <text name="ui_productionDlg_hbBestPrice"        text="En İyi Satış (/1000L)"/>
+    <text name="ui_productionDlg_hbProduct"          text="Ürün"/>
+    <text name="ui_productionDlg_hbStored"           text="Depoda"/>
+    <text name="ui_productionDlg_hbInPallets"        text="Paletlerde"/>
+    <text name="ui_productionDlg_hbEstPerMonth"      text="Tahm. /ay"/>
+    <text name="ui_productionDlg_outNone"            text="Çıktı Yok"/>
+    <!-- In-game menu tab -->
+    <text name="ui_refresh"                          text="Yenile"/>
+    <text name="ui_tab_inputs"                       text="Girdiler"/>
+    <text name="ui_tab_outputs"                      text="Çıktılar"/>
+    <text name="ui_tab_recipes"                      text="Tarifler"/>
+    <text name="ui_tab_finances"                     text="Finans"/>
+    <text name="ui_tab_logistics"                    text="Lojistik"/>
+    <text name="ui_productionDlg_hbRecipe"           text="Tarif"/>
+    <text name="ui_productionDlg_hbCyclesPerMonth"   text="Döngü/Ay"/>
+    <text name="ui_productionDlg_hbSupplyDuration"   text="Stok"/>
+    <text name="ui_productionDlg_hbOutputMode"       text="Çıktı"/>
+    <text name="ui_productionDlg_hbLocation"         text="Hedef"/>
+    <text name="ui_productionDlg_hbStatus"           text="Durum"/>
+    <text name="ui_productionDlg_hbIngredients"      text="Malzemeler"/>
+
+    <!-- Row status labels -->
+    <text name="ui_prodmgr_status_active"            text="Aktif"/>
+    <text name="ui_prodmgr_status_inactive"          text="Pasif"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Settings Menu                           -->
+    <!-- ============================================================ -->
+    <text name="production_menu_section_title"               text="Üretim Yöneticisi"/>
+    <text name="production_menu_automanage"                  text="Otomatik Yönetim"/>
+    <text name="production_menu_automanage_tooltip"          text="Girdiler mevcut olduğunda ve çıktılar dolu olmadığında duran üretimleri otomatik olarak yeniden başlatır."/>
+    <text name="production_menu_hide_inactive"               text="Pasifleri Gizle"/>
+    <text name="production_menu_hide_inactive_tooltip"       text="Aktif tarifi olmayan üretim tesislerini gizler."/>
+    <text name="production_menu_notify_smart_control"        text="Bildirim: Akıllı Kontrol"/>
+    <text name="production_menu_notify_smart_control_tooltip" text="Üretimler otomatik olarak başlatıldığında, durdurulduğunda veya devam ettirildiğinde bildirim gösterir."/>
+    <text name="production_menu_notify_low_inputs"           text="Bildirim: Düşük Girdi"/>
+    <text name="production_menu_notify_low_inputs_tooltip"   text="Girdi doluluk seviyeleri azaldığında veya tamamen boşaldığında bildirim gösterir."/>
+    <text name="production_menu_notify_high_outputs"         text="Bildirim: Dolu Çıktı"/>
+    <text name="production_menu_notify_high_outputs_tooltip" text="Çıktı deposu neredeyse dolduğunda bildirim gösterir."/>
+    <text name="production_menu_low_input_threshold"         text="Düşük Girdi Eşiği"/>
+    <text name="production_menu_low_input_threshold_tooltip" text="Bir girdinin düşük sayıldığı doluluk yüzdesi (bu değerin altı)."/>
+    <text name="production_menu_high_output_threshold"       text="Dolu Çıktı Eşiği"/>
+    <text name="production_menu_high_output_threshold_tooltip" text="Bir çıktının dolu sayıldığı doluluk yüzdesi (bu değerin üstü)."/>
+    <text name="production_menu_notification_duration"       text="Bildirim Süresi"/>
+    <text name="production_menu_notification_duration_tooltip" text="Ekrandaki bildirimlerin ne kadar süre gösterileceği."/>
+
+    <!-- Setting option strings -->
+    <text name="production_setting_automanage_on"      text="Açık"/>
+    <text name="production_setting_automanage_off"     text="Kapalı"/>
+    <text name="production_setting_hide_inactive_on"   text="Gizli"/>
+    <text name="production_setting_hide_inactive_off"  text="Görünür"/>
+    <text name="production_setting_notify_on"          text="Açık"/>
+    <text name="production_setting_notify_off"         text="Kapalı"/>
+    <text name="production_setting_duration_3s"        text="3 Saniye"/>
+    <text name="production_setting_duration_4s"        text="4 Saniye"/>
+    <text name="production_setting_duration_5s"        text="5 Saniye"/>
+    <text name="production_setting_duration_6s"        text="6 Saniye"/>
+    <text name="production_setting_duration_8s"        text="8 Saniye"/>
+    <text name="production_setting_duration_10s"       text="10 Saniye"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Notifications                           -->
+    <!-- ============================================================ -->
+    <!-- %1=recipe name, %2=facility name -->
+    <text name="production_notify_started"           text="%s (%s) başladı."/>
+    <text name="production_notify_resumed"           text="%s (%s) devam ediyor."/>
+    <!-- %1=recipe name, %2=facility name, %3=reason -->
+    <text name="production_notify_stopped"           text="%s (%s) durdu. Neden: %s"/>
+    <!-- %1=recipe name, %2=facility name, %3=comma-separated input names -->
+    <text name="production_notify_out_of_inputs"     text="%s (%s) - tükenen girdiler: %s"/>
+    <text name="production_notify_inputs_restored"   text="%s (%s): girdiler yeniden dolduruldu."/>
+    <text name="production_notify_low_inputs"        text="%s (%s): girdiler azalıyor: %s"/>
+    <text name="production_notify_high_outputs"      text="%s (%s): çıktılar neredeyse dolu: %s"/>
+
+    <!-- Reason strings -->
+    <text name="production_notify_reason_output_full"    text="Çıktı deposu dolu"/>
+    <text name="production_notify_reason_out_of_inputs"  text="Girdi kalmadı"/>
+    <text name="production_notify_reason_low_inputs"     text="Girdiler azalıyor"/>
+    <text name="production_notify_reason_unknown"        text="Bilinmiyor"/>
+    <!-- New: shown when AutoManager skips restart because of schedule -->
+    <text name="production_notify_reason_scheduled"      text="Programlanan ayların veya saatlerin dışında"/>
+
+    <!-- Location fallback strings -->
+    <text name="production_notify_unknown_location"      text="Bilinmeyen Konum"/>
+    <text name="production_notify_production_facility"   text="Üretim Tesisi"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Schedule Dialog                                   -->
+    <!-- ============================================================ -->
+    <!-- %s = recipe/production name -->
+    <text name="PS_DIALOG_TITLE"       text="Üretim Programı: %s"/>
+    <text name="PS_COL_MONTH"          text="Ay"/>
+    <text name="PS_COL_STATE"          text="Durum"/>
+    <text name="PS_COL_PEAK"           text="Mevsimsel Fiyat"/>
+    <text name="PS_PEAK_MARK"          text="ZİRVE"/>
+    <text name="PS_STATE_ACTIVE"       text="Aktif"/>
+    <text name="PS_STATE_INACTIVE"     text="Pasif"/>
+    <text name="PS_BTN_ALL_TOGGLE"     text="Tüm Ayları Değiştir"/>
+    <text name="PS_BTN_ALL_TOGGLE_ON"  text="Tüm Aylar AÇIK"/>
+    <text name="PS_BTN_ALL_TOGGLE_OFF" text="Tüm Aylar KAPALI"/>
+    <text name="PS_BTN_SCHED_TOGGLE"   text="Programı Aç / Kapat"/>
+
+    <!-- Month names (FS25 period order: period 1 = March) -->
+    <text name="PS_MONTH_1"   text="Mart"/>
+    <text name="PS_MONTH_2"   text="Nisan"/>
+    <text name="PS_MONTH_3"   text="Mayıs"/>
+    <text name="PS_MONTH_4"   text="Haziran"/>
+    <text name="PS_MONTH_5"   text="Temmuz"/>
+    <text name="PS_MONTH_6"   text="Ağustos"/>
+    <text name="PS_MONTH_7"   text="Eylül"/>
+    <text name="PS_MONTH_8"   text="Ekim"/>
+    <text name="PS_MONTH_9"   text="Kasım"/>
+    <text name="PS_MONTH_10"  text="Aralık"/>
+    <text name="PS_MONTH_11"  text="Ocak"/>
+    <text name="PS_MONTH_12"  text="Şubat"/>
+
+    <!-- ============================================================ -->
+    <!-- Productions Insights / Logistics (1.0.0.2)                   -->
+    <!-- ============================================================ -->
+
+    <!-- Productions Insights -->
+    <text name="pi_tab_stock" text="Stok"/>
+    <text name="pi_tab_profit" text="Kârlılık"/>
+    <text name="pi_tab_animals" text="Hayvanlar"/>
+    <text name="pi_tab_network" text="Ağ"/>
+    <text name="pi_tab_tasks" text="Bu Ay"/>
+
+    <!-- Column headers -->
+    <text name="pi_hdr_product" text="Ürün"/>
+    <text name="pi_hdr_stock" text="Stok"/>
+    <text name="pi_hdr_priceNow" text="Şimdi /1000 L"/>
+    <text name="pi_hdr_valueNow" text="Şimdiki değer"/>
+    <text name="pi_hdr_bestMonth" text="En iyi ay"/>
+    <text name="pi_hdr_bestValue" text="En iyi değer"/>
+    <text name="pi_hdr_alert" text="Uyarı"/>
+    <text name="pi_hdr_facility" text="Tesis"/>
+    <text name="pi_hdr_recipe" text="Tarif"/>
+    <text name="pi_hdr_cost1000" text="Maliyet /1000 L"/>
+    <text name="pi_hdr_value1000" text="Değer /1000 L"/>
+    <text name="pi_hdr_profit1000" text="Kâr /1000 L"/>
+    <text name="pi_hdr_profitMonth" text="Kâr /ay"/>
+    <text name="pi_hdr_source" text="Kaynak"/>
+    <text name="pi_hdr_pen" text="Ahır / grup"/>
+    <text name="pi_hdr_animals" text="Hayvanlar"/>
+    <text name="pi_hdr_age" text="Yaş"/>
+    <text name="pi_hdr_condition" text="Sağlık / erzak"/>
+    <text name="pi_hdr_value" text="Değer"/>
+    <text name="pi_hdr_advice" text="Öneri"/>
+    <text name="pi_hdr_repro" text="Üreme"/>
+    <text name="pi_hdr_building" text="Bina / ürün"/>
+    <text name="pi_hdr_role" text="Rol"/>
+    <text name="pi_hdr_level" text="Seviye"/>
+    <text name="pi_hdr_rule" text="Kural"/>
+    <text name="pi_hdr_thisMonth" text="Bu ay"/>
+    <text name="pi_hdr_income" text="Net"/>
+    <text name="pi_hdr_category" text="Kategori"/>
+    <text name="pi_hdr_task" text="Görev"/>
+    <text name="pi_hdr_detail" text="Ayrıntılar"/>
+    <text name="pi_hdr_amount" text="Miktar"/>
+    <text name="pi_hdr_count" text="Adet"/>
+    <text name="pi_hdr_price1000" text="Fiyat /1000 L"/>
+    <text name="pi_hdr_stockValue" text="Stok değeri"/>
+    <text name="pi_hdr_bestMonthPrice" text="En iyi ay /1000 L"/>
+    <text name="pi_hdr_viaRecipe" text="Tarifle /1000 L"/>
+    <text name="pi_hdr_uplift" text="Ek /1000 L"/>
+    <text name="pi_hdr_perCycle" text="Döngü başına"/>
+    <text name="pi_hdr_perMonth" text="Aylık"/>
+    <text name="pi_hdr_capacity" text="Kapasite"/>
+    <text name="pi_hdr_fill" text="Doluluk"/>
+    <text name="pi_hdr_bestAge" text="En iyi satış yaşı"/>
+    <text name="pi_hdr_lifetime" text="Yeni alınırsa kâr"/>
+    <text name="pi_hdr_cheapest" text="En ucuz yem"/>
+    <text name="pi_hdr_weight" text="Ağırlık"/>
+
+    <!-- Buttons -->
+    <text name="pi_btn_details" text="Ayrıntılar"/>
+    <text name="pi_btn_closeDetails" text="Ayrıntıları kapat"/>
+    <text name="pi_btn_filter" text="Filtre"/>
+    <text name="pi_btn_sort" text="Sırala"/>
+    <text name="pi_btn_alert" text="En iyi ayda uyar"/>
+    <text name="pi_btn_clearAlert" text="Uyarıyı kaldır"/>
+    <text name="pi_btn_mode" text="Çıktı kuralı"/>
+    <text name="pi_btn_reserve" text="Ayır"/>
+    <text name="pi_btn_block" text="Engelle"/>
+    <text name="pi_btn_unblock" text="Engeli kaldır"/>
+    <text name="pi_btn_priority" text="Öncelik"/>
+    <text name="pi_btn_target" text="Doluluk hedefi"/>
+    <text name="pi_btn_accept" text="Teslimat kabul et"/>
+    <!-- Filters and labels -->
+    <text name="pi_filter_all" text="Tümü"/>
+    <text name="pi_filter_inStock" text="Stokta"/>
+    <text name="pi_filter_allSellable" text="Tüm satılabilir"/>
+    <text name="pi_sort_monthly" text="Aylık"/>
+    <text name="pi_sort_per1000" text="1000 L başına"/>
+    <text name="pi_recipeSource_owned" text="Sahip olunan"/>
+    <text name="pi_recipeSource_forSale" text="Satılık"/>
+    <text name="pi_recipeSource_shop" text="Mağaza"/>
+    <text name="pi_nodeKind_production" text="Üretim"/>
+    <text name="pi_nodeKind_animals" text="Ahır"/>
+    <text name="pi_nodeKind_silo" text="Silo / depo"/>
+    <text name="pi_source_silo" text="Silolar ve ambarlar"/>
+    <text name="pi_source_production" text="Üretimler"/>
+    <text name="pi_source_animals" text="Ahırlar"/>
+    <text name="pi_source_pallet" text="Paletler"/>
+    <text name="pi_source_bale" text="Balyalar"/>
+    <text name="pi_source_objectStorage" text="Nesne deposu"/>
+    <text name="pi_source_vehicle" text="Araçlar ve römorklar"/>
+    <text name="pi_total" text="Toplam"/>
+    <text name="pi_now" text="Şimdi"/>
+    <text name="pi_peakNow" text="En iyi ay!"/>
+    <text name="pi_alert_on" text="Uyarı kuruldu"/>
+    <text name="pi_alert_peak" text="Uyarı: en iyi ayda bildir"/>
+    <text name="pi_allYear" text="Tüm yıl"/>
+    <text name="pi_auto" text="Otomatik"/>
+    <text name="pi_missing" text="Eksik"/>
+    <text name="pi_months" text="%d ay"/>
+    <text name="pi_health" text="Sağlık %d%%"/>
+    <text name="pi_sold" text="satılan %s"/>
+    <text name="pi_role_in" text="Girdi"/>
+    <text name="pi_role_out" text="Çıktı"/>
+    <text name="pi_rule_blocked" text="Engelli"/>
+    <text name="pi_rule_input" text="%s, doluluk hedefi %d%%"/>
+    <text name="pi_rule_reserve" text="(ayrılan %d%%)"/>
+    <text name="pi_silo_open" text="Kabul ediyor"/>
+    <text name="pi_silo_closed" text="Kapalı"/>
+    <text name="pi_short_food" text="Y"/>
+    <text name="pi_short_water" text="S"/>
+    <text name="pi_short_straw" text="SA"/>
+    <text name="pi_supply_food" text="Yem"/>
+    <text name="pi_supply_water" text="Su"/>
+    <text name="pi_supply_straw" text="Saman"/>
+
+    <!-- Detail views -->
+    <text name="pi_detail_where" text="Nerede"/>
+    <text name="pi_detail_sellPoints" text="Satış noktaları"/>
+    <text name="pi_detail_byMonth" text="Aylara göre en iyi fiyat"/>
+    <text name="pi_detail_bestUse" text="İşlenince daha değerli"/>
+    <text name="pi_detail_inputs" text="Girdiler"/>
+    <text name="pi_detail_outputs" text="Çıktılar"/>
+    <text name="pi_detail_economics" text="Ekonomi"/>
+    <text name="pi_detail_supplies" text="Erzak"/>
+    <text name="pi_detail_groups" text="Gruplar"/>
+    <text name="pi_detail_feed" text="Yem grupları"/>
+    <text name="pi_eco_cycles" text="Aylık döngü"/>
+    <text name="pi_eco_running" text="Aylık işletme gideri"/>
+    <text name="pi_eco_profitCycle" text="Döngü başına kâr"/>
+    <text name="pi_eco_profitMonth" text="Aylık kâr (tüm ay çalışırsa)"/>
+    <text name="pi_eco_outputMonth" text="Aylık ana çıktı"/>
+    <text name="pi_eco_price" text="Satın alma fiyatı"/>
+    <text name="pi_eco_payback" text="Kendini amorti süresi"/>
+    <text name="pi_eco_feedMonth" text="Aylık yem gideri"/>
+    <text name="pi_eco_outputValue" text="Aylık çıktı değeri"/>
+    <text name="pi_eco_net" text="Aylık net"/>
+    <text name="pi_pen_summary" text="%s - %d / %d hayvan, %d boş yer - değer: %s"/>
+
+    <!-- Notes -->
+    <text name="pi_note_empty" text="Burada henüz gösterilecek bir şey yok."/>
+    <text name="pi_note_error" text="Bu görünüm oluşturulamadı - log.txt dosyasına bakın."/>
+    <text name="pi_note_noStock" text="Çiftlikte bu üründen hiç yok."/>
+    <text name="pi_note_noSellPoint" text="Şu anda hiçbir satış noktası bu ürünü almıyor."/>
+    <text name="pi_note_sellDirect" text="Hiçbir tarif, öneri eşiğinize göre doğrudan satıştan daha kârlı değil."/>
+    <text name="pi_note_noAlert" text="Bu ürün için fiyat uyarısı kurulmadı."/>
+    <text name="pi_note_profit" text="Elinizde olan ve bir yerde satılabilen girdiler satış fiyatından, satın almanız gereken girdiler mağaza fiyatından değerlendirilir. Çıktılar fiyat esasınızı kullanır. Aylık kâr, tarifin tüm ay çalıştığını varsayar. * = bazı girdi fiyatları tahminidir."/>
+    <text name="pi_note_shared" text="Bu tesis kapasitesini paylaştırır: aktif tarif sayısı %d, her biri eşit pay alır, bu yüzden aylık rakamlar buna göre bölünür."/>
+    <text name="pi_note_estimated" text="Bazı fiyatlar tahminidir çünkü hiçbir satış noktası o ürünü almıyor."/>
+    <text name="pi_note_unpricedDetail" text="Ana ürünü hiçbir satış noktası almıyor, bu yüzden bu tarif sıralanmaz."/>
+    <text name="pi_note_unpriced" text="Gizlenen tarif: %d. Ana ürünlerini hiçbir satış noktası almadığı için kârları değerlendirilemiyor."/>
+    <text name="pi_note_feedSerial" text="Bu ahırda yem grupları birbirinin alternatifidir: maliyet için en ucuzu kullanılır."/>
+    <text name="pi_note_feedParallel" text="Bu ahırda yem grupları birlikte kullanılır: maliyetler ağırlıklı karışımı kullanır."/>
+    <text name="pi_note_animals" text="Değerler bu haritanın hayvan verilerini kullanır; en iyi satış yaşı, satış değerini o zamana kadarki yem gideriyle karşılaştırır."/>
+    <text name="pi_note_networkOff" text="Üretim Lojistiği kapalı. Kurallar burada hazırlanabilir; Ayarlar'dan açın."/>
+    <text name="pi_note_networkClient" text="Etkinlik rakamları sunucu tarafından izlenir."/>
+
+    <!-- Field states and jobs -->
+    <!-- Animal advice -->
+    <text name="pi_advice_keep" text="Üretmeye devam"/>
+    <text name="pi_advice_sell" text="Şimdi sat"/>
+    <text name="pi_advice_grow" text="Büyüt: %d ay"/>
+    <text name="pi_advice_health" text="Önce sağlığı düzelt"/>
+    <text name="pi_advice_pastPeak" text="En iyi dönemi geçti - sat"/>
+    <text name="pi_advice_evaluate" text="Satışı değerlendir"/>
+    <text name="pi_advice_ride" text="Her gün bin ve temizle"/>
+
+    <!-- This Month -->
+    <text name="pi_hud_nothing" text="Acil bir şey yok"/>
+    <text name="pi_taskCat_sell" text="Sat"/>
+    <text name="pi_taskCat_collect" text="Topla"/>
+    <text name="pi_taskCat_vehicle" text="Araçlar"/>
+    <text name="pi_taskCat_animals" text="Hayvanlar"/>
+    <text name="pi_taskCat_production" text="Üretimler"/>
+    <text name="pi_task_alert" text="Sat: %s - %s /1000 L, yer: %s"/>
+    <text name="pi_task_peak" text="Satış için en iyi ay: %s (stok: %s)"/>
+    <text name="pi_task_bales" text="Tarlalardan topla: %d balya, ürün: %s"/>
+    <text name="pi_task_vehicle" text="Boşalt: %s - %s %s"/>
+    <text name="pi_task_supply" text="%s: %s, seviye %s"/>
+    <text name="pi_task_health" text="%s: hayvanların sağlığı kötü"/>
+    <text name="pi_task_lowInput" text="%s: %s düşük (%s)"/>
+    <text name="pi_task_fullOutput" text="%s: %s neredeyse dolu (%s)"/>
+    <!-- Notifications -->
+    <text name="pi_notify_alert" text="Fiyat uyarısı: %s - fiyat %s /1000 L, yer: %s"/>
+    <!-- Logistics rules -->
+    <text name="pl_mode_0" text="Oyun varsayılanı"/>
+    <text name="pl_mode_1" text="Tut"/>
+    <text name="pl_mode_2" text="Çiftliğe tedarik"/>
+    <text name="pl_mode_3" text="Siloda depola"/>
+    <text name="pl_mode_4" text="Şimdi sat"/>
+    <text name="pl_mode_5" text="En iyi ayda sat"/>
+    <text name="pl_mode_6" text="Tedarik et, fazlasını sat"/>
+    <text name="pl_priority_1" text="Düşük"/>
+    <text name="pl_priority_2" text="Normal"/>
+    <text name="pl_priority_3" text="Yüksek"/>
+
+    <!-- Settings -->
+    <text name="pi_menu_section_insights" text="Üretim Analizleri"/>
+    <text name="pi_menu_section_logistics" text="Üretim Lojistiği"/>
+    <text name="pi_menu_section_gameplay" text="Üretim: Oynanış"/>
+    <text name="pi_setting_off" text="Kapalı"/>
+    <text name="pi_setting_farmWide" text="Tüm çiftlik"/>
+    <text name="pi_setting_priceCurrent" text="Güncel fiyat"/>
+    <text name="pi_setting_pricePeak" text="En iyi ay fiyatı"/>
+    <text name="pi_setting_insightsAnimalThreshold" text="Hayvan erzak uyarısı"/>
+    <text name="pi_setting_insightsAnimalThreshold_tooltip" text="Bir ahırın yemi, suyu veya samanı bu seviyeye düştüğünde uyarır. Değer 0 ise yalnızca boşaldığında uyarır."/>
+    <text name="pi_setting_insightsVehicleFullSize" text="Dolu römork boyutu"/>
+    <text name="pi_setting_insightsVehicleFullSize_tooltip" text="Yalnızca en az bu kapasitedeki dolu römorkları ve araçları listeler."/>
+    <text name="pi_setting_insightsFreeWater" text="Bedava su"/>
+    <text name="pi_setting_insightsFreeWater_tooltip" text="Tarif ve yem hesaplarında suyu maliyetsiz say (örneğin suyu bir gölden kendin alıyorsan)."/>
+    <text name="pi_setting_insightsPriceBasis" text="Çıktı fiyat esası"/>
+    <text name="pi_setting_insightsPriceBasis_tooltip" text="Ürünleri bugünün en iyi fiyatıyla ya da en iyi aylarındaki en iyi fiyatla değerlendir (depolayıp o zaman satıyorsan)."/>
+    <text name="pi_setting_insightsAdviceThreshold" text="İşleme öneri eşiği"/>
+    <text name="pi_setting_insightsAdviceThreshold_tooltip" text="Bir tarifi yalnızca ürünü doğrudan satmaktan 1000 L başına en az bu kadar fazla kazandırıyorsa öner."/>
+    <text name="pi_setting_logisticsEnabled" text="Lojistik ağı"/>
+    <text name="pi_setting_logisticsEnabled_tooltip" text="Ağ sekmesindeki kurallara göre ürünleri her oyun saatinde üretimlerin, ahırların ve siloların arasında taşır."/>
+    <text name="pi_setting_logisticsScope" text="Tedarik menzili"/>
+    <text name="pi_setting_logisticsScope_tooltip" text="Tüm çiftlik ya da yalnızca ihtiyaç duyan binaya bu mesafe içindeki kaynaklar."/>
+    <text name="pi_setting_logisticsIncludeAnimals" text="Ahırları dahil et"/>
+    <text name="pi_setting_logisticsIncludeAnimals_tooltip" text="Ahırlara ağdan yem, su ve saman ver; ürünlerinin (süt, gübre ...) tedarik edilmesine veya satılmasına izin ver."/>
+    <text name="pi_setting_logisticsIncludeSilos" text="Siloları ve ambarları dahil et"/>
+    <text name="pi_setting_logisticsIncludeSilos_tooltip" text="Siloların ve ambarların binalara tedarik yapmasına ve depolanan ürünleri almasına izin ver."/>
+    <text name="pi_setting_logisticsDefaultTarget" text="Varsayılan doluluk hedefi"/>
+    <text name="pi_setting_logisticsDefaultTarget_tooltip" text="Binanın kendi hedefi yoksa girdilerin ne kadar dolu tutulacağı."/>
+    <text name="pi_setting_logisticsTransportRate" text="Taşıma ücreti"/>
+    <text name="pi_setting_logisticsTransportRate_tooltip" text="Ağın taşıdığı her 1000 L ve km için alınır."/>
+    <text name="pi_setting_logisticsAutoWater" text="Otomatik su"/>
+    <text name="pi_setting_logisticsAutoWater_tooltip" text="Suya ihtiyaç duyan üretimlerin ve ahırların suyunu aşağıdaki su fiyatından tamamlar."/>
+    <text name="pi_setting_logisticsWaterPrice" text="Su fiyatı /1000 L"/>
+    <text name="pi_setting_logisticsWaterPrice_tooltip" text="Otomatik suyun maliyeti."/>
+    <text name="pi_setting_gpWaterNoValue" text="Suyun satış değeri yok"/>
+    <text name="pi_setting_gpWaterNoValue_tooltip" text="Satış noktaları su için bir şey ödemez, böylece bedava göl suyu paraya çevrilemez."/>
+    <text name="pi_setting_gpGrapeYield" text="Üzüm verimi"/>
+    <text name="pi_setting_gpGrapeYield_tooltip" text="Üzümden hasat edilen litreyi çarpar."/>
+    <text name="pi_setting_gpOliveYield" text="Zeytin verimi"/>
+    <text name="pi_setting_gpOliveYield_tooltip" text="Zeytinden hasat edilen litreyi çarpar."/>
+    <text name="pi_setting_gpHorseValue" text="At değeri"/>
+    <text name="pi_setting_gpHorseValue_tooltip" text="Atların satış değerini çarpar."/>
+    <text name="pi_setting_gpPigValue" text="Domuz değeri"/>
+    <text name="pi_setting_gpPigValue_tooltip" text="Domuzların satış değerini çarpar."/>
+    <text name="pi_setting_gpBeefValue" text="Besi sığırı değeri"/>
+    <text name="pi_setting_gpBeefValue_tooltip" text="Süt vermeyen sığırların satış değerini çarpar. Süt inekleri değişmez."/>
+
+    <!-- ============================================================ -->
+    <!-- 1.0.0.3: purchasing, pallets, mutes, HUD, hours, help        -->
+    <!-- ============================================================ -->
+    <text name="input_PM_TOGGLE_HUD" text="Üretim HUD aç / kapat"/>
+
+    <!-- Permissions -->
+    <text name="pm_noPermission" text="Bu çiftliğin üretimlerini yönetme izniniz yok."/>
+    <text name="pm_noPermissionAdmin" text="Bu ayarı yalnızca bir yönetici değiştirebilir."/>
+
+    <!-- Buying inputs -->
+    <text name="pi_btn_buy" text="Girdi satın al"/>
+    <text name="pm_buy_title" text="Girdi satın al"/>
+    <text name="pm_buy_head" text="Teslimat yeri: %s"/>
+    <text name="pm_buy_line" text="%s: %s - fiyat: %s"/>
+    <text name="pm_buy_unbuyable" text="Satın alınamaz: %s"/>
+    <text name="pm_buy_fee" text="Teslimat ücreti: %s"/>
+    <text name="pm_buy_total" text="Toplam: %s"/>
+    <text name="pm_buy_nothing" text="Alınacak bir şey yok: girdiler zaten doluluk hedefinde veya satın alınamıyor."/>
+    <text name="pm_buy_noMoney" text="Yetersiz para. Gereken: %s"/>
+    <text name="pm_buy_done" text="Teslim edildi: %s - yer: %s - tutar: %s"/>
+
+    <!-- Pallets -->
+    <text name="pi_btn_takeOut" text="Palet çıkar"/>
+    <text name="pm_takeOut_done" text="Palet: %s (%s) - konum: %s"/>
+    <text name="pm_takeOut_failed" text="Palet yerleştirilemedi. Konum: %s"/>
+    <text name="pm_pallet_blocked" text="%s: palet alanı engelli, çıktı yerleştirilemiyor."/>
+    <text name="pi_task_palletBlocked" text="%s: palet alanı engelli"/>
+
+    <!-- Mutes -->
+    <text name="pi_btn_mute" text="Uyarıları sustur"/>
+    <text name="pi_btn_unmute" text="Uyarıları aç"/>
+    <text name="pi_muted" text="Susturuldu"/>
+    <text name="pi_filter_showMuted" text="Susturulanları göster"/>
+    <text name="pi_filter_hideMuted" text="Susturulanları gizle"/>
+
+    <!-- HUD -->
+    <text name="pi_hud_title" text="Üretim: yapılacak %d iş"/>
+    <text name="pi_hud_more" text="+ %d daha (Bu Ay sekmesi)"/>
+    <text name="pi_menu_section_hud" text="Üretim: HUD"/>
+    <text name="pi_setting_hudEnabled" text="Sorun HUD'u"/>
+    <text name="pi_setting_hudEnabled_tooltip" text="Mevcut üretim, hayvan ve satış sorunlarını çözülene kadar ekranda gösterir. Sağ Shift + H açıp kapatır."/>
+    <text name="pi_setting_hudPosition" text="HUD konumu"/>
+    <text name="pi_setting_hudPosition_tooltip" text="Sorun HUD'unun gösterileceği ekran köşesi."/>
+    <text name="pi_setting_hudScale" text="HUD boyutu"/>
+    <text name="pi_setting_hudScale_tooltip" text="Sorun HUD'unun yazı boyutu."/>
+    <text name="pi_setting_hudLines" text="HUD satırları"/>
+    <text name="pi_setting_hudLines_tooltip" text="Aynı anda listelenen en fazla sorun; geri kalanlar sayılır."/>
+    <text name="pi_setting_hudMinSeverity" text="HUD gösterir"/>
+    <text name="pi_setting_hudMinSeverity_tooltip" text="Uyarıları ve acil sorunları ya da yalnızca acil sorunları göster."/>
+    <text name="pi_hudPos_1" text="Sol üst"/>
+    <text name="pi_hudPos_2" text="Sağ üst"/>
+    <text name="pi_hudPos_3" text="Sol alt"/>
+    <text name="pi_hudPos_4" text="Sağ alt"/>
+    <text name="pi_severity_2" text="Uyarılar ve acil"/>
+    <text name="pi_severity_3" text="Yalnızca acil"/>
+
+    <!-- Purchasing settings -->
+    <text name="pi_menu_section_trade" text="Üretim: Satın Alma"/>
+    <text name="pi_setting_tradeMarkup" text="Satın alma kâr payı"/>
+    <text name="pi_setting_tradeMarkup_tooltip" text="Üretim Yöneticisi'nden satın alınan girdilerin mağaza fiyatına eklenir."/>
+    <text name="pi_setting_tradeDeliveryBase" text="Sipariş başına teslimat"/>
+    <text name="pi_setting_tradeDeliveryBase_tooltip" text="Her teslimatta alınan sabit ücret."/>
+    <text name="pi_setting_tradeDeliveryPer1000" text="1000 L başına teslimat"/>
+    <text name="pi_setting_tradeDeliveryPer1000_tooltip" text="Sabit ücrete ek olarak teslim edilen her 1000 L için alınır."/>
+    <text name="pi_setting_tradeFillTarget" text="Şuna kadar al"/>
+    <text name="pi_setting_tradeFillTarget_tooltip" text="Bir satın almanın her girdiyi ne kadar dolduracağı."/>
+
+    <!-- Logistics split / production speed -->
+    <text name="pi_setting_logisticsSplitMode" text="Kıt stok paylaşımı"/>
+    <text name="pi_setting_logisticsSplitMode_tooltip" text="Herkese yetecek kadar yoksa: önce en acil binaya ver, her binaya eşit pay ver ya da her binanın ihtiyacı oranında paylaştır. Öncelikler yine önce gelir."/>
+    <text name="pi_split_1" text="Önce en acil"/>
+    <text name="pi_split_2" text="Eşit paylar"/>
+    <text name="pi_split_3" text="İhtiyaca göre"/>
+    <text name="pi_setting_gpProductionSpeed" text="Üretim hızı"/>
+    <text name="pi_setting_gpProductionSpeed_tooltip" text="Tüm üretimlerin çalışma hızı. Saatlik işletme giderleri de buna göre değişir, böylece her döngü aynı tutar."/>
+
+    <!-- Schedule hours -->
+    <text name="PS_ROW_START" text="Başlangıç saati"/>
+    <text name="PS_ROW_END" text="Bitiş saati"/>
+    <text name="PS_HOURS_ALLDAY" text="Tüm gün"/>
+
+    <!-- Logistics page values -->
+    <text name="ui_na" text="Yok"/>
+    <text name="ui_dest_notSet" text="Ayarlanmadı"/>
+    <text name="ui_dest_full" text="Dolu"/>
+    <text name="ui_out_storing" text="Depolanıyor"/>
+    <text name="ui_out_selling" text="Satılıyor"/>
+    <text name="ui_out_distributing" text="Dağıtılıyor"/>
+    <text name="ui_unknownRecipe" text="Bilinmeyen tarif"/>
+    <text name="ui_noRecipes" text="Tarif yok"/>
+    <text name="ui_noActiveRecipes" text="Aktif tarif yok"/>
+    <text name="ui_err_noOutput" text="Bu tarifin değiştirilecek bir çıktısı yok."/>
+    <text name="ui_export_none" text="Aktarılacak üretim verisi yok."/>
+    <text name="ui_export_failed" text="Dışa aktarma başarısız."/>
+    <text name="ui_export_done" text="Dışa aktarma başarılı. Dosya: %s (klasör: modSettings/ProductionManagerDump)."/>
+    <text name="ui_perMonth" text="%s/ay"/>
+    <text name="ui_estPallets" text="~%.1f/ay"/>
+    <text name="ui_estLiters" text="~%s L/ay"/>
+
+    <!-- Help tab -->
+    <text name="pi_tab_help" text="Yardım"/>
+    <text name="pi_hdr_topic" text="Konu"/>
+    <text name="pi_help_overview" text="Girdiler, Çıktılar, Tarifler"/>
+    <text name="pi_help_overview_text" text="Sahip olduğunuz tüm üretimlerin doluluk seviyeleri, paletlerdeki ve aylık çıktı, ve her tarifin malzemeleri ve durumu."/>
+    <text name="pi_help_logistics" text="Lojistik sekmesi"/>
+    <text name="pi_help_logistics_text" text="Bir tarif seçin: çıktı modunu değiştirin, etkinleştirin veya devre dışı bırakın, programını açın, girdilerini satın alın ya da binanın uyarılarını susturun."/>
+    <text name="pi_help_schedule" text="Programlar"/>
+    <text name="pi_help_schedule_text" text="Bir tarifin çalışabileceği ayları işaretleyin, başlangıç ve bitiş saatlerini ayarlayın. Bunların dışında duraklatılır, içinde devam eder. Programlar kayıtlı oyunla birlikte kaydedilir."/>
+    <text name="pi_help_buy" text="Girdi satın alma"/>
+    <text name="pi_help_buy_text" text="Satın al, bir tarifin girdilerini mağaza fiyatı artı kâr payı ve teslimat ücretleriyle satın alma hedefine kadar doldurur. Ödemeden önce tam teklifi görürsünüz."/>
+    <text name="pi_help_takeOut" text="Paletler"/>
+    <text name="pi_help_takeOut_text" text="Ağ sekmesinde Palet çıkar, depolanan çıktıyı binanın palet alanındaki bir palete taşır. Engellenmiş palet alanı hemen bildirilir."/>
+    <text name="pi_help_stock" text="Stok"/>
+    <text name="pi_help_stock_text" text="Çiftliğin sahip olduğu her şey, şimdiki ve en iyi aydaki değeriyle. Ayrıntılar nerede olduğunu, her satış noktasını, aylık fiyatları ve daha çok kazandıran tarifleri gösterir."/>
+    <text name="pi_help_profit" text="Kârlılık"/>
+    <text name="pi_help_profit_text" text="Sahip olduğunuz veya haritada ya da mağazada satın alabileceğiniz her tarif, 1000 L başına ve aylık olarak, amorti süresiyle karşılaştırılır."/>
+    <text name="pi_help_animals" text="Hayvanlar"/>
+    <text name="pi_help_animals_text" text="Her grubun yaşı, sağlığı, değeri ve önerisi; ayrıca erzak, yem gideri ve aylık çıktı."/>
+    <text name="pi_help_network" text="Ağ"/>
+    <text name="pi_help_network_text" text="İsteğe bağlı lojistik ağının kuralları: her binanın neyi tedarik ettiği, depoladığı veya sattığı ve neyi kabul ettiği. Ağı Ayarlar'dan açın."/>
+    <text name="pi_help_tasks" text="Bu Ay"/>
+    <text name="pi_help_tasks_text" text="Şimdi yapılması gereken her şey. İlgilenmediğiniz bir görevi susturun; filtre, susturulan görevleri gösterir, böylece onları yeniden açabilirsiniz."/>
+    <text name="pi_help_hud" text="HUD ve kısayollar"/>
+    <text name="pi_help_hud_text" text="Sağ Shift + P bu ekranı açar, Sağ Shift + H sorun HUD'unu gösterir veya gizler. İkisi de oyunun kontrol ayarlarından değiştirilebilir."/>
+    <text name="pi_help_multiplayer" text="Çok oyunculu"/>
+    <text name="pi_help_multiplayer_text" text="Yöneticiler sunucu genelindeki ayarları değiştirir. Kurallar, programlar ve satın almalar çiftliğin üretim iznini gerektirir. Susturmalar, uyarılar ve HUD kişiseldir."/>
+  </texts>
+</l10n>

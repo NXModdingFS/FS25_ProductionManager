@@ -57,6 +57,103 @@ function ProductionUtil.isServer()
     return g_currentMission ~= nil and g_currentMission:getIsServer()
 end
 
+function ProductionUtil.isMultiplayer()
+    local info = g_currentMission ~= nil and g_currentMission.missionDynamicInfo or nil
+    return info ~= nil and info.isMultiplayer == true
+end
+
+-- ------------------------------------------------------------------
+-- Permissions (multiplayer)
+--   connection == nil  -> the local player (client-side pre-check, or the host)
+--   connection ~= nil  -> the client a server-side event came from
+-- Single player is always allowed. If the engine API is missing the call is
+-- allowed rather than blocking the feature.
+-- ------------------------------------------------------------------
+
+local function getUser(connection)
+    local mission = g_currentMission
+    local userManager = mission ~= nil and mission.userManager or nil
+    if userManager == nil then return nil end
+    if connection == nil then
+        return ProductionUtil.call(userManager, "getUserByUserId", mission.playerUserId)
+    end
+    return ProductionUtil.call(userManager, "getUserByConnection", connection)
+end
+
+-- Host-wide settings: admins (master users) only
+function ProductionUtil.isAdmin(connection)
+    if not ProductionUtil.isMultiplayer() then return true end
+    local mission = g_currentMission
+    if connection == nil then
+        if mission:getIsServer() then return true end   -- host or dedicated server itself
+        if mission.isMasterUser == true then return true end
+    end
+    local user = getUser(connection)
+    if user == nil then return connection == nil and mission.isMasterUser == true end
+    return ProductionUtil.call(user, "getIsMasterUser") == true
+end
+
+ProductionUtil.PERMISSION_PRODUCTIONS = "manageProductions"
+
+-- Changing a farm's buildings (rules, schedules, purchases): admins, or players of
+-- that farm holding the production-management permission
+function ProductionUtil.canManageFarm(farmId, connection)
+    if not ProductionUtil.isMultiplayer() then return true end
+    if ProductionUtil.isAdmin(connection) then return true end
+    local mission = g_currentMission
+    if mission.getHasPlayerPermission == nil then return true end
+    local permission = ProductionUtil.PERMISSION_PRODUCTIONS
+    if Farm ~= nil and Farm.PERMISSION ~= nil and Farm.PERMISSION.MANAGE_PRODUCTIONS ~= nil then
+        permission = Farm.PERMISSION.MANAGE_PRODUCTIONS
+    end
+    local ok, allowed = pcall(mission.getHasPlayerPermission, mission, permission, connection, farmId)
+    if not ok then return true end
+    return allowed == true
+end
+
+-- Tells a refused client (or the local player) why nothing happened
+function ProductionUtil.notifyDenied(connection, textKey)
+    local message = g_i18n:getText(textKey or "pm_noPermission")
+    if connection ~= nil and ProductionNotificationEvent ~= nil then
+        connection:sendEvent(ProductionNotificationEvent.new(message, FSBaseMission.INGAME_NOTIFICATION_CRITICAL, 0, ""))
+    elseif ProductionNotifications ~= nil then
+        ProductionNotifications.showNotification(message, FSBaseMission.INGAME_NOTIFICATION_CRITICAL)
+    end
+end
+
+-- ------------------------------------------------------------------
+-- Production points
+-- ------------------------------------------------------------------
+
+-- The production point that belongs to a placeable (placeables are the network
+-- objects events can carry; production points are not)
+function ProductionUtil.getPointOfPlaceable(placeable)
+    if placeable == nil then return nil end
+    local spec = placeable.spec_productionPoint
+    if spec ~= nil and spec.productionPoint ~= nil then return spec.productionPoint end
+    local chain = g_currentMission ~= nil and g_currentMission.productionChainManager or nil
+    for _, point in pairs(chain ~= nil and chain.productionPoints or {}) do
+        if point.owningPlaceable == placeable then return point end
+    end
+    return nil
+end
+
+-- Stable string key of a building (savegame-safe)
+function ProductionUtil.getBuildingKey(placeable)
+    if placeable == nil then return nil end
+    if placeable.uniqueId ~= nil then return tostring(placeable.uniqueId) end
+    if placeable.id ~= nil then return tostring(placeable.id) end
+    return nil
+end
+
+function ProductionUtil.findPlaceableByKey(key)
+    if key == nil or g_currentMission == nil or g_currentMission.placeableSystem == nil then return nil end
+    for _, placeable in pairs(g_currentMission.placeableSystem.placeables or {}) do
+        if ProductionUtil.getBuildingKey(placeable) == key then return placeable end
+    end
+    return nil
+end
+
 function ProductionUtil.getPeriod()
     local env = g_currentMission ~= nil and g_currentMission.environment or nil
     if env == nil then return 1 end

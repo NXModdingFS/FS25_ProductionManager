@@ -31,10 +31,11 @@ function ProductionAutoManager:checkAllProductions()
         return
     end
     
-    local farmId = g_currentMission:getFarmId()
-    
+    -- Every farm's productions (the server runs them all; notifications are routed to
+    -- the owning farm). Using the host's own farm id here skipped other farms in
+    -- multiplayer and everything on a dedicated server.
     for _, productionPoint in pairs(g_currentMission.productionChainManager.productionPoints) do
-        if productionPoint.ownerFarmId == farmId then
+        if ProductionUtil.isRealFarm(productionPoint.ownerFarmId) then
             self:manageProduction(productionPoint)
         end
     end
@@ -178,19 +179,9 @@ function ProductionAutoManager:shouldActivateProduction(productionPoint, product
     if ProductionScheduleManager ~= nil then
         local pointKey = ProductionScheduleManager:getPointKey(productionPoint)
         local entry    = ProductionScheduleManager:getEntry(pointKey, production.id)
-        if entry ~= nil and entry.scheduleEnabled then
-            local period = ProductionScheduleManager:getCurrentPeriod()
-            if period ~= nil then
-                local months = entry.months or {}
-                local any = false
-                for _ in pairs(months) do any = true; break end
-                if any and months[period] ~= true then
-                    -- Outside scheduled months - do not activate
-                    return false,
-                        g_i18n:getText("production_notify_reason_scheduled"),
-                        {}, {}, {}
-                end
-            end
+        if entry ~= nil and entry.scheduleEnabled and not ProductionScheduleManager:isAllowedNow(entry) then
+            -- Outside the scheduled months / hours - do not activate
+            return false, g_i18n:getText("production_notify_reason_scheduled"), {}, {}, {}
         end
     end
 

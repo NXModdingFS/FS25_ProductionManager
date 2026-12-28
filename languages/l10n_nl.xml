@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+  <texts>
+    <!-- ============================================================ -->
+    <!-- Production Manager - Main Dialog UI                          -->
+    <!-- ============================================================ -->
+    <text name="input_SHOW_PRODUCTION_DLG" text="Productiebeheer" />
+    <text name="ui_productionDlg_title" text="Productiebeheer"/>
+
+    <text name="ui_productionDlg_btnShowOutputs"     text="Toon Output"/>
+    <text name="ui_productionDlg_btnShowInputs"      text="Toon Input"/>
+    <text name="ui_productionDlg_btnShowRecipes"     text="Toon Recepten"/>
+    <text name="ui_productionDlg_btnShowFillTypes"   text="Toon Producten"/>
+    <text name="ui_productionDlg_btnShowFinances"    text="Toon Financiën"/>
+    <text name="ui_productionDlg_btnHideFinances"    text="Verberg Financiën"/>
+    <text name="ui_productionDlg_btnShowLogistics"   text="Toon Logistiek"/>
+    <text name="ui_productionDlg_btnHideLogistics"   text="Verberg Logistiek"/>
+    <text name="ui_productionDlg_btnChangeOutput"    text="Output Wijzigen"/>
+    <text name="ui_productionDlg_btnActivate"        text="Activeren"/>
+    <text name="ui_productionDlg_btnDeactivate"      text="Deactiveren"/>
+    <!-- Schedule button: only visible on the Logistics page when a recipe row is selected -->
+    <text name="ui_productionDlg_btnSchedule"        text="Planning"/>
+    <text name="ui_productionDlg_btnExportCSV"       text="CSV Exporteren"/>
+    <text name="ui_productionDlg_btnClose"           text="Sluiten"/>
+
+    <!-- Column headers -->
+    <text name="ui_productionDlg_hbName"             text="Naam"/>
+    <text name="ui_productionDlg_hbInputs"           text="Input"/>
+    <text name="ui_productionDlg_hbOutputs"          text="Output"/>
+    <text name="ui_productionDlg_hbRecipes"          text="Recepten"/>
+    <text name="ui_productionDlg_hbRevenue"          text="Opbrengst"/>
+    <text name="ui_productionDlg_hbCosts"            text="Kosten"/>
+    <text name="ui_productionDlg_hbProfit"           text="Nettowinst"/>
+    <text name="ui_productionDlg_hbDistributed"      text="Verdeeld"/>
+    <text name="ui_productionDlg_hbBestPrice"        text="Beste Prijs (/1000L)"/>
+    <text name="ui_productionDlg_hbProduct"          text="Product"/>
+    <text name="ui_productionDlg_hbStored"           text="Opgeslagen"/>
+    <text name="ui_productionDlg_hbInPallets"        text="In Pallets"/>
+    <text name="ui_productionDlg_hbEstPerMonth"      text="Gesch. /mnd"/>
+    <text name="ui_productionDlg_outNone"            text="Geen Output"/>
+    <!-- In-game menu tab -->
+    <text name="ui_refresh"                          text="Vernieuwen"/>
+    <text name="ui_tab_inputs"                       text="Input"/>
+    <text name="ui_tab_outputs"                      text="Output"/>
+    <text name="ui_tab_recipes"                      text="Recepten"/>
+    <text name="ui_tab_finances"                     text="Financiën"/>
+    <text name="ui_tab_logistics"                    text="Logistiek"/>
+    <text name="ui_productionDlg_hbRecipe"           text="Recept"/>
+    <text name="ui_productionDlg_hbCyclesPerMonth"   text="Cycli/Mnd"/>
+    <text name="ui_productionDlg_hbSupplyDuration"   text="Voorraad"/>
+    <text name="ui_productionDlg_hbOutputMode"       text="Output"/>
+    <text name="ui_productionDlg_hbLocation"         text="Bestemming"/>
+    <text name="ui_productionDlg_hbStatus"           text="Status"/>
+    <text name="ui_productionDlg_hbIngredients"      text="Ingrediënten"/>
+
+    <!-- Row status labels -->
+    <text name="ui_prodmgr_status_active"            text="Actief"/>
+    <text name="ui_prodmgr_status_inactive"          text="Inactief"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Settings Menu                           -->
+    <!-- ============================================================ -->
+    <text name="production_menu_section_title"               text="Productiebeheer"/>
+    <text name="production_menu_automanage"                  text="Automatisch beheer"/>
+    <text name="production_menu_automanage_tooltip"          text="Start gestopte producties automatisch opnieuw wanneer er input beschikbaar is en de output niet vol is."/>
+    <text name="production_menu_hide_inactive"               text="Inactieve verbergen"/>
+    <text name="production_menu_hide_inactive_tooltip"       text="Verberg productiegebouwen zonder actieve recepten."/>
+    <text name="production_menu_notify_smart_control"        text="Melding: Slimme besturing"/>
+    <text name="production_menu_notify_smart_control_tooltip" text="Toon meldingen wanneer producties automatisch worden gestart, gestopt of hervat."/>
+    <text name="production_menu_notify_low_inputs"           text="Melding: Weinig input"/>
+    <text name="production_menu_notify_low_inputs_tooltip"   text="Toon meldingen wanneer het vulniveau van input laag wordt of helemaal leeg is."/>
+    <text name="production_menu_notify_high_outputs"         text="Melding: Output bijna vol"/>
+    <text name="production_menu_notify_high_outputs_tooltip" text="Toon meldingen wanneer de opslag van output bijna vol is."/>
+    <text name="production_menu_low_input_threshold"         text="Drempel lage input"/>
+    <text name="production_menu_low_input_threshold_tooltip" text="Vulpercentage waaronder een input als laag geldt."/>
+    <text name="production_menu_high_output_threshold"       text="Drempel volle output"/>
+    <text name="production_menu_high_output_threshold_tooltip" text="Vulpercentage waarboven een output als vol geldt."/>
+    <text name="production_menu_notification_duration"       text="Duur van meldingen"/>
+    <text name="production_menu_notification_duration_tooltip" text="Hoe lang meldingen op het scherm worden getoond."/>
+
+    <!-- Setting option strings -->
+    <text name="production_setting_automanage_on"      text="Ingeschakeld"/>
+    <text name="production_setting_automanage_off"     text="Uitgeschakeld"/>
+    <text name="production_setting_hide_inactive_on"   text="Verborgen"/>
+    <text name="production_setting_hide_inactive_off"  text="Zichtbaar"/>
+    <text name="production_setting_notify_on"          text="Ingeschakeld"/>
+    <text name="production_setting_notify_off"         text="Uitgeschakeld"/>
+    <text name="production_setting_duration_3s"        text="3 seconden"/>
+    <text name="production_setting_duration_4s"        text="4 seconden"/>
+    <text name="production_setting_duration_5s"        text="5 seconden"/>
+    <text name="production_setting_duration_6s"        text="6 seconden"/>
+    <text name="production_setting_duration_8s"        text="8 seconden"/>
+    <text name="production_setting_duration_10s"       text="10 seconden"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Manager - Notifications                           -->
+    <!-- ============================================================ -->
+    <!-- %1=recipe name, %2=facility name -->
+    <text name="production_notify_started"           text="%s bij %s is gestart."/>
+    <text name="production_notify_resumed"           text="%s bij %s is hervat."/>
+    <!-- %1=recipe name, %2=facility name, %3=reason -->
+    <text name="production_notify_stopped"           text="%s bij %s is gestopt. Reden: %s"/>
+    <!-- %1=recipe name, %2=facility name, %3=comma-separated input names -->
+    <text name="production_notify_out_of_inputs"     text="%s bij %s heeft geen voorraad meer van: %s"/>
+    <text name="production_notify_inputs_restored"   text="%s bij %s: input is weer aangevuld."/>
+    <text name="production_notify_low_inputs"        text="%s bij %s: input raakt op: %s"/>
+    <text name="production_notify_high_outputs"      text="%s bij %s: output is bijna vol: %s"/>
+
+    <!-- Reason strings -->
+    <text name="production_notify_reason_output_full"    text="Opslag voor output vol"/>
+    <text name="production_notify_reason_out_of_inputs"  text="Geen input meer"/>
+    <text name="production_notify_reason_low_inputs"     text="Input raakt op"/>
+    <text name="production_notify_reason_unknown"        text="Onbekend"/>
+    <!-- New: shown when AutoManager skips restart because of schedule -->
+    <text name="production_notify_reason_scheduled"      text="Buiten geplande maanden of uren"/>
+
+    <!-- Location fallback strings -->
+    <text name="production_notify_unknown_location"      text="Onbekende locatie"/>
+    <text name="production_notify_production_facility"   text="Productiegebouw"/>
+
+    <!-- ============================================================ -->
+    <!-- Production Schedule Dialog                                   -->
+    <!-- ============================================================ -->
+    <!-- %s = recipe/production name -->
+    <text name="PS_DIALOG_TITLE"       text="Productieplanning: %s"/>
+    <text name="PS_COL_MONTH"          text="Maand"/>
+    <text name="PS_COL_STATE"          text="Status"/>
+    <text name="PS_COL_PEAK"           text="Seizoensprijs"/>
+    <text name="PS_PEAK_MARK"          text="PIEK"/>
+    <text name="PS_STATE_ACTIVE"       text="Actief"/>
+    <text name="PS_STATE_INACTIVE"     text="Inactief"/>
+    <text name="PS_BTN_ALL_TOGGLE"     text="Alle maanden wisselen"/>
+    <text name="PS_BTN_ALL_TOGGLE_ON"  text="Alle maanden AAN"/>
+    <text name="PS_BTN_ALL_TOGGLE_OFF" text="Alle maanden UIT"/>
+    <text name="PS_BTN_SCHED_TOGGLE"   text="Planning aan / uit"/>
+
+    <!-- Month names (FS25 period order: period 1 = March) -->
+    <text name="PS_MONTH_1"   text="Maart"/>
+    <text name="PS_MONTH_2"   text="April"/>
+    <text name="PS_MONTH_3"   text="Mei"/>
+    <text name="PS_MONTH_4"   text="Juni"/>
+    <text name="PS_MONTH_5"   text="Juli"/>
+    <text name="PS_MONTH_6"   text="Augustus"/>
+    <text name="PS_MONTH_7"   text="September"/>
+    <text name="PS_MONTH_8"   text="Oktober"/>
+    <text name="PS_MONTH_9"   text="November"/>
+    <text name="PS_MONTH_10"  text="December"/>
+    <text name="PS_MONTH_11"  text="Januari"/>
+    <text name="PS_MONTH_12"  text="Februari"/>
+
+    <!-- ============================================================ -->
+    <!-- Productions Insights / Logistics (1.0.0.2)                   -->
+    <!-- ============================================================ -->
+
+    <!-- Productions Insights -->
+    <text name="pi_tab_stock" text="Voorraad"/>
+    <text name="pi_tab_profit" text="Rendement"/>
+    <text name="pi_tab_animals" text="Dieren"/>
+    <text name="pi_tab_network" text="Netwerk"/>
+    <text name="pi_tab_tasks" text="Deze maand"/>
+
+    <!-- Column headers -->
+    <text name="pi_hdr_product" text="Product"/>
+    <text name="pi_hdr_stock" text="Voorraad"/>
+    <text name="pi_hdr_priceNow" text="Nu /1000 L"/>
+    <text name="pi_hdr_valueNow" text="Waarde nu"/>
+    <text name="pi_hdr_bestMonth" text="Beste maand"/>
+    <text name="pi_hdr_bestValue" text="Beste waarde"/>
+    <text name="pi_hdr_alert" text="Alarm"/>
+    <text name="pi_hdr_facility" text="Gebouw"/>
+    <text name="pi_hdr_recipe" text="Recept"/>
+    <text name="pi_hdr_cost1000" text="Kosten /1000 L"/>
+    <text name="pi_hdr_value1000" text="Waarde /1000 L"/>
+    <text name="pi_hdr_profit1000" text="Winst /1000 L"/>
+    <text name="pi_hdr_profitMonth" text="Winst /maand"/>
+    <text name="pi_hdr_source" text="Bron"/>
+    <text name="pi_hdr_pen" text="Stal / groep"/>
+    <text name="pi_hdr_animals" text="Dieren"/>
+    <text name="pi_hdr_age" text="Leeftijd"/>
+    <text name="pi_hdr_condition" text="Gezondheid / voer"/>
+    <text name="pi_hdr_value" text="Waarde"/>
+    <text name="pi_hdr_advice" text="Advies"/>
+    <text name="pi_hdr_repro" text="Voortpl."/>
+    <text name="pi_hdr_building" text="Gebouw / product"/>
+    <text name="pi_hdr_role" text="Rol"/>
+    <text name="pi_hdr_level" text="Niveau"/>
+    <text name="pi_hdr_rule" text="Regel"/>
+    <text name="pi_hdr_thisMonth" text="Deze maand"/>
+    <text name="pi_hdr_income" text="Netto"/>
+    <text name="pi_hdr_category" text="Categorie"/>
+    <text name="pi_hdr_task" text="Taak"/>
+    <text name="pi_hdr_detail" text="Details"/>
+    <text name="pi_hdr_amount" text="Hoeveelheid"/>
+    <text name="pi_hdr_count" text="Aantal"/>
+    <text name="pi_hdr_price1000" text="Prijs /1000 L"/>
+    <text name="pi_hdr_stockValue" text="Voorraadwaarde"/>
+    <text name="pi_hdr_bestMonthPrice" text="Beste maand /1000 L"/>
+    <text name="pi_hdr_viaRecipe" text="Via recept /1000 L"/>
+    <text name="pi_hdr_uplift" text="Extra /1000 L"/>
+    <text name="pi_hdr_perCycle" text="Per cyclus"/>
+    <text name="pi_hdr_perMonth" text="Per maand"/>
+    <text name="pi_hdr_capacity" text="Capaciteit"/>
+    <text name="pi_hdr_fill" text="Vulling"/>
+    <text name="pi_hdr_bestAge" text="Beste verkoopleeftijd"/>
+    <text name="pi_hdr_lifetime" text="Winst bij nieuwe aankoop"/>
+    <text name="pi_hdr_cheapest" text="Goedkoopste voer"/>
+    <text name="pi_hdr_weight" text="Gewicht"/>
+
+    <!-- Buttons -->
+    <text name="pi_btn_details" text="Details"/>
+    <text name="pi_btn_closeDetails" text="Details sluiten"/>
+    <text name="pi_btn_filter" text="Filter"/>
+    <text name="pi_btn_sort" text="Sorteren"/>
+    <text name="pi_btn_alert" text="Alarm in beste maand"/>
+    <text name="pi_btn_clearAlert" text="Alarm wissen"/>
+    <text name="pi_btn_mode" text="Outputregel"/>
+    <text name="pi_btn_reserve" text="Reserveren"/>
+    <text name="pi_btn_block" text="Blokkeren"/>
+    <text name="pi_btn_unblock" text="Deblokkeren"/>
+    <text name="pi_btn_priority" text="Prioriteit"/>
+    <text name="pi_btn_target" text="Vuldoel"/>
+    <text name="pi_btn_accept" text="Leveringen accepteren"/>
+    <!-- Filters and labels -->
+    <text name="pi_filter_all" text="Alles"/>
+    <text name="pi_filter_inStock" text="Op voorraad"/>
+    <text name="pi_filter_allSellable" text="Alles verkoopbaar"/>
+    <text name="pi_sort_monthly" text="Per maand"/>
+    <text name="pi_sort_per1000" text="Per 1000 L"/>
+    <text name="pi_recipeSource_owned" text="In bezit"/>
+    <text name="pi_recipeSource_forSale" text="Te koop"/>
+    <text name="pi_recipeSource_shop" text="Winkel"/>
+    <text name="pi_nodeKind_production" text="Productie"/>
+    <text name="pi_nodeKind_animals" text="Stal"/>
+    <text name="pi_nodeKind_silo" text="Silo / opslag"/>
+    <text name="pi_source_silo" text="Silo's en schuren"/>
+    <text name="pi_source_production" text="Producties"/>
+    <text name="pi_source_animals" text="Stallen"/>
+    <text name="pi_source_pallet" text="Pallets"/>
+    <text name="pi_source_bale" text="Balen"/>
+    <text name="pi_source_objectStorage" text="Objectopslag"/>
+    <text name="pi_source_vehicle" text="Voertuigen en aanhangers"/>
+    <text name="pi_total" text="Totaal"/>
+    <text name="pi_now" text="Nu"/>
+    <text name="pi_peakNow" text="Beste maand!"/>
+    <text name="pi_alert_on" text="Alarm ingesteld"/>
+    <text name="pi_alert_peak" text="Alarm: melden in beste maand"/>
+    <text name="pi_allYear" text="Heel het jaar"/>
+    <text name="pi_auto" text="Automatisch"/>
+    <text name="pi_missing" text="Ontbreekt"/>
+    <text name="pi_months" text="%d mnd"/>
+    <text name="pi_health" text="Gezondheid %d%%"/>
+    <text name="pi_sold" text="verkocht %s"/>
+    <text name="pi_role_in" text="Input"/>
+    <text name="pi_role_out" text="Output"/>
+    <text name="pi_rule_blocked" text="Geblokkeerd"/>
+    <text name="pi_rule_input" text="%s, vullen tot %d%%"/>
+    <text name="pi_rule_reserve" text="(houd %d%%)"/>
+    <text name="pi_silo_open" text="Accepteert"/>
+    <text name="pi_silo_closed" text="Gesloten"/>
+    <text name="pi_short_food" text="V"/>
+    <text name="pi_short_water" text="W"/>
+    <text name="pi_short_straw" text="S"/>
+    <text name="pi_supply_food" text="Voer"/>
+    <text name="pi_supply_water" text="Water"/>
+    <text name="pi_supply_straw" text="Stro"/>
+
+    <!-- Detail views -->
+    <text name="pi_detail_where" text="Waar het is"/>
+    <text name="pi_detail_sellPoints" text="Verkooppunten"/>
+    <text name="pi_detail_byMonth" text="Beste prijs per maand"/>
+    <text name="pi_detail_bestUse" text="Meer waard verwerkt"/>
+    <text name="pi_detail_inputs" text="Input"/>
+    <text name="pi_detail_outputs" text="Output"/>
+    <text name="pi_detail_economics" text="Economie"/>
+    <text name="pi_detail_supplies" text="Voorraden"/>
+    <text name="pi_detail_groups" text="Groepen"/>
+    <text name="pi_detail_feed" text="Voergroepen"/>
+    <text name="pi_eco_cycles" text="Cycli per maand"/>
+    <text name="pi_eco_running" text="Bedrijfskosten per maand"/>
+    <text name="pi_eco_profitCycle" text="Winst per cyclus"/>
+    <text name="pi_eco_profitMonth" text="Winst per maand (hele maand actief)"/>
+    <text name="pi_eco_outputMonth" text="Hoofdoutput per maand"/>
+    <text name="pi_eco_price" text="Aankoopprijs"/>
+    <text name="pi_eco_payback" text="Terugverdiend in"/>
+    <text name="pi_eco_feedMonth" text="Voerkosten per maand"/>
+    <text name="pi_eco_outputValue" text="Outputwaarde per maand"/>
+    <text name="pi_eco_net" text="Netto per maand"/>
+    <text name="pi_pen_summary" text="%s - %d / %d dieren, %d vrij - waarde %s"/>
+
+    <!-- Notes -->
+    <text name="pi_note_empty" text="Hier is nog niets te zien."/>
+    <text name="pi_note_error" text="Deze weergave kon niet worden opgebouwd - zie log.txt."/>
+    <text name="pi_note_noStock" text="Niets van dit product op de boerderij."/>
+    <text name="pi_note_noSellPoint" text="Geen enkel verkooppunt koopt dit product op dit moment."/>
+    <text name="pi_note_sellDirect" text="Geen recept verslaat directe verkoop met je adviesdrempel."/>
+    <text name="pi_note_noAlert" text="Geen prijsalarm ingesteld voor dit product."/>
+    <text name="pi_note_profit" text="Input die je bezit en ergens verkoopbaar is, wordt gewaardeerd tegen de verkoopprijs; input die je zou moeten kopen tegen de winkelprijs. Output gebruikt je prijsbasis. Maandwinst gaat ervan uit dat het recept de hele maand draait. * = sommige inputprijzen geschat."/>
+    <text name="pi_note_shared" text="Dit gebouw deelt zijn capaciteit: %d actieve recepten krijgen elk een gelijk deel, dus de maandcijfers worden overeenkomstig verdeeld."/>
+    <text name="pi_note_estimated" text="Sommige prijzen zijn schattingen omdat geen verkooppunt dat product koopt."/>
+    <text name="pi_note_unpricedDetail" text="Geen verkooppunt koopt het hoofdproduct, dus dit recept wordt niet gerangschikt."/>
+    <text name="pi_note_unpriced" text="%d recepten verborgen: geen verkooppunt koopt hun hoofdproduct, dus hun winst kan niet worden beoordeeld."/>
+    <text name="pi_note_feedSerial" text="In deze stal zijn de voergroepen alternatieven: de goedkoopste wordt voor de kosten gebruikt."/>
+    <text name="pi_note_feedParallel" text="In deze stal worden de voergroepen gecombineerd: de kosten gebruiken de gewogen mix."/>
+    <text name="pi_note_animals" text="Waarden gebruiken de dierdata van deze kaart; de beste verkoopleeftijd weegt verkoopwaarde af tegen het voer tot dan."/>
+    <text name="pi_note_networkOff" text="Productielogistiek staat uit. Regels kunnen hier worden voorbereid; zet het aan in Instellingen."/>
+    <text name="pi_note_networkClient" text="Activiteitscijfers worden door de host bijgehouden."/>
+
+    <!-- Field states and jobs -->
+    <!-- Animal advice -->
+    <text name="pi_advice_keep" text="Blijven produceren"/>
+    <text name="pi_advice_sell" text="Nu verkopen"/>
+    <text name="pi_advice_grow" text="Laten groeien tot %d mnd"/>
+    <text name="pi_advice_health" text="Eerst gezondheid herstellen"/>
+    <text name="pi_advice_pastPeak" text="Over zijn best - verkopen"/>
+    <text name="pi_advice_evaluate" text="Bekijk of verkopen loont"/>
+    <text name="pi_advice_ride" text="Dagelijks rijden en poetsen"/>
+
+    <!-- This Month -->
+    <text name="pi_hud_nothing" text="Niets dringends"/>
+    <text name="pi_taskCat_sell" text="Verkopen"/>
+    <text name="pi_taskCat_collect" text="Ophalen"/>
+    <text name="pi_taskCat_vehicle" text="Voertuigen"/>
+    <text name="pi_taskCat_animals" text="Dieren"/>
+    <text name="pi_taskCat_production" text="Producties"/>
+    <text name="pi_task_alert" text="Verkoop %s: %s /1000 L bij %s"/>
+    <text name="pi_task_peak" text="Beste maand om %s te verkopen (%s op voorraad)"/>
+    <text name="pi_task_bales" text="Haal %d balen %s op van de velden"/>
+    <text name="pi_task_vehicle" text="Lossen %s: %s %s"/>
+    <text name="pi_task_supply" text="%s: %s op %s"/>
+    <text name="pi_task_health" text="%s: dieren in slechte gezondheid"/>
+    <text name="pi_task_lowInput" text="%s: %s laag (%s)"/>
+    <text name="pi_task_fullOutput" text="%s: %s bijna vol (%s)"/>
+    <!-- Notifications -->
+    <text name="pi_notify_alert" text="Prijsalarm: %s verkoopt voor %s /1000 L bij %s"/>
+    <!-- Logistics rules -->
+    <text name="pl_mode_0" text="Spelstandaard"/>
+    <text name="pl_mode_1" text="Vasthouden"/>
+    <text name="pl_mode_2" text="Boerderij bevoorraden"/>
+    <text name="pl_mode_3" text="In silo opslaan"/>
+    <text name="pl_mode_4" text="Nu verkopen"/>
+    <text name="pl_mode_5" text="Verkopen in beste maand"/>
+    <text name="pl_mode_6" text="Bevoorraden, rest verkopen"/>
+    <text name="pl_priority_1" text="Laag"/>
+    <text name="pl_priority_2" text="Normaal"/>
+    <text name="pl_priority_3" text="Hoog"/>
+
+    <!-- Settings -->
+    <text name="pi_menu_section_insights" text="Productie-inzichten"/>
+    <text name="pi_menu_section_logistics" text="Productielogistiek"/>
+    <text name="pi_menu_section_gameplay" text="Producties: Gameplay"/>
+    <text name="pi_setting_off" text="Uit"/>
+    <text name="pi_setting_farmWide" text="Hele boerderij"/>
+    <text name="pi_setting_priceCurrent" text="Huidige prijs"/>
+    <text name="pi_setting_pricePeak" text="Prijs beste maand"/>
+    <text name="pi_setting_insightsAnimalThreshold" text="Waarschuwing dierenvoorraad"/>
+    <text name="pi_setting_insightsAnimalThreshold_tooltip" text="Waarschuw wanneer voer, water of stro van een stal tot dit niveau daalt. 0% waarschuwt alleen als het leeg is."/>
+    <text name="pi_setting_insightsVehicleFullSize" text="Grootte volle aanhanger"/>
+    <text name="pi_setting_insightsVehicleFullSize_tooltip" text="Toon alleen volle aanhangers en voertuigen met minstens deze capaciteit."/>
+    <text name="pi_setting_insightsFreeWater" text="Gratis water"/>
+    <text name="pi_setting_insightsFreeWater_tooltip" text="Reken water als kosteloos in recept- en voerberekeningen (bijv. als je het uit een meer haalt)."/>
+    <text name="pi_setting_insightsPriceBasis" text="Prijsbasis output"/>
+    <text name="pi_setting_insightsPriceBasis_tooltip" text="Waardeer producten tegen de beste prijs van vandaag, of tegen de beste prijs van hun beste maand (als je ze opslaat en dan verkoopt)."/>
+    <text name="pi_setting_insightsAdviceThreshold" text="Adviesdrempel verwerking"/>
+    <text name="pi_setting_insightsAdviceThreshold_tooltip" text="Stel een recept alleen voor als het per 1000 L minstens zoveel meer oplevert dan het product direct verkopen."/>
+    <text name="pi_setting_logisticsEnabled" text="Logistiek netwerk"/>
+    <text name="pi_setting_logisticsEnabled_tooltip" text="Verplaats elk speluur producten tussen je producties, stallen en silo's volgens de regels op het tabblad Netwerk."/>
+    <text name="pi_setting_logisticsScope" text="Leveringsbereik"/>
+    <text name="pi_setting_logisticsScope_tooltip" text="Hele boerderij, of alleen bronnen binnen deze afstand van het gebouw dat ze nodig heeft."/>
+    <text name="pi_setting_logisticsIncludeAnimals" text="Stallen meenemen"/>
+    <text name="pi_setting_logisticsIncludeAnimals_tooltip" text="Voorzie stallen via het netwerk van voer, water en stro en laat hun producten (melk, mest ...) leveren of verkopen."/>
+    <text name="pi_setting_logisticsIncludeSilos" text="Silo's en schuren meenemen"/>
+    <text name="pi_setting_logisticsIncludeSilos_tooltip" text="Laat silo's en schuren gebouwen bevoorraden en opgeslagen producten ontvangen."/>
+    <text name="pi_setting_logisticsDefaultTarget" text="Standaard vuldoel"/>
+    <text name="pi_setting_logisticsDefaultTarget_tooltip" text="Hoe vol input wordt gehouden, tenzij een gebouw een eigen doel heeft."/>
+    <text name="pi_setting_logisticsTransportRate" text="Transportkosten"/>
+    <text name="pi_setting_logisticsTransportRate_tooltip" text="Berekend per 1000 L per km verplaatst door het netwerk."/>
+    <text name="pi_setting_logisticsAutoWater" text="Automatisch water"/>
+    <text name="pi_setting_logisticsAutoWater_tooltip" text="Vul water aan voor producties en stallen die het nodig hebben, tegen de waterprijs hieronder."/>
+    <text name="pi_setting_logisticsWaterPrice" text="Waterprijs /1000 L"/>
+    <text name="pi_setting_logisticsWaterPrice_tooltip" text="Wat automatisch water kost."/>
+    <text name="pi_setting_gpWaterNoValue" text="Water heeft geen verkoopwaarde"/>
+    <text name="pi_setting_gpWaterNoValue_tooltip" text="Verkooppunten betalen niets voor water, dus gratis meerwater kan niet in geld worden omgezet."/>
+    <text name="pi_setting_gpGrapeYield" text="Druivenopbrengst"/>
+    <text name="pi_setting_gpGrapeYield_tooltip" text="Vermenigvuldig de liters die van druiven worden geoogst."/>
+    <text name="pi_setting_gpOliveYield" text="Olijvenopbrengst"/>
+    <text name="pi_setting_gpOliveYield_tooltip" text="Vermenigvuldig de liters die van olijven worden geoogst."/>
+    <text name="pi_setting_gpHorseValue" text="Waarde paarden"/>
+    <text name="pi_setting_gpHorseValue_tooltip" text="Vermenigvuldig de verkoopwaarde van paarden."/>
+    <text name="pi_setting_gpPigValue" text="Waarde varkens"/>
+    <text name="pi_setting_gpPigValue_tooltip" text="Vermenigvuldig de verkoopwaarde van varkens."/>
+    <text name="pi_setting_gpBeefValue" text="Waarde vleesvee"/>
+    <text name="pi_setting_gpBeefValue_tooltip" text="Vermenigvuldig de verkoopwaarde van runderen die geen melk geven. Melkkoeien blijven ongewijzigd."/>
+
+    <!-- ============================================================ -->
+    <!-- 1.0.0.3: purchasing, pallets, mutes, HUD, hours, help        -->
+    <!-- ============================================================ -->
+    <text name="input_PM_TOGGLE_HUD" text="Productie-HUD aan / uit"/>
+
+    <!-- Permissions -->
+    <text name="pm_noPermission" text="Je hebt geen toestemming om de producties van deze boerderij te beheren."/>
+    <text name="pm_noPermissionAdmin" text="Alleen een beheerder kan deze instelling wijzigen."/>
+
+    <!-- Buying inputs -->
+    <text name="pi_btn_buy" text="Input kopen"/>
+    <text name="pm_buy_title" text="Input kopen"/>
+    <text name="pm_buy_head" text="Levering aan %s:"/>
+    <text name="pm_buy_line" text="%s: %s voor %s"/>
+    <text name="pm_buy_unbuyable" text="Niet te koop: %s"/>
+    <text name="pm_buy_fee" text="Leveringskosten: %s"/>
+    <text name="pm_buy_total" text="Totaal: %s"/>
+    <text name="pm_buy_nothing" text="Niets te kopen: de input is al op het vuldoel of kan niet worden gekocht."/>
+    <text name="pm_buy_noMoney" text="Niet genoeg geld: %s nodig."/>
+    <text name="pm_buy_done" text="%s geleverd aan %s voor %s."/>
+
+    <!-- Pallets -->
+    <text name="pi_btn_takeOut" text="Pallet uitnemen"/>
+    <text name="pm_takeOut_done" text="Pallet %s met %s geplaatst bij %s."/>
+    <text name="pm_takeOut_failed" text="Er kon geen pallet worden geplaatst bij %s."/>
+    <text name="pm_pallet_blocked" text="%s: de palletplaats is geblokkeerd, output kan niet worden geplaatst."/>
+    <text name="pi_task_palletBlocked" text="%s: palletplaats geblokkeerd"/>
+
+    <!-- Mutes -->
+    <text name="pi_btn_mute" text="Alarmen dempen"/>
+    <text name="pi_btn_unmute" text="Alarmen aan"/>
+    <text name="pi_muted" text="Gedempt"/>
+    <text name="pi_filter_showMuted" text="Toon gedempt"/>
+    <text name="pi_filter_hideMuted" text="Verberg gedempt"/>
+
+    <!-- HUD -->
+    <text name="pi_hud_title" text="Producties: %d te doen"/>
+    <text name="pi_hud_more" text="+ %d meer (tabblad Deze maand)"/>
+    <text name="pi_menu_section_hud" text="Producties: HUD"/>
+    <text name="pi_setting_hudEnabled" text="Probleem-HUD"/>
+    <text name="pi_setting_hudEnabled_tooltip" text="Toon huidige problemen met producties, dieren en verkoop op het scherm tot ze zijn opgelost. Rechter Shift + H schakelt het aan of uit."/>
+    <text name="pi_setting_hudPosition" text="HUD-positie"/>
+    <text name="pi_setting_hudPosition_tooltip" text="Schermhoek waarin de probleem-HUD wordt getoond."/>
+    <text name="pi_setting_hudScale" text="HUD-grootte"/>
+    <text name="pi_setting_hudScale_tooltip" text="Tekstgrootte van de probleem-HUD."/>
+    <text name="pi_setting_hudLines" text="HUD-regels"/>
+    <text name="pi_setting_hudLines_tooltip" text="Maximaal aantal problemen tegelijk; de rest wordt geteld."/>
+    <text name="pi_setting_hudMinSeverity" text="HUD toont"/>
+    <text name="pi_setting_hudMinSeverity_tooltip" text="Toon waarschuwingen en dringende problemen, of alleen dringende problemen."/>
+    <text name="pi_hudPos_1" text="Linksboven"/>
+    <text name="pi_hudPos_2" text="Rechtsboven"/>
+    <text name="pi_hudPos_3" text="Linksonder"/>
+    <text name="pi_hudPos_4" text="Rechtsonder"/>
+    <text name="pi_severity_2" text="Waarschuwingen en dringend"/>
+    <text name="pi_severity_3" text="Alleen dringend"/>
+
+    <!-- Purchasing settings -->
+    <text name="pi_menu_section_trade" text="Producties: Inkoop"/>
+    <text name="pi_setting_tradeMarkup" text="Inkooptoeslag"/>
+    <text name="pi_setting_tradeMarkup_tooltip" text="Opgeteld bij de winkelprijs van input die via Productiebeheer wordt gekocht."/>
+    <text name="pi_setting_tradeDeliveryBase" text="Leveringskosten per order"/>
+    <text name="pi_setting_tradeDeliveryBase_tooltip" text="Vaste kosten per levering."/>
+    <text name="pi_setting_tradeDeliveryPer1000" text="Leveringskosten per 1000 L"/>
+    <text name="pi_setting_tradeDeliveryPer1000_tooltip" text="Berekend per 1000 L geleverd, bovenop de vaste kosten."/>
+    <text name="pi_setting_tradeFillTarget" text="Kopen tot"/>
+    <text name="pi_setting_tradeFillTarget_tooltip" text="Hoe vol een aankoop elke input vult."/>
+
+    <!-- Logistics split / production speed -->
+    <text name="pi_setting_logisticsSplitMode" text="Verdeling bij tekort"/>
+    <text name="pi_setting_logisticsSplitMode_tooltip" text="Als er niet genoeg is voor iedereen: eerst het dringendste gebouw bedienen, elk gebouw een gelijk deel geven, of verdelen naar wat elk gebouw nodig heeft. Prioriteiten gaan altijd voor."/>
+    <text name="pi_split_1" text="Dringendste eerst"/>
+    <text name="pi_split_2" text="Gelijke delen"/>
+    <text name="pi_split_3" text="Naar behoefte"/>
+    <text name="pi_setting_gpProductionSpeed" text="Productiesnelheid"/>
+    <text name="pi_setting_gpProductionSpeed_tooltip" text="Hoe snel elke productie draait. Bedrijfskosten per uur schalen mee, dus elke cyclus kost hetzelfde."/>
+
+    <!-- Schedule hours -->
+    <text name="PS_ROW_START" text="Beginuur"/>
+    <text name="PS_ROW_END" text="Einduur"/>
+    <text name="PS_HOURS_ALLDAY" text="Hele dag"/>
+
+    <!-- Logistics page values -->
+    <text name="ui_na" text="n.v.t."/>
+    <text name="ui_dest_notSet" text="Niet ingesteld"/>
+    <text name="ui_dest_full" text="Vol"/>
+    <text name="ui_out_storing" text="Opslaan"/>
+    <text name="ui_out_selling" text="Verkopen"/>
+    <text name="ui_out_distributing" text="Verdelen"/>
+    <text name="ui_unknownRecipe" text="Onbekend recept"/>
+    <text name="ui_noRecipes" text="Geen recepten"/>
+    <text name="ui_noActiveRecipes" text="Geen actieve recepten"/>
+    <text name="ui_err_noOutput" text="Dit recept heeft geen output om te wijzigen."/>
+    <text name="ui_export_none" text="Geen productiegegevens om te exporteren."/>
+    <text name="ui_export_failed" text="Exporteren mislukt."/>
+    <text name="ui_export_done" text="Export geslaagd. Opgeslagen als %s in modSettings/ProductionManagerDump."/>
+    <text name="ui_perMonth" text="%s/mnd"/>
+    <text name="ui_estPallets" text="~%.1f/mnd"/>
+    <text name="ui_estLiters" text="~%s L/mnd"/>
+
+    <!-- Help tab -->
+    <text name="pi_tab_help" text="Hulp"/>
+    <text name="pi_hdr_topic" text="Onderwerp"/>
+    <text name="pi_help_overview" text="Input, Output, Recepten"/>
+    <text name="pi_help_overview_text" text="Vulniveaus van al je producties, output in pallets en per maand, en elk recept met zijn ingrediënten en status."/>
+    <text name="pi_help_logistics" text="Tabblad Logistiek"/>
+    <text name="pi_help_logistics_text" text="Selecteer een recept: wijzig de outputmodus, activeer of deactiveer het, open de planning, koop de input of demp de alarmen van het gebouw."/>
+    <text name="pi_help_schedule" text="Planningen"/>
+    <text name="pi_help_schedule_text" text="Vink de maanden aan waarin een recept mag draaien en stel begin- en einduren in. Daarbuiten wordt het gepauzeerd, daarbinnen hervat. Planningen worden met de savegame opgeslagen."/>
+    <text name="pi_help_buy" text="Input kopen"/>
+    <text name="pi_help_buy_text" text="Kopen vult de input van een recept tot het inkoopdoel, tegen de winkelprijs plus toeslag en leveringskosten. Je ziet de volledige offerte voordat je betaalt."/>
+    <text name="pi_help_takeOut" text="Pallets"/>
+    <text name="pi_help_takeOut_text" text="Op het tabblad Netwerk zet Pallet uitnemen opgeslagen output op een pallet bij de palletplaats van het gebouw. Een geblokkeerde palletplaats wordt direct gemeld."/>
+    <text name="pi_help_stock" text="Voorraad"/>
+    <text name="pi_help_stock_text" text="Alles wat de boerderij bezit, gewaardeerd nu en in de beste maand. Details tonen waar het is, elk verkooppunt, maandprijzen en recepten die meer opleveren."/>
+    <text name="pi_help_profit" text="Rendement"/>
+    <text name="pi_help_profit_text" text="Elk recept dat je bezit of op de kaart of in de winkel kunt kopen, vergeleken per 1000 L en per maand, met terugverdientijd."/>
+    <text name="pi_help_animals" text="Dieren"/>
+    <text name="pi_help_animals_text" text="Leeftijd, gezondheid, waarde en advies per groep, plus voorraden, voerkosten en output per maand."/>
+    <text name="pi_help_network" text="Netwerk"/>
+    <text name="pi_help_network_text" text="Regels voor het optionele logistieke netwerk: wat elk gebouw levert, opslaat of verkoopt, en wat het accepteert. Zet het netwerk aan in Instellingen."/>
+    <text name="pi_help_tasks" text="Deze maand"/>
+    <text name="pi_help_tasks_text" text="Alles wat nu moet gebeuren. Demp een taak die je niet interesseert; het filter toont gedempte taken zodat je ze weer kunt inschakelen."/>
+    <text name="pi_help_hud" text="HUD en sneltoetsen"/>
+    <text name="pi_help_hud_text" text="Rechter Shift + P opent dit scherm, Rechter Shift + H toont of verbergt de probleem-HUD. Beide kunnen worden gewijzigd in de besturing van het spel."/>
+    <text name="pi_help_multiplayer" text="Multiplayer"/>
+    <text name="pi_help_multiplayer_text" text="Beheerders wijzigen serverbrede instellingen. Regels, planningen en aankopen vereisen de productierechten van de boerderij. Dempingen, alarmen en de HUD zijn persoonlijk."/>
+  </texts>
+</l10n>

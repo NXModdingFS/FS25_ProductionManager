@@ -18,6 +18,8 @@ local SECTION_MANAGER  = "production_menu_section_title"
 local SECTION_INSIGHTS = "pi_menu_section_insights"
 local SECTION_LOGISTICS = "pi_menu_section_logistics"
 local SECTION_GAMEPLAY = "pi_menu_section_gameplay"
+local SECTION_HUD = "pi_menu_section_hud"
+local SECTION_TRADE = "pi_menu_section_trade"
 
 local function text(key) return g_i18n:getText(key) end
 
@@ -69,6 +71,19 @@ define("insightsFreeWater",       SECTION_INSIGHTS, {true, false}, 2, onOffStrin
 define("insightsPriceBasis",      SECTION_INSIGHTS, {1, 2}, 1, { text("pi_setting_priceCurrent"), text("pi_setting_pricePeak") }, false)
 define("insightsAdviceThreshold", SECTION_INSIGHTS, {0, 50, 100, 250, 500}, 3, labels({0, 50, 100, 250, 500}, money), false)
 
+-- On-screen problem HUD (personal)
+define("hudEnabled",      SECTION_HUD, {true, false}, 2, onOffStrings(), false)
+define("hudPosition",     SECTION_HUD, {1, 2, 3, 4}, 1, { text("pi_hudPos_1"), text("pi_hudPos_2"), text("pi_hudPos_3"), text("pi_hudPos_4") }, false)
+define("hudScale",        SECTION_HUD, {0.8, 1, 1.2, 1.5}, 2, labels({80, 100, 120, 150}, percent), false)
+define("hudLines",        SECTION_HUD, {3, 5, 8, 12}, 2, labels({3, 5, 8, 12}, tostring), false)
+define("hudMinSeverity",  SECTION_HUD, {2, 3}, 1, { text("pi_severity_2"), text("pi_severity_3") }, false)
+
+-- Buying inputs (synced)
+define("tradeMarkup",          SECTION_TRADE, {1, 1.1, 1.25, 1.35, 1.5, 2}, 3, labels({0, 10, 25, 35, 50, 100}, function(v) return "+" .. percent(v) end), true)
+define("tradeDeliveryBase",    SECTION_TRADE, {0, 50, 150, 300, 500}, 3, labels({0, 50, 150, 300, 500}, money), true)
+define("tradeDeliveryPer1000", SECTION_TRADE, {0, 5, 12, 25, 50}, 3, labels({0, 5, 12, 25, 50}, money), true)
+define("tradeFillTarget",      SECTION_TRADE, {50, 75, 100}, 3, labels({50, 75, 100}, percent), true)
+
 -- Productions Logistics (synced)
 define("logisticsEnabled",        SECTION_LOGISTICS, {true, false}, 2, onOffStrings(), true)
 define("logisticsScope",          SECTION_LOGISTICS, {0, 500, 1000, 2000, 5000}, 1, labels({0, 500, 1000, 2000, 5000}, meters), true)
@@ -78,6 +93,7 @@ define("logisticsDefaultTarget",  SECTION_LOGISTICS, {25, 50, 75, 100}, 3, label
 define("logisticsTransportRate",  SECTION_LOGISTICS, {0, 1, 2, 5, 10, 20}, 3, labels({0, 1, 2, 5, 10, 20}, money), true)
 define("logisticsAutoWater",      SECTION_LOGISTICS, {true, false}, 2, onOffStrings(), true)
 define("logisticsWaterPrice",     SECTION_LOGISTICS, {0, 1, 2, 5, 10}, 3, labels({0, 1, 2, 5, 10}, money), true)
+define("logisticsSplitMode",      SECTION_LOGISTICS, {1, 2, 3}, 1, { text("pi_split_1"), text("pi_split_2"), text("pi_split_3") }, true)
 
 -- Gameplay adjustments (synced)
 define("gpWaterNoValue",  SECTION_GAMEPLAY, {true, false}, 2, onOffStrings(), true)
@@ -86,6 +102,7 @@ define("gpOliveYield",    SECTION_GAMEPLAY, {1, 1.5, 2, 2.5, 3}, 1, labels({1, 1
 define("gpHorseValue",    SECTION_GAMEPLAY, {1, 1.5, 2, 3, 4, 5, 6}, 1, labels({1, 1.5, 2, 3, 4, 5, 6}, multiplier), true)
 define("gpPigValue",      SECTION_GAMEPLAY, {1, 1.5, 2, 2.5, 3}, 1, labels({1, 1.5, 2, 2.5, 3}, multiplier), true)
 define("gpBeefValue",     SECTION_GAMEPLAY, {1, 1.5, 2, 3, 4, 5, 6}, 1, labels({1, 1.5, 2, 3, 4, 5, 6}, multiplier), true)
+define("gpProductionSpeed", SECTION_GAMEPLAY, {0.5, 0.75, 1, 1.5, 2, 3}, 3, labels({50, 75, 100, 150, 200, 300}, percent), true)
 
 -- Network Event for Settings Synchronization (synced settings only)
 ProductionSettingsEvent = {}
@@ -139,6 +156,14 @@ function ProductionSettingsEvent:writeStream(streamId, connection)
 end
 
 function ProductionSettingsEvent:run(connection)
+    if not connection:getIsServer() and not ProductionUtil.isAdmin(connection) then
+        -- A non-admin client tried to change host-wide settings: refuse, and send it
+        -- the real values back so its menu shows them again
+        connection:sendEvent(ProductionSettingsEvent.new())
+        ProductionUtil.notifyDenied(connection, "pm_noPermissionAdmin")
+        return
+    end
+
     for id, value in pairs(self.values) do
         ProductionSettings.setValue(id, ProductionSettings.normalize(id, value))
     end
@@ -237,6 +262,13 @@ function ProductionControls:onMenuOptionChanged(state, menuOption)
     local id = menuOption.id
     local def = ProductionSettings.SETTINGS[id]
     local value = def ~= nil and def.values[state] or nil
+
+    if value ~= nil and def.synced and not ProductionUtil.isAdmin() then
+        -- Host-wide settings belong to admins: put the option back and say why
+        menuOption:setState(ProductionSettings.getStateIndex(id))
+        ProductionUtil.notifyDenied(nil, "pm_noPermissionAdmin")
+        return
+    end
 
     if value ~= nil then
         ProductionSettings.setValue(id, value)

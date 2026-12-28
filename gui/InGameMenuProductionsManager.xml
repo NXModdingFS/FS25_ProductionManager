@@ -47,6 +47,9 @@
             <Button profile="fs25_subCategorySelectorTabbedTab" id="tasksTab" text="$l10n_pi_tab_tasks">
                 <ThreePartBitmap profile="fs25_subCategorySelectorTabbedTabBg" name="background"/>
             </Button>
+            <Button profile="fs25_subCategorySelectorTabbedTab" id="helpTab" text="$l10n_pi_tab_help">
+                <ThreePartBitmap profile="fs25_subCategorySelectorTabbedTabBg" name="background"/>
+            </Button>
         </BoxLayout>
 
         <ThreePartBitmap profile="fs25_lineSeparatorTopHighlighted" position="0px -57px" />
@@ -215,9 +218,9 @@
             </ThreePartBitmap>
         </GuiElement>
 
-        <!-- ================= PAGES: STOCK / PROFITABILITY / ANIMALS / NETWORK / THIS MONTH =================
+        <!-- ================= PAGES: STOCK / PROFITABILITY / ANIMALS / NETWORK / THIS MONTH / HELP =================
              One shared container driven by ProductionInsightsView: it rewrites the header
-             captions and rows for whichever of the five sub-tabs is active. -->
+             captions and rows for whichever of the six sub-tabs is active. -->
         <GuiElement profile="fs25_subCategorySelectorTabbedContainer" id="insightsPage" name="layout">
             <GuiElement profile="fs25_statisticsHeaderBox">
                 <Text profile="ProductionDlgHeaderLeft" id="piHeader0" position="5px 0px"    size="265px 32px"/>
